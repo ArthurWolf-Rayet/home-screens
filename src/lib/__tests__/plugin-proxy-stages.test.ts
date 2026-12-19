@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { checkProxyTarget, requestWithTokenRetry, type FollowRedirectsResult, type TokenRetryOptions } from '../plugin-proxy';
+import { checkProxyTarget, requestWithTokenRetry, resolveInjections, type FollowRedirectsResult, type TokenRetryOptions } from '../plugin-proxy';
 import { TokenRenewalUnavailableError } from '../oauth-token-store';
 import type { PluginManifest } from '@/types/plugins';
 
@@ -211,5 +211,47 @@ describe('checkProxyTarget', () => {
     const lan = manifest({ allowedDomains: ['*'], permissions: ['localNetwork'] as PluginManifest['permissions'] });
     expect(await checkProxyTarget(lan, { url: 'http://192.168.1.20:8123/api' })).toMatchObject({ ok: true, allowLan: true, allowedDomains: ['*'] });
     expect(await checkProxyTarget(manifest({ allowedDomains: ['192.168.1.20'] }), { url: 'http://192.168.1.20:8123/api' })).toMatchObject({ ok: false, status: 403 });
+  });
+});
+
+describe('resolveInjections', () => {
+  it('fills in the saved keys the request names', async () => {
+    const result = await resolveInjections('p', {
+      url: 'https://api.example.com/x',
+      secretInjections: { header: { 'X-Api-Key': '{{api_key}}' }, query: { key: '{{api_key}}' } },
+    });
+    expect(result).toEqual({
+      ok: true,
+      url: 'https://api.example.com/x?key=KEY',
+      headers: { 'X-Api-Key': 'KEY' },
+      secretHeaderNames: ['X-Api-Key'],
+      secretInQuery: true,
+    });
+  });
+
+  it('builds one HTTP Basic header from a username and password', async () => {
+    const result = await resolveInjections('p', {
+      url: 'https://api.example.com/x',
+      headers: { authorization: 'the plugin set this', Accept: 'application/json' },
+      secretInjections: { basic: { username: 'admin', password: '{{api_key}}' } },
+    });
+    expect(result).toEqual({
+      ok: true,
+      url: 'https://api.example.com/x',
+      headers: { Accept: 'application/json', Authorization: `Basic ${Buffer.from('admin:KEY').toString('base64')}` },
+      secretHeaderNames: ['Authorization'],
+      secretInQuery: false,
+    });
+  });
+
+  it('names a key that is not saved', async () => {
+    await expect(resolveInjections('p', {
+      url: 'https://api.example.com/x',
+      secretInjections: { basic: { username: '{{user}}', password: '{{api_key}}' } },
+    })).rejects.toThrow('Secret "user" is not configured for plugin "p"');
+    for (const secretInjections of [{ header: { Authorization: 'Bearer {{ha_token}}' } }, { query: { token: '{{ha_token}}' } }]) {
+      await expect(resolveInjections('p', { url: 'https://api.example.com/x', secretInjections }))
+        .rejects.toThrow('Secret "ha_token" is not configured for plugin "p"');
+    }
   });
 });

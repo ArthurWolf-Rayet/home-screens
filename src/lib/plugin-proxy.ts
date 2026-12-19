@@ -26,6 +26,8 @@ export interface ProxyRequestBody {
   secretInjections?: {
     header?: Record<string, string>;
     query?: Record<string, string>;
+    /** HTTP Basic sign-in: the proxy sends `Authorization: Basic base64(username:password)`. */
+    basic?: { username: string; password: string };
   };
   cacheTtlMs?: number;
   /** Opt out of auth-adapter token injection (for public endpoints on the
@@ -129,6 +131,22 @@ export async function resolveInjections(
     const resolved = await resolveSecrets(pluginId, body.secretInjections.header);
     Object.assign(upstreamHeaders, resolved);
     secretHeaderNames.push(...Object.keys(resolved));
+  }
+
+  const basic = body.secretInjections?.basic;
+  if (basic) {
+    const filled = await resolveSecrets(pluginId, {
+      username: typeof basic.username === 'string' ? basic.username : '',
+      password: typeof basic.password === 'string' ? basic.password : '',
+    });
+    // One Authorization header goes upstream, whatever spelling the plugin
+    // or the header templates used for theirs.
+    for (const existing of Object.keys(upstreamHeaders)) {
+      if (existing.toLowerCase() === 'authorization') delete upstreamHeaders[existing];
+    }
+    const pair = `${filled.username}:${filled.password}`;
+    upstreamHeaders.Authorization = `Basic ${Buffer.from(pair, 'utf-8').toString('base64')}`;
+    secretHeaderNames.push('Authorization');
   }
 
   if (body.secretInjections?.query) {
