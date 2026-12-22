@@ -53,6 +53,18 @@ done
 HOST="${HOST:-$DEFAULT_HOST}"
 PROJECT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
+# Refuse to copy scripts with Windows (CRLF) line endings. Git-null checkouts on
+# Windows get LF from .gitattributes, but an older checkout or an editor can
+# still leave CRLF on disk, and bash on the Pi stops at the first do/case/fi.
+CRLF_FILES="$(
+  grep -rlI $'\r' "${PROJECT_DIR}/scripts" "${PROJECT_DIR}/image-creation" \
+    --include='*.sh' --include='*.py' 2>/dev/null || true
+  grep -rlI $'\r' "${PROJECT_DIR}/scripts/system-files" 2>/dev/null || true
+)"
+if [ -n "${CRLF_FILES}" ]; then
+  error "These scripts have Windows line endings (CRLF) and would break on the Pi.\n  Convert them to LF first (or re-checkout the files):\n${CRLF_FILES}"
+fi
+
 # --- SSH multiplexing (single login for all ssh/rsync calls) ---
 SSH_SOCK="/tmp/deploy-ssh-$$"
 SSH_OPTS="-o ControlMaster=auto -o ControlPath=${SSH_SOCK} -o ControlPersist=yes"
