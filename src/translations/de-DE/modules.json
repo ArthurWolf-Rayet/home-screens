@@ -656,6 +656,7 @@
       "cooked": "Dem Koch danken",
       "thanksTitle": "Wer bedankt sich beim Koch?",
       "thanksFor": "Danke für {meal}",
+      "thanked": "{member} war dankbar für {meal}",
       "thanksLoading": "Deine Familie wird geladen…",
       "thanksFailed": "Deine Familie konnte nicht geladen werden. Versuch es noch einmal.",
       "thanksNoMembers": "Füge deine Familie unter {place} hinzu, um Danke zu sagen.",

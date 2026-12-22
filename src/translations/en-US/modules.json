@@ -656,6 +656,7 @@
       "cooked": "Send thanks to chef",
       "thanksTitle": "Who is thanking the chef?",
       "thanksFor": "Thanks for {meal}",
+      "thanked": "{member} was thankful for {meal}",
       "thanksLoading": "Loading your family…",
       "thanksFailed": "Your family could not be loaded. Try again.",
       "thanksNoMembers": "Add your family in {place} to say thanks.",

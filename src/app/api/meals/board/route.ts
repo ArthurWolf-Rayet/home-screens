@@ -13,9 +13,11 @@ import { addMealThankToTodos } from '@/lib/meal-thanks';
 import { mealHasRecipe } from '@/lib/meal-recipe';
 import { wallMayPlanMeals, wallPlanDayOpen } from '@/lib/meal-plan-wall';
 import { validateMealBoard } from '@/lib/meal-validation';
+import { getWeekDatesForRange } from '@/lib/meal-constants';
 import {
   boardChoiceAt, boardSlotAt, chooseBoardMeal, cookBoardMeal, emptyMealBoard, mealBoardEffort, normalizeMealBoardState,
-  setBoardAims, setBoardChoiceTime, setBoardConfirmed, setBoardMark, settleMealBoard, toggleBoardTakenOut, unchooseBoardMeal,
+  recordBoardThanks, setBoardAims, setBoardChoiceTime, setBoardConfirmed, setBoardMark, settleMealBoard, swapBoardPlan,
+  toggleBoardTakenOut, unchooseBoardMeal, undoBoardPlanSwap,
 } from '@/lib/meal-board';
 import { updateTodoData } from '@/lib/todo-data';
 import { asObject } from '@/lib/todo-api';
@@ -37,11 +39,17 @@ function slotOf(value: unknown): MealSlotType | null {
  *
  * Actions:
  * - `choose` (`date`, `slot`, `mealId`, optional `time`): put a saved meal in
- *   today's chosen block for one meal time.
- * - `unchoose` (`date`, `slot`): take the choice back; the meal returns to its list.
+ *   today's chosen block for one meal time. In a Home Screens plan, the meal
+ *   is swapped into that slot from elsewhere in this week's plan, and the
+ *   meal it replaces takes its place on the week; a meal not planned this
+ *   week simply takes the slot.
+ * - `unchoose` (`date`, `slot`): take the choice back; the swap is reversed
+ *   and the meal returns to its list.
  * - `cook` (`date`, `slot`, `memberId`, optional `mealName` and `mealId`): the
- *   meal was made and `memberId` is thanking the chef; it leaves the board for
- *   the week and a thank line goes on the shared "Thanks" list. The clients
+ *   meal was made and `memberId` is thanking the chef; that meal time is marked
+ *   cooked for that day, a thank line goes on the shared "Thanks" list, and the
+ *   thank-you shows in that meal time for the rest of the day. Other days keep
+ *   their planned meals. The clients
  *   pass the meal name and id they showed, so the thank still lands if the
  *   board changed between the tap and the request. A dish still in the recipe
  *   book keeps its recipe id on the thanks item; anything else is plain text.
@@ -89,6 +97,7 @@ export const POST = withDisplayAuth(async (request: NextRequest) => {
   const { settings, savedMeals } = stored;
   const today = await householdToday();
   const weekStartDay = settings.weekStartDay;
+  const weekDates = getWeekDatesForRange(today, weekStartDay);
 
   const slot = slotOf(body.slot);
   const date = typeof body.date === 'string' ? body.date : '';
@@ -202,6 +211,7 @@ export const POST = withDisplayAuth(async (request: NextRequest) => {
     const start = normalizeMealBoardState(current.board);
     const settled = settleMealBoard(start, today, current.settings.weekStartDay);
     let next: MealBoardState = settled;
+    let nextPlan = current.plan;
 
     switch (action) {
       case 'choose': {
@@ -210,17 +220,32 @@ export const POST = withDisplayAuth(async (request: NextRequest) => {
         const effort: MealBoardEffort = body.effort === 'easy' || body.effort === 'effort'
           ? body.effort as MealBoardEffort
           : mealBoardEffort(chosenMeal);
+        const swapped = current.settings.planSource !== 'mealie'
+          ? swapBoardPlan(current.plan, date as string, slot!, chosenMeal.id, weekDates)
+          : { plan: current.plan, from: undefined };
+        nextPlan = swapped.plan;
         next = chooseBoardMeal(settled, {
           date: date as string, slot: slot!, mealId: chosenMeal.id, effort,
+          ...(swapped.from ? { from: swapped.from } : {}),
           ...(typeof body.time === 'string' ? { time: body.time } : {}),
         });
         break;
       }
-      case 'unchoose':
+      case 'unchoose': {
+        const choice = boardChoiceAt(settled, date as string, slot!);
+        if (choice && current.settings.planSource !== 'mealie') {
+          nextPlan = undoBoardPlanSwap(current.plan, choice);
+        }
         next = unchooseBoardMeal(settled, date as string, slot!);
         break;
+      }
       case 'cook': {
-        next = cookBoardMeal(settled, date as string, slot!, current.settings.weekStartDay, cookKey);
+        next = cookBoardMeal(settled, date as string, slot!, cookKey);
+        if (thank) {
+          next = recordBoardThanks(next, {
+            date: date as string, slot: slot!, memberName: thank.memberName, mealName: thank.mealName,
+          });
+        }
         break;
       }
       case 'confirm':
@@ -266,11 +291,11 @@ export const POST = withDisplayAuth(async (request: NextRequest) => {
         break;
     }
 
-    if (next === start) return current;
+    if (next === start && nextPlan === current.plan) return current;
     changed = true;
     const invalid = validateMealBoard(next);
     if (invalid) throw NextResponse.json({ error: invalid }, { status: 400 });
-    return { ...current, board: next };
+    return { ...current, board: next, ...(nextPlan !== current.plan ? { plan: nextPlan } : {}) };
   });
 
   // A change that only settled an old choice still writes the settled board;

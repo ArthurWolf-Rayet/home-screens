@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { MealBoardState, MealSettings, SavedMeal } from '@/types/config';
 import {
-  boardMarkFor, boardSlotAt, boardThawItems, cameHomeFactsFromState, chooseBoardMeal, cookBoardMeal, emptyMealBoard, isCameHomeStateKey,
-  mealBoardEffort, mealBoardLists, mealBoardPlanLists, normalizeMealBoardState, parseCameHomeFacts, setBoardAims, setBoardChoiceTime,
-  setBoardConfirmed, setBoardMark, settleMealBoard, suggestBoardList, toggleBoardTakenOut, unchooseBoardMeal, whatsInIt, type CameHomeFacts,
+  boardChoiceAt, boardMarkFor, boardSlotAt, boardThanksAt, boardThawItems, cameHomeFactsFromState, chooseBoardMeal, cookBoardMeal,
+  emptyMealBoard, isCameHomeStateKey, mealBoardEffort, mealBoardLists, mealBoardPlanLists, normalizeMealBoardState, parseCameHomeFacts,
+  recordBoardThanks, setBoardAims, setBoardChoiceTime, setBoardConfirmed, setBoardMark, settleMealBoard, suggestBoardList, swapBoardPlan,
+  toggleBoardTakenOut, unchooseBoardMeal, undoBoardPlanSwap, whatsInIt, type CameHomeFacts,
 } from '../meal-board';
 
 function meal(id: string, name: string, extra: Partial<SavedMeal> = {}): SavedMeal {
@@ -69,8 +70,9 @@ describe('this week\'s plan on the board', () => {
     expect(setBoardConfirmed(confirmed, TODAY, 'dinner', dinner.key, true)).toBe(confirmed);
     const off = setBoardConfirmed(confirmed, TODAY, 'dinner', dinner.key, false);
     expect(boardSlotAt(off, TODAY, 'dinner', plan, meals, 'monday')?.confirmed).toBe(false);
-    const cooked = cookBoardMeal(confirmed, TODAY, 'dinner', 'monday', 'hard1');
+    const cooked = cookBoardMeal(confirmed, TODAY, 'dinner', 'hard1');
     expect(boardSlotAt(cooked, TODAY, 'dinner', plan, meals, 'monday')).toBeNull();
+    expect(boardSlotAt(cooked, '2026-12-22', 'dinner', plan, meals, 'monday')?.name).toBe('Roast');
     expect(cooked.confirmed).toEqual([]);
   });
 
@@ -100,13 +102,18 @@ describe('normalizeMealBoardState', () => {
         { date: TODAY, slot: 'teatime', mealId: 'c' },
         { date: TODAY, slot: 'dinner', mealId: 'dupe' },
       ],
-      cooked: [{ mealId: 'x', week: TODAY, extra: 1 }, { mealId: 'x', week: TODAY }, { mealId: 'y', week: 'nope' }],
+      cooked: [
+        { date: TODAY, slot: 'dinner', mealId: 'x', extra: 1 },
+        { date: TODAY, slot: 'dinner', mealId: 'dupe' },
+        { date: TODAY, slot: 'teatime', mealId: 'bad-slot' },
+        { mealId: 'old-week-form', week: TODAY },
+      ],
       marks: { a: { useFirst: true, useBy: '2026-12-24' }, b: {}, c: { useBy: 'garbage' } },
       aims: { easy: 5.4 },
       lastPicked: 'effort',
     });
     expect(state.chosen).toEqual([{ date: TODAY, slot: 'dinner', mealId: 'a', time: '18:30', takenOut: ['chicken'] }]);
-    expect(state.cooked).toEqual([{ mealId: 'x', week: TODAY }]);
+    expect(state.cooked).toEqual([{ date: TODAY, slot: 'dinner', mealId: 'x' }]);
     expect(state.marks).toEqual({ a: { useFirst: true, useBy: '2026-12-24' } });
     expect(state.aims).toEqual({ easy: 5, effort: 3 });
     expect(state.lastPicked).toBe('effort');
@@ -114,18 +121,26 @@ describe('normalizeMealBoardState', () => {
 });
 
 describe('settleMealBoard', () => {
-  it('drops past choices and cooked meals from past weeks', () => {
+  it('drops past choices, cooked meals and thank-yous from earlier days', () => {
     const board: MealBoardState = {
       ...emptyMealBoard(),
       chosen: [
         { date: '2026-12-20', slot: 'dinner', mealId: 'a' },
         { date: TODAY, slot: 'dinner', mealId: 'b' },
       ],
-      cooked: [{ mealId: 'x', week: '2026-12-14' }, { mealId: 'y', week: TODAY }],
+      cooked: [
+        { date: '2026-12-20', slot: 'dinner', mealId: 'x' },
+        { date: TODAY, slot: 'dinner', mealId: 'y' },
+      ],
+      thanks: [
+        { date: '2026-12-20', slot: 'dinner', memberName: 'Ava', mealName: 'Old' },
+        { date: TODAY, slot: 'dinner', memberName: 'Ava', mealName: 'New' },
+      ],
     };
     const next = settleMealBoard(board, TODAY, 'monday');
     expect(next.chosen.map((c) => c.mealId)).toEqual(['b']);
     expect(next.cooked.map((c) => c.mealId)).toEqual(['y']);
+    expect(next.thanks.map((t) => t.mealName)).toEqual(['New']);
   });
 
   it('returns the same state when nothing is stale', () => {
@@ -178,19 +193,31 @@ describe('lists, choosing, cooking', () => {
     expect(board.chosen[0].time).toBeUndefined();
   });
 
-  it('cooking leaves the meal off the board for the week and clears its mark', () => {
+  it('cooking marks only that meal time cooked, clears its mark, and keeps the recipe on the list', () => {
     let board = setBoardMark(emptyMealBoard(), 'hard1', { useFirst: true, useBy: '2026-12-22' });
     board = chooseBoardMeal(board, { date: TODAY, slot: 'dinner', mealId: 'hard1', effort: 'effort' });
-    board = cookBoardMeal(board, TODAY, 'dinner', 'monday');
+    board = cookBoardMeal(board, TODAY, 'dinner');
     expect(board.chosen).toHaveLength(0);
     expect(board.marks.hard1).toBeUndefined();
-    expect(mealBoardLists(board, meals, TODAY, 'monday').effort).toHaveLength(0);
-    // Next week it is back.
-    const nextWeek = '2026-12-28';
-    expect(mealBoardLists(settleMealBoard(board, nextWeek, 'monday'), meals, nextWeek, 'monday').effort).toHaveLength(1);
+    expect(board.cooked).toEqual([{ date: TODAY, slot: 'dinner', mealId: 'hard1' }]);
+    // Cooked belongs to that meal time, so the recipe stays in the chooser.
+    expect(mealBoardLists(board, meals, TODAY, 'monday').effort.map((r) => r.meal.id)).toEqual(['hard1']);
+    // Tomorrow it can be chosen again.
+    const nextDay = '2026-12-22';
+    expect(mealBoardLists(settleMealBoard(board, nextDay, 'monday'), meals, nextDay, 'monday').effort).toHaveLength(1);
   });
 
-  it('cooks a typed plan meal by its text key so it leaves the board too', () => {
+  it('choosing a meal again clears a cooked mark and thank-you for that meal time', () => {
+    let board = chooseBoardMeal(emptyMealBoard(), { date: TODAY, slot: 'dinner', mealId: 'hard1', effort: 'effort' });
+    board = cookBoardMeal(board, TODAY, 'dinner');
+    board = recordBoardThanks(board, { date: TODAY, slot: 'dinner', memberName: 'Ava', mealName: 'Roast' });
+    board = chooseBoardMeal(board, { date: TODAY, slot: 'dinner', mealId: 'hard1', effort: 'effort' });
+    expect(board.cooked).toEqual([]);
+    expect(board.thanks).toEqual([]);
+    expect(boardSlotAt(board, TODAY, 'dinner', [], meals, 'monday')?.name).toBe('Roast');
+  });
+
+  it('cooks a typed plan meal by its text key so that meal time goes blank', () => {
     const plan = [
       { date: TODAY, slot: 'dinner' as const, customText: 'Takeaway' },
       { date: '2026-12-22', slot: 'dinner' as const, customText: 'Leftovers' },
@@ -198,10 +225,13 @@ describe('lists, choosing, cooking', () => {
     const board = emptyMealBoard();
     const slot = boardSlotAt(board, TODAY, 'dinner', plan, [], 'monday');
     expect(slot?.key).toBe('text:Takeaway');
-    const cooked = cookBoardMeal(board, TODAY, 'dinner', 'monday', slot?.key);
+    const cooked = cookBoardMeal(board, TODAY, 'dinner', slot?.key);
     expect(boardSlotAt(cooked, TODAY, 'dinner', plan, [], 'monday')).toBeNull();
     const tomorrow = boardSlotAt(cooked, '2026-12-22', 'dinner', plan, [], 'monday');
-    const afterTomorrow = cookBoardMeal(cooked, '2026-12-22', 'dinner', 'monday', tomorrow?.key);
+    expect(tomorrow?.name).toBe('Leftovers');
+    expect(mealBoardPlanLists(cooked, plan, [], ['2026-12-21', '2026-12-22'], ['dinner'], TODAY, 'monday').easy
+      .map((r) => r.name)).toEqual(['Leftovers']);
+    const afterTomorrow = cookBoardMeal(cooked, '2026-12-22', 'dinner', tomorrow?.key);
     expect(mealBoardPlanLists(afterTomorrow, plan, [], ['2026-12-21', '2026-12-22'], ['dinner'], TODAY, 'monday').easy).toEqual([]);
   });
 
@@ -209,6 +239,71 @@ describe('lists, choosing, cooking', () => {
     const board = emptyMealBoard();
     expect(setBoardAims(board, { easy: 4 })).toBe(board);
     expect(setBoardAims(board, { easy: 6.7, effort: 100 }).aims).toEqual({ easy: 7, effort: 28 });
+  });
+});
+
+describe('swapping today\'s plan from the board', () => {
+  const week = ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27'];
+  const plan = [
+    { date: TODAY, slot: 'lunch' as const, mealId: 'lasagna' },
+    { date: '2026-12-24', slot: 'lunch' as const, mealId: 'pasta' },
+    { date: '2026-12-22', slot: 'dinner' as const, mealId: 'curry' },
+  ];
+
+  it('swaps the chosen meal from another day into today and puts today\'s meal in its place', () => {
+    const swapped = swapBoardPlan(plan, TODAY, 'lunch', 'pasta', week);
+    expect(swapped.from).toEqual({ date: '2026-12-24', slot: 'lunch' });
+    expect(swapped.plan.find((p) => p.date === TODAY && p.slot === 'lunch')?.mealId).toBe('pasta');
+    expect(swapped.plan.find((p) => p.date === '2026-12-24' && p.slot === 'lunch')?.mealId).toBe('lasagna');
+  });
+
+  it('puts a meal not planned this week in today\'s slot, leaving the rest of the week alone', () => {
+    const swapped = swapBoardPlan(plan, TODAY, 'lunch', 'new-meal', week);
+    expect(swapped.from).toBeUndefined();
+    expect(swapped.plan.find((p) => p.date === TODAY && p.slot === 'lunch')?.mealId).toBe('new-meal');
+    expect(swapped.plan.find((p) => p.date === '2026-12-24' && p.slot === 'lunch')?.mealId).toBe('pasta');
+  });
+
+  it('returns the same plan when the chosen meal is already planned there', () => {
+    expect(swapBoardPlan(plan, TODAY, 'lunch', 'lasagna', week).plan).toBe(plan);
+  });
+
+  it('takes the swap back with the choice', () => {
+    const swapped = swapBoardPlan(plan, TODAY, 'lunch', 'pasta', week);
+    const board = chooseBoardMeal(emptyMealBoard(), {
+      date: TODAY, slot: 'lunch', mealId: 'pasta', effort: 'easy', from: swapped.from,
+    });
+    const choice = boardChoiceAt(board, TODAY, 'lunch')!;
+    expect(choice.from).toEqual({ date: '2026-12-24', slot: 'lunch' });
+    const back = undoBoardPlanSwap(swapped.plan, choice);
+    expect(back.find((p) => p.date === TODAY && p.slot === 'lunch')?.mealId).toBe('lasagna');
+    expect(back.find((p) => p.date === '2026-12-24' && p.slot === 'lunch')?.mealId).toBe('pasta');
+  });
+});
+
+describe('thanks on the board', () => {
+  it('shows a thank-you for that day only; a new day drops it', () => {
+    const board = recordBoardThanks(emptyMealBoard(), {
+      date: TODAY, slot: 'lunch', memberName: 'Gaius', mealName: 'Pasta',
+    });
+    expect(boardThanksAt(board, TODAY, 'lunch')).toEqual({
+      date: TODAY, slot: 'lunch', memberName: 'Gaius', mealName: 'Pasta',
+    });
+    expect(boardThanksAt(board, TODAY, 'dinner')).toBeUndefined();
+    const nextDay = settleMealBoard(board, '2026-12-22', 'monday');
+    expect(boardThanksAt(nextDay, '2026-12-22', 'lunch')).toBeUndefined();
+    expect(nextDay.thanks).toEqual([]);
+  });
+
+  it('replaces the thank-you when another thank is sent for the same meal time', () => {
+    let board = recordBoardThanks(emptyMealBoard(), {
+      date: TODAY, slot: 'lunch', memberName: 'Gaius', mealName: 'Pasta',
+    });
+    board = recordBoardThanks(board, {
+      date: TODAY, slot: 'lunch', memberName: 'Holly', mealName: 'Pasta',
+    });
+    expect(board.thanks).toHaveLength(1);
+    expect(boardThanksAt(board, TODAY, 'lunch')?.memberName).toBe('Holly');
   });
 });
 

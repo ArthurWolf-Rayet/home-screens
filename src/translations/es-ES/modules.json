@@ -672,6 +672,7 @@
       "cooked": "Dar las gracias al chef",
       "thanksTitle": "¿Quién da las gracias al chef?",
       "thanksFor": "Gracias por {meal}",
+      "thanked": "{member} dio las gracias por {meal}",
       "thanksLoading": "Cargando tu familia…",
       "thanksFailed": "No se pudo cargar tu familia. Inténtalo de nuevo.",
       "thanksNoMembers": "Añade a tu familia en {place} para dar las gracias.",

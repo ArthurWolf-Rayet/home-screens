@@ -10,7 +10,7 @@ import {
   SLOT_META, SLOT_ORDER, formatMealTime, getLocalizedDayNames, mealSlotLabel, resolvePlannedMealTime,
 } from '@/lib/meal-constants';
 import {
-  boardSlotAt, boardThawItems, mealBoardPlanLists, whatsInIt,
+  boardSlotAt, boardThanksAt, boardThawItems, mealBoardPlanLists, whatsInIt,
 } from '@/lib/meal-board';
 import { isoWeekday } from '@/lib/iso-date';
 import { withAlpha } from '@/lib/hex-color';
@@ -99,6 +99,7 @@ export function BoardView({
     const meta = SLOT_META[slot];
     const label = mealSlotLabel(settings, slot, t);
     const slotMeal = boardSlotAt(board, todayISO, slot, plan, savedMeals, settings.weekStartDay);
+    const thank = boardThanksAt(board, todayISO, slot);
     const choiceTime = slotMeal
       ? slotMeal.choice?.time ?? resolvePlannedMealTime(slotMeal.planned, slot, settings.defaultSlotTimes)
       : undefined;
@@ -212,8 +213,14 @@ export function BoardView({
             </>
           ) : (
             <div className="flex items-center justify-between gap-2">
-              <span className="italic" style={{ fontSize: '0.7em', opacity: 0.45 }}>
-                {t('meal-planner.board.nothingChosen')}
+              <span
+                data-testid={thank ? 'board-thanks' : undefined}
+                className={thank ? undefined : 'italic'}
+                style={{ fontSize: '0.7em', opacity: thank ? 0.75 : 0.45 }}
+              >
+                {thank
+                  ? t('meal-planner.board.thanked', { member: thank.memberName, meal: thank.mealName })
+                  : t('meal-planner.board.nothingChosen')}
               </span>
               {canChange && (
                 <button

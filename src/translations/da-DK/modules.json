@@ -656,6 +656,7 @@
       "cooked": "Sig tak til kokken",
       "thanksTitle": "Hvem takker kokken?",
       "thanksFor": "Tak for {meal}",
+      "thanked": "{member} takkede for {meal}",
       "thanksLoading": "Indlæser din familie…",
       "thanksFailed": "Din familie kunne ikke indlæses. Prøv igen.",
       "thanksNoMembers": "Tilføj din familie under {place} for at sige tak.",

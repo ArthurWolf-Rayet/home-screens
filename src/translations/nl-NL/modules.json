@@ -656,6 +656,7 @@
       "cooked": "Bedank de kok",
       "thanksTitle": "Wie bedankt de kok?",
       "thanksFor": "Bedankt voor {meal}",
+      "thanked": "{member} bedankte zich voor {meal}",
       "thanksLoading": "Je familie wordt geladen…",
       "thanksFailed": "Je familie kon niet worden geladen. Probeer het opnieuw.",
       "thanksNoMembers": "Voeg je familie eerst toe bij {place} om te bedanken.",

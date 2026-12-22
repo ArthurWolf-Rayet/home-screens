@@ -4741,6 +4741,14 @@ export interface MealBoardMark {
   useBy?: string;
 }
 
+/** Where a meal sat in this week's plan before the board swapped it. */
+export interface MealBoardChoiceOrigin {
+  /** Day it was planned for, as `YYYY-MM-DD`. */
+  date: string;
+  /** Which meal of the day. */
+  slot: MealSlotType;
+}
+
 /** A meal chosen on the board for one meal time of one day. */
 export interface MealBoardChoice {
   /** Day it was chosen for, as `YYYY-MM-DD`. */
@@ -4749,6 +4757,12 @@ export interface MealBoardChoice {
   slot: MealSlotType;
   /** The saved meal chosen (see SavedMeal). */
   mealId: string;
+  /**
+   * The meal time the chosen meal came from in this week's plan
+   *
+   * Set when choosing on the board swapped today's planned meal with another meal in the week, so taking the choice back can put both meals where they were.
+   */
+  from?: MealBoardChoiceOrigin;
   /**
    * Serving time for this choice, as `HH:MM`
    *
@@ -4759,12 +4773,26 @@ export interface MealBoardChoice {
   takenOut?: string[];
 }
 
-/** A meal that was marked cooked, and the week it was cooked in. */
+/** A meal marked cooked, for one meal time of one day. */
 export interface MealBoardCooked {
-  /** The saved meal (see SavedMeal). */
+  /** Day it was cooked, as `YYYY-MM-DD`. */
+  date: string;
+  /** Which meal of the day. */
+  slot: MealSlotType;
+  /** The meal cooked: a saved meal's id, or `text:<name>` for a typed plan meal. */
   mealId: string;
-  /** The week it was cooked in, as the date that week starts on. */
-  week: string;
+}
+
+/** A thank-you shown in one meal time of one day, after its meal was cooked. */
+export interface MealBoardThanks {
+  /** Day the meal was cooked, as `YYYY-MM-DD`. */
+  date: string;
+  /** Which meal of the day. */
+  slot: MealSlotType;
+  /** The person who thanked the chef. */
+  memberName: string;
+  /** The meal they thanked the chef for. */
+  mealName: string;
 }
 
 /** A meal a grown-up confirmed for one meal time of one day. */
@@ -4793,6 +4821,8 @@ export interface MealBoardAims {
 export interface MealBoardState {
   chosen: MealBoardChoice[];
   cooked: MealBoardCooked[];
+  /** Thank-yous for meals cooked today, shown in their meal time until the day ends. */
+  thanks: MealBoardThanks[];
   /** Meals a grown-up confirmed for a meal time, so others know it is locked in. */
   confirmed: MealBoardConfirmed[];
   marks: Record<string, MealBoardMark>;

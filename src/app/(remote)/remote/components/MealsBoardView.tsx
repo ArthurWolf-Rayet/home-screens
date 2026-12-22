@@ -11,7 +11,7 @@ import {
   getWeekDatesForRange, mealSlotLabel, resolveMealTimeFormat, resolvePlannedMealTime,
 } from '@/lib/meal-constants';
 import {
-  boardMarkFor, boardSlotAt, boardThawItems, mealBoardEffort, mealBoardPlanLists, whatsInIt, type BoardThawItem,
+  boardMarkFor, boardSlotAt, boardThanksAt, boardThawItems, mealBoardEffort, mealBoardPlanLists, whatsInIt, type BoardThawItem,
 } from '@/lib/meal-board';
 import { isoWeekday } from '@/lib/iso-date';
 import { withAlpha } from '@/lib/hex-color';
@@ -195,6 +195,7 @@ export default function MealsBoardView({
   const renderChosen = (s: MealSlotType) => {
     const meta = SLOT_META[s];
     const slotMeal = boardSlotAt(board, todayISO, s, plan, savedMeals, settings.weekStartDay);
+    const thank = boardThanksAt(board, todayISO, s);
     const isPicked = s === slot;
     const time = slotMeal
       ? slotMeal.choice?.time ?? resolvePlannedMealTime(slotMeal.planned, s, settings.defaultSlotTimes)
@@ -319,7 +320,14 @@ export default function MealsBoardView({
           </div>
         ) : (
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
-            <span style={{ fontSize: 12, color: 'var(--hs-text-faint)' }}>{tBoard('nothingChosen')}</span>
+            <span
+              data-testid={thank ? 'meals-board-thanks' : undefined}
+              style={{ fontSize: 12, color: thank ? 'var(--hs-text-muted)' : 'var(--hs-text-faint)' }}
+            >
+              {thank
+                ? tBoard('thanked', { member: thank.memberName, meal: thank.mealName })
+                : tBoard('nothingChosen')}
+            </span>
             <PrimaryButton
               compact
               disabled={busy}

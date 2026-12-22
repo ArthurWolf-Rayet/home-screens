@@ -37,6 +37,10 @@ export function validateMealBoard(board: unknown): string | null {
   if (!isRecord(board)) return 'The meal board must be an object.';
   if (board.chosen !== undefined && !Array.isArray(board.chosen)) return 'The meal board choices must be a list.';
   if (board.cooked !== undefined && !Array.isArray(board.cooked)) return 'The meal board cooked meals must be a list.';
+  if (board.thanks !== undefined && !Array.isArray(board.thanks)) return 'The meal board thank-yous must be a list.';
+  if (Array.isArray(board.thanks) && board.thanks.some((t) => !isRecord(t) || typeof t.date !== 'string' || typeof t.slot !== 'string' || typeof t.memberName !== 'string' || typeof t.mealName !== 'string')) {
+    return 'Each meal board thank-you needs a date, a meal time, a person and a meal.';
+  }
   if (board.confirmed !== undefined && !Array.isArray(board.confirmed)) return 'The meal board confirmations must be a list.';
   if (board.marks !== undefined && !isRecord(board.marks)) return 'The meal board marks must be an object.';
   if (board.aims !== undefined && !isRecord(board.aims)) return 'The meal board aims must be an object.';

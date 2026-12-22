@@ -1,10 +1,10 @@
 import type {
-  MealBoardAims, MealBoardChoice, MealBoardEffort, MealBoardMark, MealBoardState, MealIngredient,
-  MealSettings, MealSlotType, PlannedMeal, SavedMeal, WeekStartDay,
+  MealBoardAims, MealBoardChoice, MealBoardChoiceOrigin, MealBoardCooked, MealBoardEffort, MealBoardMark, MealBoardState,
+  MealBoardThanks, MealIngredient, MealSettings, MealSlotType, PlannedMeal, SavedMeal, WeekStartDay,
 } from '@/types/config';
 import { formatClockTime } from './clock-time';
 import { groceryItemKey } from './grocery-checks';
-import { fromISODate, getWeekRange, resolveMealWithEntry, toISODate } from './meal-constants';
+import { SLOT_ORDER, fromISODate, getWeekRange, resolveMealWithEntry, toISODate } from './meal-constants';
 
 /**
  * The rules of the meal board, as pure functions.
@@ -41,7 +41,7 @@ export const MAX_BOARD_AIM = 28;
 export const CAME_HOME_STATE_SUFFIX = ':meal-came-home';
 
 export function emptyMealBoard(): MealBoardState {
-  return { chosen: [], cooked: [], confirmed: [], marks: {}, aims: { ...DEFAULT_BOARD_AIMS } };
+  return { chosen: [], cooked: [], thanks: [], confirmed: [], marks: {}, aims: { ...DEFAULT_BOARD_AIMS } };
 }
 
 /** True for a plugin shared-state key that carries "what came home" facts. */
@@ -95,6 +95,10 @@ function normalizeChoice(raw: unknown): MealBoardChoice | null {
   const c = raw as Record<string, unknown>;
   if (!isISODate(c.date) || !isSlot(c.slot) || typeof c.mealId !== 'string' || !c.mealId) return null;
   const choice: MealBoardChoice = { date: c.date, slot: c.slot, mealId: c.mealId };
+  if (c.from && typeof c.from === 'object' && !Array.isArray(c.from)) {
+    const f = c.from as Record<string, unknown>;
+    if (isISODate(f.date) && isSlot(f.slot)) choice.from = { date: f.date, slot: f.slot };
+  }
   if (typeof c.time === 'string' && TIME.test(c.time)) choice.time = c.time;
   if (Array.isArray(c.takenOut)) {
     const keys = [...new Set(c.takenOut.filter((v): v is string => typeof v === 'string' && v.length > 0))];
@@ -123,9 +127,9 @@ export function normalizeMealBoardState(raw: unknown): MealBoardState {
     for (const item of r.cooked) {
       if (!item || typeof item !== 'object') continue;
       const c = item as Record<string, unknown>;
-      if (typeof c.mealId === 'string' && c.mealId && isISODate(c.week)
-        && !out.cooked.some((x) => x.mealId === c.mealId && x.week === c.week)) {
-        out.cooked.push({ mealId: c.mealId, week: c.week });
+      if (isISODate(c.date) && isSlot(c.slot) && typeof c.mealId === 'string' && c.mealId
+        && !out.cooked.some((x) => x.date === c.date && x.slot === c.slot)) {
+        out.cooked.push({ date: c.date, slot: c.slot, mealId: c.mealId });
       }
     }
   }
@@ -136,6 +140,18 @@ export function normalizeMealBoardState(raw: unknown): MealBoardState {
       if (isISODate(c.date) && isSlot(c.slot) && typeof c.mealId === 'string' && c.mealId
         && !out.confirmed.some((x) => x.date === c.date && x.slot === c.slot)) {
         out.confirmed.push({ date: c.date, slot: c.slot, mealId: c.mealId });
+      }
+    }
+  }
+  if (Array.isArray(r.thanks)) {
+    for (const item of r.thanks) {
+      if (!item || typeof item !== 'object') continue;
+      const t = item as Record<string, unknown>;
+      if (isISODate(t.date) && isSlot(t.slot)
+        && typeof t.memberName === 'string' && t.memberName.trim()
+        && typeof t.mealName === 'string' && t.mealName.trim()
+        && !out.thanks.some((x) => x.date === t.date && x.slot === t.slot)) {
+        out.thanks.push({ date: t.date, slot: t.slot, memberName: t.memberName.trim(), mealName: t.mealName.trim() });
       }
     }
   }
@@ -156,18 +172,19 @@ export function normalizeMealBoardState(raw: unknown): MealBoardState {
 }
 
 /**
- * Put the board in step with today: choices for days gone by are dropped (an
- * unchosen or uncooked meal returns to its list by itself, because the lists
- * are the library) and cooked meals from past weeks are forgotten.
+ * Put the board in step with today: choices, cooked meals, confirmations and
+ * thank-yous for days gone by are dropped. A meal cooked yesterday is gone, so
+ * a new day shows that day's planned meals.
  */
-export function settleMealBoard(board: MealBoardState, todayISO: string, weekStartDay: WeekStartDay): MealBoardState {
-  const week = boardWeekKey(todayISO, weekStartDay);
+export function settleMealBoard(board: MealBoardState, todayISO: string, _weekStartDay: WeekStartDay): MealBoardState {
   const chosen = board.chosen.filter((c) => c.date >= todayISO);
-  const cooked = board.cooked.filter((c) => c.week >= week);
+  const cooked = (board.cooked ?? []).filter((c) => c.date >= todayISO);
   const confirmed = (board.confirmed ?? []).filter((c) => c.date >= todayISO);
-  if (chosen.length === board.chosen.length && cooked.length === board.cooked.length
-    && confirmed.length === (board.confirmed ?? []).length) return board;
-  return { ...board, chosen, cooked, confirmed };
+  // A thank-you lasts for its day only; the next day shows that day's plan.
+  const thanks = (board.thanks ?? []).filter((t) => t.date >= todayISO);
+  if (chosen.length === board.chosen.length && cooked.length === (board.cooked ?? []).length
+    && confirmed.length === (board.confirmed ?? []).length && thanks.length === (board.thanks ?? []).length) return board;
+  return { ...board, chosen, cooked, confirmed, thanks };
 }
 
 // ── What came home (from a plugin's shared state) ────────────────────
@@ -324,23 +341,22 @@ function byRowUrgency(a: MealBoardRow, b: MealBoardRow): number {
 
 /**
  * The two lists the chooser offers: the family's saved meals split by effort,
- * leaving out meals cooked this week and meals chosen for a meal time (they
- * sit in the chosen block). "Use first" meals lead their list. Mealie recipes
- * are not on the chooser's lists.
+ * leaving out meals chosen for a meal time (they sit in the chosen block).
+ * "Use first" meals lead their list. Mealie recipes are not on the chooser's
+ * lists. Cooking a meal does not take it off these lists: cooked belongs to a
+ * meal time, not to the recipe.
  */
 export function mealBoardLists(
   board: MealBoardState,
   savedMeals: readonly SavedMeal[],
-  todayISO: string,
-  weekStartDay: WeekStartDay,
+  _todayISO: string,
+  _weekStartDay: WeekStartDay,
   facts: CameHomeFacts = NO_CAME_HOME,
 ): MealBoardLists {
-  const week = boardWeekKey(todayISO, weekStartDay);
-  const cooked = new Set(board.cooked.filter((c) => c.week === week).map((c) => c.mealId));
   const chosen = new Set(board.chosen.map((c) => c.mealId));
   const lists: MealBoardLists = { easy: [], effort: [] };
   for (const meal of savedMeals) {
-    if (isMealie(meal) || cooked.has(meal.id) || chosen.has(meal.id)) continue;
+    if (isMealie(meal) || chosen.has(meal.id)) continue;
     const effort = mealBoardEffort(meal);
     const mark = boardMarkFor(meal, board, facts);
     lists[effort].push({ meal, effort, useFirst: mark.useFirst, useBy: mark.useBy });
@@ -382,7 +398,8 @@ export function boardMealKey(
 /**
  * This week's planned meals as the board's two lists, Easy and Effort, sorted
  * by day and meal time. Today's meal times sit in the chosen block instead, and
- * meals cooked this week are left out. A meal's list comes from its difficulty
+ * a meal time that was cooked is left out. Other days keep their meals, even
+ * when the same dish is planned again. A meal's list comes from its difficulty
  * in the recipe library (`mealBoardEffort`).
  */
 export function mealBoardPlanLists(
@@ -392,11 +409,9 @@ export function mealBoardPlanLists(
   weekDates: readonly string[],
   slots: readonly MealSlotType[],
   todayISO: string,
-  weekStartDay: WeekStartDay,
+  _weekStartDay: WeekStartDay,
   facts: CameHomeFacts = NO_CAME_HOME,
 ): MealBoardPlanLists {
-  const week = boardWeekKey(todayISO, weekStartDay);
-  const cooked = new Set(board.cooked.filter((c) => c.week === week).map((c) => c.mealId));
   const lists: MealBoardPlanLists = { easy: [], effort: [] };
   for (const date of weekDates) {
     if (date === todayISO) continue;
@@ -404,7 +419,7 @@ export function mealBoardPlanLists(
       const resolved = resolveMealWithEntry(date, slot, plan as PlannedMeal[], savedMeals as SavedMeal[]);
       if (!resolved.name) continue;
       const key = boardMealKey(resolved.meal, resolved.planned, resolved.name);
-      if (key && cooked.has(key)) continue;
+      if (key && boardCookedAt(board, date, slot)?.mealId === key) continue;
       const effort = resolved.meal ? mealBoardEffort(resolved.meal) : 'easy';
       const mark = resolved.meal ? boardMarkFor(resolved.meal, board, facts) : { useFirst: false, useBy: null };
       lists[effort].push({
@@ -423,8 +438,8 @@ export function mealBoardPlanLists(
 
 /**
  * What one meal time of today shows: a board choice made for it, else the
- * meal planned for that day. Null when nothing is planned or the meal was
- * cooked this week. `key` names the dish for confirmation.
+ * meal planned for that day. Null when nothing is planned or that meal time
+ * was cooked. `key` names the dish for confirmation.
  */
 export interface BoardSlotMeal {
   meal: SavedMeal | null;
@@ -444,14 +459,13 @@ export function boardSlotAt(
   slot: MealSlotType,
   plan: readonly PlannedMeal[],
   savedMeals: readonly SavedMeal[],
-  weekStartDay: WeekStartDay,
+  _weekStartDay: WeekStartDay,
 ): BoardSlotMeal | null {
-  const week = boardWeekKey(date, weekStartDay);
-  const cooked = new Set(board.cooked.filter((c) => c.week === week).map((c) => c.mealId));
+  const cooked = boardCookedAt(board, date, slot);
   const choice = boardChoiceAt(board, date, slot);
   if (choice) {
     const meal = savedMeals.find((m) => m.id === choice.mealId) ?? null;
-    if (meal && !cooked.has(meal.id)) {
+    if (meal && cooked?.mealId !== meal.id) {
       return {
         meal,
         name: meal.name,
@@ -467,7 +481,7 @@ export function boardSlotAt(
   const resolved = resolveMealWithEntry(date, slot, plan as PlannedMeal[], savedMeals as SavedMeal[]);
   if (!resolved.name) return null;
   const key = boardMealKey(resolved.meal, resolved.planned, resolved.name);
-  if (!key || cooked.has(key)) return null;
+  if (!key || cooked?.mealId === key) return null;
   return {
     meal: resolved.meal,
     name: resolved.name,
@@ -485,6 +499,11 @@ export function boardChoiceAt(board: MealBoardState, date: string, slot: MealSlo
   return board.chosen.find((c) => c.date === date && c.slot === slot);
 }
 
+/** The cooked record for one meal time of `date`, if that meal time was cooked. */
+export function boardCookedAt(board: MealBoardState, date: string, slot: MealSlotType): MealBoardCooked | undefined {
+  return (board.cooked ?? []).find((c) => c.date === date && c.slot === slot);
+}
+
 export interface BoardChoiceInput {
   date: string;
   slot: MealSlotType;
@@ -493,32 +512,41 @@ export interface BoardChoiceInput {
   effort: MealBoardEffort;
   /** Serving time, when the slot has no usual one. */
   time?: string;
+  /** The meal time the chosen meal left in this week's plan, when choosing swapped it. */
+  from?: MealBoardChoiceOrigin;
 }
 
 /**
  * Choose a meal for one meal time of `date`. Any choice already made for that
  * meal time is replaced, and the same meal chosen for another meal time is
  * taken off there: a meal sits in one place. A repeated choice keeps the
- * "taken out" ticks it already had.
+ * "taken out" ticks it already had. A choice starts the meal time fresh, so a
+ * cooked mark or thank-you for that meal time goes.
  */
 export function chooseBoardMeal(board: MealBoardState, input: BoardChoiceInput): MealBoardState {
-  const { date, slot, mealId, effort, time } = input;
+  const { date, slot, mealId, effort, time, from } = input;
   const existing = boardChoiceAt(board, date, slot);
   const next: MealBoardChoice = {
     date, slot, mealId,
     ...(time && TIME.test(time) ? { time } : existing?.mealId === mealId && existing.time ? { time: existing.time } : {}),
+    ...(existing?.mealId === mealId
+      ? existing.from ? { from: existing.from } : {}
+      : from ? { from } : {}),
     ...(existing?.mealId === mealId && existing.takenOut?.length ? { takenOut: existing.takenOut } : {}),
   };
-  if (existing && existing.mealId === mealId && existing.time === next.time) {
-    if (board.lastPicked === effort) return board;
-    return { ...board, lastPicked: effort };
-  }
   const rest = board.chosen.filter((c) => c.mealId !== mealId && !(c.date === date && c.slot === slot));
   // A different meal is not confirmed yet: confirmation is for one dish.
   const confirmed = existing?.mealId === mealId
     ? board.confirmed
     : (board.confirmed ?? []).filter((c) => !(c.date === date && c.slot === slot));
-  return { ...board, chosen: [...rest, next], confirmed, lastPicked: effort };
+  const cooked = (board.cooked ?? []).filter((c) => !(c.date === date && c.slot === slot));
+  const thanks = (board.thanks ?? []).filter((t) => !(t.date === date && t.slot === slot));
+  const cleared = cooked.length !== (board.cooked ?? []).length || thanks.length !== (board.thanks ?? []).length;
+  if (existing && existing.mealId === mealId && existing.time === next.time && !cleared) {
+    if (board.lastPicked === effort) return board;
+    return { ...board, lastPicked: effort };
+  }
+  return { ...board, chosen: [...rest, next], confirmed, cooked, thanks, lastPicked: effort };
 }
 
 /** Take back the choice for one meal time: the meal returns to its list. */
@@ -527,6 +555,101 @@ export function unchooseBoardMeal(board: MealBoardState, date: string, slot: Mea
   const confirmed = (board.confirmed ?? []).filter((c) => !(c.date === date && c.slot === slot));
   if (next.length === board.chosen.length && confirmed.length === (board.confirmed ?? []).length) return board;
   return { ...board, chosen: next, confirmed };
+}
+
+export interface BoardPlanSwap {
+  plan: PlannedMeal[];
+  /** The meal time the chosen meal left, when it was planned elsewhere in the week. */
+  from?: MealBoardChoiceOrigin;
+}
+
+type PlanMainDish = { mealId: string } | { customText: string };
+
+function planMainDish(entry: PlannedMeal | undefined): PlanMainDish | null {
+  if (!entry) return null;
+  if (entry.mealId) return { mealId: entry.mealId };
+  const typed = entry.customText?.trim();
+  return typed ? { customText: typed } : null;
+}
+
+/** Put a main dish in one plan slot, keeping its time, note and courses; null clears the main dish. */
+function putPlanMainDish(
+  plan: PlannedMeal[],
+  date: string,
+  slot: MealSlotType,
+  dish: PlanMainDish | null,
+): PlannedMeal[] {
+  const existing = plan.find((p) => p.date === date && p.slot === slot);
+  const rest = plan.filter((p) => !(p.date === date && p.slot === slot));
+  if (!dish) {
+    if (!existing) return plan;
+    if (!existing.courses?.length) return rest;
+    const kept: PlannedMeal = { ...existing };
+    delete kept.mealId;
+    delete kept.customText;
+    return [...rest, kept];
+  }
+  const next: PlannedMeal = { ...(existing ?? {}), date, slot, ...dish };
+  if ('mealId' in dish) delete next.customText;
+  else delete next.mealId;
+  return [...rest, next];
+}
+
+/**
+ * Swap one of this week's planned meals into `date` at `slot`. When the meal is
+ * planned somewhere else in `weekDates`, the meal it replaces takes that place
+ * (the nearest day first, then meal-time order), so both meals stay on the
+ * week's plan. `from` names the place the chosen meal left, so taking the
+ * choice back can reverse the swap.
+ */
+export function swapBoardPlan(
+  plan: readonly PlannedMeal[],
+  date: string,
+  slot: MealSlotType,
+  mealId: string,
+  weekDates: readonly string[],
+): BoardPlanSwap {
+  const current = plan as PlannedMeal[];
+  const target = current.find((p) => p.date === date && p.slot === slot);
+  if (target?.mealId === mealId) return { plan: current };
+  let source: PlannedMeal | undefined;
+  for (const day of weekDates) {
+    for (const time of SLOT_ORDER) {
+      if (day === date && time === slot) continue;
+      const entry = current.find((p) => p.date === day && p.slot === time);
+      if (entry?.mealId === mealId) { source = entry; break; }
+    }
+    if (source) break;
+  }
+  if (!source) {
+    const next = putPlanMainDish(current, date, slot, { mealId });
+    return next === current ? { plan: current } : { plan: next };
+  }
+  const displaced = planMainDish(target);
+  let next = putPlanMainDish(current, date, slot, { mealId });
+  next = putPlanMainDish(next, source.date, source.slot, displaced);
+  return { plan: next, from: { date: source.date, slot: source.slot } };
+}
+
+/**
+ * Put a board swap back the way it was: the chosen meal returns to the meal
+ * time it came from and the meal it replaced returns to `date` at `slot`. Only
+ * while the chosen meal is still the one there; anything planned since stays.
+ */
+export function undoBoardPlanSwap(
+  plan: readonly PlannedMeal[],
+  choice: Pick<MealBoardChoice, 'date' | 'slot' | 'mealId' | 'from'>,
+): PlannedMeal[] {
+  const from = choice.from;
+  const current = plan as PlannedMeal[];
+  if (!from) return current;
+  const target = current.find((p) => p.date === choice.date && p.slot === choice.slot);
+  if (target?.mealId !== choice.mealId) return current;
+  const other = current.find((p) => p.date === from.date && p.slot === from.slot);
+  if (other?.mealId === choice.mealId) return current;
+  let next = putPlanMainDish(current, choice.date, choice.slot, planMainDish(other));
+  next = putPlanMainDish(next, from.date, from.slot, { mealId: choice.mealId });
+  return next;
 }
 
 /** Change or clear the serving time a choice carries (asked when the slot has no usual time). */
@@ -554,28 +677,27 @@ export function toggleBoardTakenOut(board: MealBoardState, date: string, slot: M
 }
 
 /**
- * Mark a meal cooked: its choice goes and the meal leaves the board for the
- * rest of the week. Its mark is cleared too; it is back next week as a fresh
- * meal with nothing marked. `mealKey` names the dish when it came from the plan
- * and had no board choice (the saved meal's id, or `text:<name>` for a typed
- * meal).
+ * Mark one meal time cooked: its choice goes, its mark is cleared, and that
+ * meal time stays blank for the rest of the day. Other days keep their meals,
+ * even when the same dish is planned again. `mealKey` names the dish when it
+ * came from the plan and had no board choice (the saved meal's id, or
+ * `text:<name>` for a typed meal).
  */
 export function cookBoardMeal(
   board: MealBoardState,
   date: string,
   slot: MealSlotType,
-  weekStartDay: WeekStartDay,
   mealKey?: string,
 ): MealBoardState {
   const choice = boardChoiceAt(board, date, slot);
   const cookedId = choice?.mealId ?? mealKey;
   if (!cookedId) return board;
-  const week = boardWeekKey(date, weekStartDay);
   const marks = { ...board.marks };
   delete marks[cookedId];
-  const cooked = board.cooked.some((c) => c.mealId === cookedId && c.week === week)
-    ? board.cooked
-    : [...board.cooked, { mealId: cookedId, week }];
+  const cooked = [
+    ...(board.cooked ?? []).filter((c) => !(c.date === date && c.slot === slot)),
+    { date, slot, mealId: cookedId },
+  ];
   return {
     ...board,
     chosen: choice ? board.chosen.filter((c) => c !== choice) : board.chosen,
@@ -583,6 +705,28 @@ export function cookBoardMeal(
     confirmed: (board.confirmed ?? []).filter((c) => !(c.date === date && c.slot === slot)),
     marks,
   };
+}
+
+export interface BoardThanksInput {
+  date: string;
+  slot: MealSlotType;
+  memberName: string;
+  mealName: string;
+}
+
+/** Put the thank-you in a meal time after its meal was cooked; a later thank replaces it. */
+export function recordBoardThanks(board: MealBoardState, input: BoardThanksInput): MealBoardState {
+  const memberName = typeof input.memberName === 'string' ? input.memberName.trim() : '';
+  const mealName = typeof input.mealName === 'string' ? input.mealName.trim() : '';
+  if (!isISODate(input.date) || !isSlot(input.slot) || !memberName || !mealName) return board;
+  const entry: MealBoardThanks = { date: input.date, slot: input.slot, memberName, mealName };
+  const rest = (board.thanks ?? []).filter((t) => !(t.date === entry.date && t.slot === entry.slot));
+  return { ...board, thanks: [...rest, entry] };
+}
+
+/** The thank-you for one meal time of `date`, shown until that day ends. */
+export function boardThanksAt(board: MealBoardState, date: string, slot: MealSlotType): MealBoardThanks | undefined {
+  return (board.thanks ?? []).find((t) => t.date === date && t.slot === slot);
 }
 
 // ── Confirming a meal ────────────────────────────────────────────────
