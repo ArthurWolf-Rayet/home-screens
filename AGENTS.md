@@ -27,10 +27,12 @@ itself. This file is the workflow for this machine and the live hub.
 2. Commit and merge to `main`, then push `main` to `origin`. CI
    (`.github/workflows/ci.yml`) runs lint, unit tests, typecheck and the
    production build on Linux. A red CI must be fixed before a release.
-3. Tag a release on the commit to test. Use plain semver `vX.Y.Z` for a
-   stable release. A tag containing `-` (for example `v1.19.0-beta.1`)
-   publishes a GitHub prerelease. A stable Pi does not offer prereleases in
-   its default channel.
+3. Tag a release on the commit to test. Fork versions are `X.Y.NN`: `X.Y`
+   tracks the upstream release line and `NN` is the fork's own revision
+   (`1.18.01`, then `1.18.02`). Edit `package.json` and `package-lock.json`
+   by hand; `npm version` rejects the leading zero. A tag containing `-`
+   (for example `v1.19.0-beta.1`) publishes a GitHub prerelease. A stable Pi
+   does not offer prereleases in its default channel.
 4. Push the tag: `git push origin vX.Y.Z`. The Release workflow
    (`.github/workflows/release.yml`) builds
    `home-screens-vX.Y.Z.tar.gz` and `.sha256` in `build-tarball.yml` and
