@@ -11,7 +11,7 @@ import { GridDayCell } from '../grid-view-bits';
 import type { CalendarEvent } from '../view-support';
 
 const scale = testScale({ isDark: false });
-const config = { view: 'multi-week', density: 'cozy', typographySize: 'medium', accentColor: '' } as FullscreenCalendarConfig;
+const config = { view: 'month-grid', density: 'cozy', typographySize: 'medium', accentColor: '' } as unknown as FullscreenCalendarConfig;
 const today = new Date(2026, 11, 21);
 const events: CalendarEvent[] = Array.from({ length: 8 }, (_, i) => ({
   id: `e${i}`, title: `Event ${i}`, start: `2026-12-21T${String(8 + i).padStart(2, '0')}:00:00`, end: `2026-12-21T${String(9 + i).padStart(2, '0')}:00:00`, allDay: false,
