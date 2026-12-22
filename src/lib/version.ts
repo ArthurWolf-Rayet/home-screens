@@ -18,7 +18,14 @@ import {
   type InstallTargetResolution,
 } from '@/lib/update-policy';
 
-export const GITHUB_REPO = 'home-screens/home-screens';
+/**
+ * The GitHub repository the update check reads releases from. Defaults to the
+ * upstream project. A fork sets HS_GITHUB_REPO (owner/name) to take updates
+ * from its own releases instead; scripts/upgrade.sh download receives the same
+ * value from the caller, so the download follows it too.
+ */
+export const GITHUB_REPO =
+  (process.env.HS_GITHUB_REPO ?? '').trim().replace(/^\/+|\/+$/g, '') || 'home-screens/home-screens';
 
 /**
  * Where releases are read from. Overridable so a test rig can stand a fake
