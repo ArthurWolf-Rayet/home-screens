@@ -109,6 +109,7 @@
   },
   "garbage-day": {
     "header": "Collection schedule",
+    "defaultBinName": "Bin Day",
     "nextDay": "Next {day}",
     "emptyState": "Set collection days in the editor and pickup days show here",
     "labels": {
@@ -434,6 +435,61 @@
     "now": "Now"
   },
   "meal-planner": {
+    "board": {
+      "fixed": "On the plan",
+      "nothingChosen": "Nothing chosen yet",
+      "choose": "Choose",
+      "chooseMealAria": "Choose {meal} for {slot}",
+      "change": "Change",
+      "cooked": "Send thanks to chef",
+      "thanksTitle": "Who is thanking the chef?",
+      "thanksFor": "Thanks for {meal}",
+      "thanksLoading": "Loading your family…",
+      "thanksFailed": "Your family could not be loaded. Try again.",
+      "thanksNoMembers": "Add your family in {place} to say thanks.",
+      "confirm": "Confirm",
+      "confirmed": "Confirmed",
+      "planned": "{count} planned",
+      "setTime": "Set a time",
+      "useFirst": "Use first",
+      "useBy": "Use by {day}",
+      "effort": {
+        "easy": "Easy",
+        "effort": "Effort"
+      },
+      "count": "{count} left",
+      "countOfAim": "{count} of {aim} left",
+      "listEmpty": "No meals in this list",
+      "noMeals": "No saved meals yet. Add meals in Meals on your phone.",
+      "suggested": "Suggested",
+      "suggest": {
+        "useFirst": "Use today: pick a meal marked Use first first.",
+        "aim": "Pick from {list} today: it has more meals left for its aim.",
+        "turn": "Pick from {list} today: you picked from the other list last."
+      },
+      "chooser": {
+        "title": "What shall we have?",
+        "timeTitle": "{slot} time",
+        "askTime": "When will you eat {slot}? Thawing needs the time.",
+        "timeLabel": "Serving time",
+        "useTime": "Choose for {time}",
+        "late": "Thawing takes too long for this meal time. You can still choose it.",
+        "lateWithTime": "Too late to thaw for {time}. You can still choose it.",
+        "chooseAnyway": "Choose anyway",
+        "saveTime": "Save time"
+      },
+      "problem": {
+        "failed": "That did not save. Try again."
+      },
+      "thaw": {
+        "done": "{name} taken out",
+        "noTime": "Set a time to know when to take {name} out",
+        "late": "Too late to thaw {name} for {time}",
+        "dayBefore": "Take {name} out the day before, by {time}",
+        "takeOut": "Take {name} out by {time}",
+        "tick": "Taken out: {name}"
+      }
+    },
     "recipeBook": {
       "title": "Recipe book",
       "count": {

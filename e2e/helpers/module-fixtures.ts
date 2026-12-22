@@ -176,8 +176,8 @@ export const MODULE_FIXTURES: Record<ModuleType, ModuleFixture> = {
     type: 'sunrise-sunset', kind: 'network-free',
     expect: async (mod) => { await containsText('Sunrise')(mod); await matchesText(/\d{1,2}:\d{2}/)(mod); },
   },
-  // defaultConfig has trashDay: 1 (weekly) — the Trash stream label renders.
-  'garbage-day': { type: 'garbage-day', kind: 'network-free', expect: containsText('Trash') },
+  // defaultConfig has one bin named Bin Day (weekly) — its label renders.
+  'garbage-day': { type: 'garbage-day', kind: 'network-free', expect: containsText('Bin Day') },
   // Default panel layout — assert the actual command buttons, not "a button".
   'display-control': {
     type: 'display-control', kind: 'network-free',

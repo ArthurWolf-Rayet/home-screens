@@ -189,12 +189,14 @@
       "lookNone": "No look matches",
       "lookWaiting": "Looks waiting for {key}",
       "lookWaitingNoKey": "Looks waiting for a live value",
-      "lookUnnamed": "Look {n}"
+      "lookUnnamed": "Look {n}",
+      "notDue": "Hidden until bin day"
     },
     "lookShowingTitle": "The look \"{name}\" is changing this module right now.",
     "looksShowingTitle": "The looks {name} are changing this module right now.",
     "lookNoneTitle": "This module has looks, but none of them matches right now.",
-    "lookWaitingTitle": "A look is waiting for a value that hasn't been published yet."
+    "lookWaitingTitle": "A look is waiting for a value that hasn't been published yet.",
+    "notDueTitle": "This card is hidden on the display because no bin is collected today or tomorrow."
   },
   "displaySwitcher": {
     "title": "Which display are you editing? (Settings overrides live in {place}.)",
@@ -4783,7 +4785,22 @@
       "iconColor": "Icon color",
       "customCategoryName": "Custom category name",
       "defaultCustomLabel": "Yard waste",
-      "highlightWhen": "Highlight when"
+      "highlightWhen": "Highlight when",
+      "binHeading": "Bin {n}",
+      "binName": "Bin name",
+      "defaultBinName": "Bin Day",
+      "addBin": "Add bin day",
+      "removeBin": "Remove bin",
+      "maxBins": "You can add up to {max} bin days.",
+      "maxBinsReached": "You have {max} bin days, the most allowed.",
+      "collectionDay": "Collection day",
+      "dayNotSet": "Not set",
+      "icon": "Icon",
+      "iconBin": "Bin",
+      "iconRecycle": "Recycling",
+      "iconLeaf": "Leaf",
+      "hideWhenNotDue": "Only show when a bin is due",
+      "hideWhenNotDueHelp": "Hide this card on the display unless a bin is collected today or tomorrow."
     },
     "greeting": {
       "name": "Name",
@@ -4919,7 +4936,8 @@
       "viewCompact": "Compact (today + tomorrow)",
       "viewList": "Full week list",
       "viewGrocery": "Grocery list",
-      "viewRecipes": "Recipe book",
+      
+      "viewBoard": "Meal board (easy and effort)",
       "showEmoji": "Show pictures",
       "showPrepTime": "Show cooking time",
       "showTags": "Show tags",

@@ -5,21 +5,30 @@ import { cleanup, render } from '@testing-library/react';
 import { I18nProvider } from '@/i18n/provider';
 import enUSCore from '@/translations/en-US/core.json';
 import enUSModules from '@/translations/en-US/modules.json';
-import { DEFAULT_MODULE_STYLE, type GarbageDayConfig } from '@/types/config';
+import { DEFAULT_MODULE_STYLE, type GarbageBin, type GarbageDayConfig } from '@/types/config';
 import GarbageDayModule from '../GarbageDayModule';
 
-/** Trash on Saturdays only; the other rows are off. */
+function bin(over: Partial<GarbageBin> = {}): GarbageBin {
+  return {
+    id: 'bin-1',
+    name: 'Bin Day',
+    day: 6,
+    frequency: 'weekly',
+    startDate: '',
+    color: '#6ee7b7',
+    icon: 'bin',
+    ...over,
+  };
+}
+
 function config(over: Partial<GarbageDayConfig> = {}): GarbageDayConfig {
   return {
-    trashDay: 6,
-    trashFrequency: 'weekly',
-    trashStartDate: '',
-    recyclingDay: -1,
-    customDay: -1,
+    bins: [bin()],
+    hideWhenNotDue: false,
     highlightMode: 'day-before',
     showTitle: false,
     ...over,
-  } as GarbageDayConfig;
+  };
 }
 
 function rowText(over: Partial<GarbageDayConfig> = {}): string {
@@ -58,8 +67,27 @@ describe('GarbageDayModule next collection', () => {
   it('looks past a Saturday off-week of an every-other-week pickup', () => {
     vi.setSystemTime(new Date(2026, 9, 3, 8, 0));
     // Anchored the Saturday before, so this Saturday is an off week.
-    const text = rowText({ trashFrequency: 'biweekly', trashStartDate: '2026-09-26' });
+    const text = rowText({ bins: [bin({ frequency: 'biweekly', startDate: '2026-09-26' })] });
     expect(text).toContain('Next Saturday');
     expect(text).not.toContain('Today');
+  });
+
+  it('shows the bin name and keeps due bins above the others', () => {
+    vi.setSystemTime(new Date(2026, 9, 2, 18, 0)); // Friday, Saturday bin is due tomorrow
+    const text = rowText({
+      bins: [
+        bin({ id: 'b1', name: 'Recycling', day: 3, icon: 'recycle' }),
+        bin({ id: 'b2', name: 'Bin Day', day: 6, icon: 'bin' }),
+      ],
+    });
+    expect(text.indexOf('Bin Day')).toBeLessThan(text.indexOf('Recycling'));
+    expect(text).toContain('Tomorrow');
+    expect(text).toContain('Wednesday');
+  });
+
+  it('shows the empty state when no bin has a collection day', () => {
+    vi.setSystemTime(new Date(2026, 9, 3, 8, 0));
+    const text = rowText({ bins: [bin({ day: -1 })] });
+    expect(text).toContain('Set collection days in the editor');
   });
 });

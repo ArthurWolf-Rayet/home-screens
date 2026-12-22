@@ -1108,17 +1108,15 @@ test('icon: an emoji replaces the Font Awesome icon, and picking one again bring
   await expect(page.getByRole('combobox', { name: 'Style', exact: true })).toBeVisible();
 });
 
-test('garbage-day: editing Custom Category Name persists', async ({ page, request }) => {
-  // The Custom Category Name field only renders once the custom day is enabled
-  // (customDay >= 0); seed a real day so it shows. It writes `customLabel`, not
-  // `customCategoryName`.
-  await selectModule(page, request, buildModuleInstance('garbage-day', { customDay: 3 }));
+test('garbage-day: editing the bin name persists', async ({ page, request }) => {
+  await selectModule(page, request, buildModuleInstance('garbage-day'));
 
   await autosaved(page, async () => {
-    await page.getByLabel('Custom category name').fill('Compost');
+    await page.getByLabel('Bin name').fill('Compost');
   });
 
-  expect((await moduleConfig(request, 'garbage-day')).customLabel).toBe('Compost');
+  const config = await moduleConfig(request, 'garbage-day') as { bins?: Array<{ name: string }> };
+  expect(config.bins?.[0]?.name).toBe('Compost');
 });
 
 test('affirmations: toggling Weather-Aware Content persists', async ({ page, request }) => {

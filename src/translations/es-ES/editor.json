@@ -189,12 +189,14 @@
       "lookNone": "Ningún aspecto coincide",
       "lookWaiting": "Aspectos esperando {key}",
       "lookWaitingNoKey": "Aspectos esperando un valor en vivo",
-      "lookUnnamed": "Aspecto {n}"
+      "lookUnnamed": "Aspecto {n}",
+      "notDue": "Oculto hasta el día de basura"
     },
     "lookShowingTitle": "El aspecto «{name}» está cambiando este módulo ahora mismo.",
     "looksShowingTitle": "Los aspectos {name} están cambiando este módulo ahora mismo.",
     "lookNoneTitle": "Este módulo tiene aspectos, pero ninguno coincide ahora mismo.",
-    "lookWaitingTitle": "Un aspecto espera un valor que aún no se ha publicado."
+    "lookWaitingTitle": "Un aspecto espera un valor que aún no se ha publicado.",
+    "notDueTitle": "Esta tarjeta está oculta en la pantalla porque hoy y mañana no se recoge ningún cubo."
   },
   "displaySwitcher": {
     "title": "¿Qué display estás editando? (Las anulaciones de ajustes están en {place}.)",
@@ -4783,7 +4785,22 @@
       "iconColor": "Color del icono",
       "customCategoryName": "Nombre de categoría personalizada",
       "defaultCustomLabel": "Restos de jardín",
-      "highlightWhen": "Resaltar cuándo"
+      "highlightWhen": "Resaltar cuándo",
+      "binHeading": "Cubo {n}",
+      "binName": "Nombre del cubo",
+      "defaultBinName": "Día de basura",
+      "addBin": "Añadir día de basura",
+      "removeBin": "Quitar cubo",
+      "maxBins": "Puedes añadir hasta {max} días de basura.",
+      "maxBinsReached": "Ya tienes {max} días de basura, el máximo permitido.",
+      "collectionDay": "Día de recogida",
+      "dayNotSet": "Sin definir",
+      "icon": "Icono",
+      "iconBin": "Cubo",
+      "iconRecycle": "Reciclaje",
+      "iconLeaf": "Hoja",
+      "hideWhenNotDue": "Mostrar solo cuando toque un cubo",
+      "hideWhenNotDueHelp": "Oculta esta tarjeta en la pantalla salvo que haya un cubo que sacar hoy o mañana."
     },
     "greeting": {
       "name": "Nombre",
@@ -4919,7 +4936,8 @@
       "viewCompact": "Compacto (hoy + mañana)",
       "viewList": "Lista semanal completa",
       "viewGrocery": "Lista de la compra",
-      "viewRecipes": "Recetario",
+      
+      "viewBoard": "Tablero de comidas (Fácil y Con esfuerzo)",
       "showEmoji": "Mostrar imágenes",
       "showPrepTime": "Mostrar tiempo total",
       "showTags": "Mostrar etiquetas",

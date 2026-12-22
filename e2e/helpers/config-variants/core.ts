@@ -337,18 +337,13 @@ export const CORE_VARIANTS: ConfigVariant[] = [
 
   // -- garbage-day --
   {
-    type: 'garbage-day', name: 'recycling-off', kind: 'network-free',
-    config: { recyclingDay: -1 },
-    expect: async (mod) => { await has('Trash')(mod); await expect(mod).not.toContainText('Recycling'); },
-  },
-  {
-    type: 'garbage-day', name: 'custom-stream', kind: 'network-free',
-    config: { customDay: 4, customLabel: 'E2E YARD' },
+    type: 'garbage-day', name: 'custom-bin-name', kind: 'network-free',
+    config: { bins: [{ id: 'b1', name: 'E2E YARD', day: 4, frequency: 'weekly', startDate: '', color: '#6ee7b7', icon: 'leaf' }] },
     expect: has('E2E YARD'),
   },
   {
     type: 'garbage-day', name: 'biweekly', kind: 'network-free',
-    config: { trashDay: 1, trashFrequency: 'biweekly' },
+    config: { bins: [{ id: 'b1', name: 'Bin Day', day: 1, frequency: 'biweekly', startDate: '', color: '#6ee7b7', icon: 'bin' }] },
     expect: has('Every other'),
   },
 

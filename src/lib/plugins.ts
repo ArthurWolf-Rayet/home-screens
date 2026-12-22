@@ -87,14 +87,22 @@ export function getPluginBundlePath(pluginId: string): string {
  * Caller owns cleanup of both the tarball file and the tmp directory.
  */
 export async function extractPluginTarball(tarPath: string, tmpDir: string): Promise<void> {
-  const { stdout } = await execFileAsync('tar', ['-tzf', tarPath]);
+  // GNU tar reads an archive named `C:\...` after -f as a remote host called
+  // "C", and fails with "Cannot connect to C". A hub on Windows hands it
+  // exactly that path, so the archive is named by its own file name from its
+  // own folder: no drive letter reaches tar's argument, and the Pi reads it
+  // the same way.
+  const cwd = path.dirname(path.resolve(tarPath));
+  const archive = path.basename(tarPath);
+  const out = path.resolve(tmpDir);
+  const { stdout } = await execFileAsync('tar', ['-tzf', archive], { cwd });
   if (stdout.split('\n').some((entry) => entry.split('/').includes('..'))) {
     throw new Error('Tarball contains path traversal entries');
   }
-  await fs.rm(tmpDir, { recursive: true, force: true });
-  await fs.mkdir(tmpDir, { recursive: true });
-  await execFileAsync('tar', ['-xzf', tarPath, '-C', tmpDir, '--strip-components=1']);
-  await assertOnlyPlainFiles(tmpDir);
+  await fs.rm(out, { recursive: true, force: true });
+  await fs.mkdir(out, { recursive: true });
+  await execFileAsync('tar', ['-xzf', archive, '-C', out, '--strip-components=1'], { cwd });
+  await assertOnlyPlainFiles(out);
 }
 
 /** More entries than any real plugin ships; a tarball past it is refused. */

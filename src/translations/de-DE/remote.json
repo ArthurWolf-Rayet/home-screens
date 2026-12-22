@@ -400,6 +400,8 @@
     }
   },
   "mealForm": {
+    "descriptionLabel": "Was ist drin",
+    "descriptionPlaceholder": "z. B. Hähnchen, Reis, Erbsen",
     "titleNew": "Neue Mahlzeit",
     "titleEdit": "Mahlzeit bearbeiten",
     "addSubmit": "Mahlzeit hinzufügen",
@@ -460,6 +462,21 @@
       "subtitle": "{slot} · {day}"
     }
   },
+  "mealsBoard": {
+    "chosenHeading": "Heutige Mahlzeiten",
+    "choosingFor": "Wählen für {slot}",
+    "takenOut": "Raus",
+    "useBy": "Bis",
+    "useByAria": "Haltbar bis für {meal}",
+    "mealieUnavailable": "Die Tafel gilt für den Home-Screens-Plan. Wechsle in den Mehleinstellungen zurück, um sie zu nutzen.",
+    "pickTimePrompt": "Wann esst ihr {meal} ({slot})?",
+    "pickTimeAria": "Essenszeit",
+    "pickTimeButton": "Für {time} wählen",
+    "cancel": "Abbrechen",
+    "listHeading": "Diese Woche nach Aufwand",
+    "aimsHeading": "Wochenziele",
+    "aimAria": "Ziel für {list}"
+  },
   "mealsGrocery": {
     "itemsCountSingular": "{checked} von {total} Eintrag",
     "itemsCountPlural": "{checked} von {total} Einträgen",
@@ -490,6 +507,10 @@
       "heading": "Mahlzeiten",
       "description": "Welche Mahlzeiten planst du? Das ändert, was an der Wand und im Editor zu sehen ist.",
       "toggleAriaLabelEnabled": "{label}, aktiviert",
+      "namesHint": "Du kannst einer Mahlzeit einen eigenen Namen geben, etwa Mittagessen als „Dinner“ oder Abendessen als „Tea“. Leer lassen für den üblichen Namen.",
+      "shownAs": "angezeigt als {name}",
+      "namePlaceholder": "Dein Name für {label}",
+      "nameAriaLabel": "Name für {label}",
       "toggleAriaLabelDisabled": "{label}, deaktiviert"
     },
     "weekStart": {

@@ -21,6 +21,12 @@ export interface TodoListItem {
   dueDate?: string;
   /** Family member ids (see `types/family.ts`). Unknown ids are ignored at render. */
   assigneeIds?: string[];
+  /**
+   * For a meal-board thank: the recipe book meal it names (a saved meal id).
+   * Absent when the thank was plain text: a typed meal, a meal with no recipe,
+   * or one that is no longer in the recipe book when the thank is added.
+   */
+  recipeId?: string;
 }
 
 export interface TodoList {

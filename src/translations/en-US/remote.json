@@ -400,6 +400,8 @@
     }
   },
   "mealForm": {
+    "descriptionLabel": "What's in it",
+    "descriptionPlaceholder": "e.g. Chicken, rice, peas",
     "titleNew": "New meal",
     "titleEdit": "Edit meal",
     "addSubmit": "Add meal",
@@ -460,6 +462,21 @@
       "subtitle": "{slot} · {day}"
     }
   },
+  "mealsBoard": {
+    "chosenHeading": "Today's meals",
+    "choosingFor": "Choosing for {slot}",
+    "takenOut": "Taken out",
+    "useBy": "Use by",
+    "useByAria": "Use by for {meal}",
+    "mealieUnavailable": "The meal board works with the Home Screens plan. Switch back from meal settings to use it.",
+    "pickTimePrompt": "When will you eat {meal} ({slot})?",
+    "pickTimeAria": "Serving time",
+    "pickTimeButton": "Choose for {time}",
+    "cancel": "Cancel",
+    "listHeading": "This week's plan by effort",
+    "aimsHeading": "Weekly aims",
+    "aimAria": "Aim for {list}"
+  },
   "mealsGrocery": {
     "itemsCountSingular": "{checked} of {total} item",
     "itemsCountPlural": "{checked} of {total} items",
@@ -490,6 +507,10 @@
       "heading": "Meal slots",
       "description": "Which meals do you plan? This changes what the wall and the editor show.",
       "toggleAriaLabelEnabled": "{label}, enabled",
+      "namesHint": "You can give a meal time your own name, like Dinner for lunch or Tea for dinner. Leave it blank to use the usual name.",
+      "shownAs": "shown as {name}",
+      "namePlaceholder": "Your name for {label}",
+      "nameAriaLabel": "Name for {label}",
       "toggleAriaLabelDisabled": "{label}, disabled"
     },
     "weekStart": {

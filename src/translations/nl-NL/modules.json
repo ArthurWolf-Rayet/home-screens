@@ -109,6 +109,7 @@
   },
   "garbage-day": {
     "header": "Ophaalschema",
+    "defaultBinName": "Afvaldag",
     "nextDay": "Volgende {day}",
     "emptyState": "Stel in de editor ophaaldagen in, dan zie je hier wanneer het afval wordt opgehaald",
     "labels": {
@@ -434,6 +435,61 @@
     "now": "Nu"
   },
   "meal-planner": {
+    "board": {
+      "fixed": "Op het plan",
+      "nothingChosen": "Nog niets gekozen",
+      "choose": "Kiezen",
+      "chooseMealAria": "{meal} kiezen voor {slot}",
+      "change": "Wijzigen",
+      "cooked": "Bedank de kok",
+      "thanksTitle": "Wie bedankt de kok?",
+      "thanksFor": "Bedankt voor {meal}",
+      "thanksLoading": "Je familie wordt geladen…",
+      "thanksFailed": "Je familie kon niet worden geladen. Probeer het opnieuw.",
+      "thanksNoMembers": "Voeg je familie eerst toe bij {place} om te bedanken.",
+      "confirm": "Bevestigen",
+      "confirmed": "Bevestigd",
+      "planned": "{count} gepland",
+      "setTime": "Tijd instellen",
+      "useFirst": "Eerst opeten",
+      "useBy": "Tot {day}",
+      "effort": {
+        "easy": "Makkelijk",
+        "effort": "Met meer moeite"
+      },
+      "count": "nog {count}",
+      "countOfAim": "nog {count} van {aim}",
+      "listEmpty": "Geen gerechten in deze lijst",
+      "noMeals": "Nog geen bewaarde gerechten. Voeg gerechten toe bij Maaltijden op je telefoon.",
+      "suggested": "Voorgesteld",
+      "suggest": {
+        "useFirst": "Vandaag eerst een gerecht met Eerst opeten kiezen.",
+        "aim": "Kies vandaag uit {list}: daar zijn meer gerechten over voor het doel.",
+        "turn": "Kies vandaag uit {list}: de vorige keer koos je uit de andere lijst."
+      },
+      "chooser": {
+        "title": "Wat eten we?",
+        "timeTitle": "Tijd voor {slot}",
+        "askTime": "Hoe laat eten jullie {slot}? Om te ontdooien is de tijd nodig.",
+        "timeLabel": "Eetijd",
+        "useTime": "Kiezen voor {time}",
+        "late": "Te laat om voor deze maaltijd te ontdooien. Je kunt het toch kiezen.",
+        "lateWithTime": "Te laat om voor {time} te ontdooien. Je kunt het toch kiezen.",
+        "chooseAnyway": "Toch kiezen",
+        "saveTime": "Tijd opslaan"
+      },
+      "problem": {
+        "failed": "Dat is niet opgeslagen. Probeer het opnieuw."
+      },
+      "thaw": {
+        "done": "{name} is eruit",
+        "noTime": "Stel een tijd in om te weten wanneer {name} eruit moet",
+        "late": "Te laat om {name} voor {time} te ontdooien",
+        "dayBefore": "Haal {name} de dag ervoor eruit, voor {time}",
+        "takeOut": "Haal {name} er voor {time} uit",
+        "tick": "Eruit: {name}"
+      }
+    },
     "recipeBook": {
       "title": "Receptenboek",
       "count": {

@@ -15,6 +15,7 @@ import { CompactView } from './CompactView';
 import { ListView } from './ListView';
 import { GroceryView } from './GroceryView';
 import { RecipesView } from './RecipesView';
+import { BoardView } from './BoardView';
 import { mealieTitleKey, mealieWords } from '../shared/mealie-problem';
 import { MealRecipeContext } from '../shared/MealRecipeContext';
 import { wallPlanDayOpen } from '@/lib/meal-plan-wall';
@@ -43,7 +44,7 @@ export default function MealPlannerModule({ config, style, timezone, fullscreenT
   const locale = useFormattingLocale();
   const view = config.view ?? 'week';
   const {
-    data, error, todayISO, nowMinutes, settings, timeFormat, savedMeals, fullPlan,
+    data, error, todayISO, nowMinutes, settings, timeFormat, savedMeals, fullPlan, board,
     mealie, grocery, interactive, recipeTapMode, recipeContext, familyRatings, wallPlan,
   } = useWallMeals({ moduleType: 'meal-planner', view, timezone, theme: fullscreenTheme, config, screenId, moduleId });
   // The Week and List views step a week at a time on a touch wall (the
@@ -62,9 +63,11 @@ export default function MealPlannerModule({ config, style, timezone, fullscreenT
   // Week counts it: an entry for a meal that is switched off (Mealie plans
   // lunch whether or not the wall shows it) is not a meal. Next meal and
   // Compact look past this week, so they ask the whole plan.
-  const hasMeals = view === 'next-meal' || view === 'compact'
-    ? planHasDrawnMeal(fullPlan, settings.enabledSlots, savedMeals)
-    : weekPlannedSlots(weekDates, settings.enabledSlots, plan, savedMeals).filled > 0;
+  const hasMeals = view === 'board'
+    ? savedMeals.length > 0 || fullPlan.length > 0
+    : view === 'next-meal' || view === 'compact'
+      ? planHasDrawnMeal(fullPlan, settings.enabledSlots, savedMeals)
+      : weekPlannedSlots(weekDates, settings.enabledSlots, plan, savedMeals).filled > 0;
 
   // Until the first answer the plan is unknown, not empty: "No meals planned
   // yet" flashed on every load of a slow Pi.
@@ -180,6 +183,7 @@ export default function MealPlannerModule({ config, style, timezone, fullscreenT
       {view === 'next-meal' && <NextMealView config={config} settings={settings} timeFormat={timeFormat} plan={fullPlan} savedMeals={savedMeals} todayISO={todayISO} nowMinutes={nowMinutes} recipeTapMode={recipeTapMode} />}
       {view === 'compact' && <CompactView config={config} settings={settings} timeFormat={timeFormat} plan={fullPlan} savedMeals={savedMeals} todayISO={todayISO} recipeTapMode={recipeTapMode} />}
       {view === 'list' && withArrows(<ListView config={config} settings={settings} timeFormat={timeFormat} plan={plan} savedMeals={savedMeals} weekDates={weekDates} todayISO={todayISO} recipeTapMode={recipeTapMode} interactive={interactive} fontSize={style.fontSize} />)}
+      {view === 'board' && <BoardView config={config} settings={settings} timeFormat={timeFormat} savedMeals={savedMeals} plan={fullPlan} weekDates={weekDates} board={board} todayISO={todayISO} nowMinutes={nowMinutes} recipeTapMode={recipeTapMode} interactive={interactive} wallPlan={wallPlan} />}
       </div>
       {rateDinner}
       </div>

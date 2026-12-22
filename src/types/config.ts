@@ -4203,42 +4203,33 @@ export interface MultiMonthConfig {
 // Garbage day module config
 export type GarbageFrequency = 'weekly' | 'biweekly';
 
+/** The collection icon a bin shows on the card. */
+export type GarbageBinIcon = 'bin' | 'recycle' | 'leaf';
+
+/** One bin and when it is collected. */
+export interface GarbageBin {
+  /** Stable id for this bin inside its module. */
+  id: string;
+  /** What the card calls the bin, also its row label. */
+  name: string;
+  /** Collection day: 0=Sun through 6=Sat, or -1 when no day is set. */
+  day: number;
+  /** How often the bin is collected. */
+  frequency: GarbageFrequency;
+  /** A known collection date (YYYY-MM-DD), used by every-other-week bins. */
+  startDate: string;
+  /** Colour of the bin's icon. */
+  color: string;
+  /** Which collection icon the bin shows. */
+  icon: GarbageBinIcon;
+}
+
 export interface GarbageDayConfig {
-  /**
-   * Trash collection day (0=Sun through 6=Sat, -1=disabled)
-   *
-   * 0=Sun, 1=Mon, ..., 6=Sat, -1=disabled
-   */
-  trashDay: number;
-  /** Collection frequency: `weekly` or `biweekly` */
-  trashFrequency: GarbageFrequency;
-  /**
-   * Anchor date for biweekly calculation (ISO date)
-   *
-   * ISO date anchor for biweekly calculation
-   */
-  trashStartDate: string;
-  /** Trash icon color */
-  trashColor: string;
-  /** Recycling collection day (same format as `trashDay`) */
-  recyclingDay: number;
-  /** Recycling frequency: `weekly` or `biweekly` */
-  recyclingFrequency: GarbageFrequency;
-  /** Anchor date for biweekly recycling */
-  recyclingStartDate: string;
-  /** Recycling icon color */
-  recyclingColor: string;
-  /** Custom collection day (-1 = disabled) */
-  customDay: number;
-  /** Custom frequency: `weekly` or `biweekly` */
-  customFrequency: GarbageFrequency;
-  /** Anchor date for biweekly custom collection */
-  customStartDate: string;
-  /** Custom icon color */
-  customColor: string;
-  /** Label for the custom collection type */
-  customLabel: string;
-  /** When to highlight: `day-of` or `day-before` */
+  /** The bins the household puts out, up to 8. */
+  bins: GarbageBin[];
+  /** Show the card on the display only when a bin is collected today or tomorrow. */
+  hideWhenNotDue: boolean;
+  /** When to highlight a bin: `day-of` or `day-before`. */
   highlightMode: 'day-of' | 'day-before';
   /**
    * Show the built-in "Collection schedule" header
@@ -4354,7 +4345,7 @@ export interface AffirmationsConfig {
 }
 
 // Meal planner module config
-export type MealPlannerView = 'week' | 'today' | 'next-meal' | 'compact' | 'list' | 'grocery' | 'recipes';
+export type MealPlannerView = 'week' | 'today' | 'next-meal' | 'compact' | 'list' | 'grocery' | 'recipes' | 'board';
 export type MealSlotType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 
 export type GroceryCategory = 'produce' | 'dairy' | 'meat' | 'seafood' | 'bakery' | 'pantry' | 'frozen' | 'beverages' | 'other';
@@ -4366,6 +4357,12 @@ export interface MealIngredient {
   amount?: string;
   /** Grocery aisle */
   category?: GroceryCategory;
+  /**
+   * Hours to thaw it when it comes home frozen. Absent uses the board's usual 12 hours
+   *
+   * Kept for ingredients that thaw much faster or slower than the usual half a day.
+   */
+  thawHours?: number;
 }
 
 export interface SavedMeal {
@@ -4397,6 +4394,18 @@ export interface SavedMeal {
   cookTime?: number;
   /** How hard it is to make */
   difficulty?: 'easy' | 'medium' | 'hard';
+  /**
+   * Which of the meal board's two lists it sits in: `easy` or `effort`. Unset follows `difficulty`
+   *
+   * Absent reads as `effort` for medium and hard dishes and `easy` for the rest.
+   */
+  effort?: 'easy' | 'effort';
+  /**
+   * A short line saying what it is made of, for the meal board (e.g. "Chicken, rice, peas")
+   *
+   * Absent falls back to its notes, then its first ingredients.
+   */
+  description?: string;
   /** How many people it serves */
   servings?: number;
   /** Ingredients, for the grocery list (see MealIngredient) */
@@ -4533,6 +4542,12 @@ export interface MealSettings {
    */
   defaultSlotTimes: Partial<Record<MealSlotType, string>>;
   /**
+   * What the household calls each meal of the day (e.g. "Dinner" for lunch, "Tea" for dinner). Unset uses the usual name
+   *
+   * A name per slot, shown on the meal board and everywhere a meal time is labelled. Blank reads as unset.
+   */
+  slotNames?: Partial<Record<MealSlotType, string>>;
+  /**
    * `12h` or `24h` for meal times. Unset follows the household time format
    *
    * Time display format override for meal serving times. Absent (the
@@ -4558,6 +4573,77 @@ export interface MealSettings {
    * Mealie's own list. A list that has been removed reads as unset.
    */
   groceryExtrasListId?: string;
+}
+
+/** The two lists on the meal board: quick, easy meals and meals that take more effort. */
+export type MealBoardEffort = 'easy' | 'effort';
+
+/** What the family marked on a meal on the board. */
+export interface MealBoardMark {
+  /** Show it at the top of its list as one to eat soon. */
+  useFirst?: boolean;
+  /** Use-by date, as `YYYY-MM-DD`. */
+  useBy?: string;
+}
+
+/** A meal chosen on the board for one meal time of one day. */
+export interface MealBoardChoice {
+  /** Day it was chosen for, as `YYYY-MM-DD`. */
+  date: string;
+  /** Which meal of the day. */
+  slot: MealSlotType;
+  /** The saved meal chosen (see SavedMeal). */
+  mealId: string;
+  /**
+   * Serving time for this choice, as `HH:MM`
+   *
+   * Set when the household has no usual time for the slot and the board asked for one, so it can say when to take things out of the freezer.
+   */
+  time?: string;
+  /** Ingredient names (as `groceryItemKey` keeps them) ticked as taken out to thaw. */
+  takenOut?: string[];
+}
+
+/** A meal that was marked cooked, and the week it was cooked in. */
+export interface MealBoardCooked {
+  /** The saved meal (see SavedMeal). */
+  mealId: string;
+  /** The week it was cooked in, as the date that week starts on. */
+  week: string;
+}
+
+/** A meal a grown-up confirmed for one meal time of one day. */
+export interface MealBoardConfirmed {
+  /** Day it was confirmed for, as `YYYY-MM-DD`. */
+  date: string;
+  /** Which meal of the day. */
+  slot: MealSlotType;
+  /** The meal confirmed: a saved meal's id, or `text:<name>` for a typed plan meal. */
+  mealId: string;
+}
+
+/** How many meals the family hopes to cook from each list in a week. */
+export interface MealBoardAims {
+  easy: number;
+  effort: number;
+}
+
+/**
+ * The meal board: today's choices, the meals cooked this week, marks and weekly aims.
+ *
+ * The two lists show this week's planned meals grouped by `mealBoardEffort`,
+ * with today's meals in the chosen block (or a board choice that replaces the
+ * plan for that meal time). Rules live in `meal-board.ts`.
+ */
+export interface MealBoardState {
+  chosen: MealBoardChoice[];
+  cooked: MealBoardCooked[];
+  /** Meals a grown-up confirmed for a meal time, so others know it is locked in. */
+  confirmed: MealBoardConfirmed[];
+  marks: Record<string, MealBoardMark>;
+  aims: MealBoardAims;
+  /** The list picked from last, so the chooser can suggest the other one when the lists are even. */
+  lastPicked?: MealBoardEffort;
 }
 
 /**

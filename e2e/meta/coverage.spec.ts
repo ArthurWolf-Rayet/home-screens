@@ -701,7 +701,6 @@ const DISCRIMINATOR_UNION_DECISIONS: Record<string, string> = {
   HourWindowMode: 'two hour-range strategies; the rolling variant row plus the fixed default covers both',
   EventTapStyle: 'tap overlay style exercised in interactive.spec.ts, not a static render mode',
   FullscreenTypographySize: 'CSS type scale, not render modes; field-level row (2 sizes) suffices',
-  GarbageFrequency: 'weekly/biweekly cadence; the biweekly variant row covers the non-default member',
   IconFlip: 'mirror transform of the same glyph, not a distinct render path; field-level row suffices',
   FullscreenWeatherCard: 'the members of one ordered list, not render modes; the conditions-all-cards row draws every card and the conditions-no-<card> rows prove each one leaves',
   FullscreenWeatherMapStyle: 'one basemap tile set, filtered or not, shared by the Forecast view map card and the Rain Map; the forecast-map-dark and forecast-map-light rows and the rain-map map-style-light row prove each filter lands on the base tiles, and standard is the same tile with no filter',
@@ -1109,9 +1108,6 @@ test('every style-matrix exemption names a probed module and a probed control', 
  * chose. A reason here is that claim, not a place to park a failure.
  */
 const DEFAULT_FALLBACK_EXEMPTIONS: Record<string, string> = {
-  'garbage-day.trashDay': '-1 is the module\'s own "no collection day" sentinel, the same one the '
-    + 'registry uses for customDay. A config that never set a day should show no day, not Monday.',
-  'garbage-day.recyclingDay': 'see trashDay: -1 means no collection day was ever chosen.',
   'icon.iconName': 'buildIconClass(\'\') renders nothing, which is what an icon module carrying no '
     + 'chosen icon should draw. The registry\'s star is what the editor places, not what an empty '
     + 'config means.',

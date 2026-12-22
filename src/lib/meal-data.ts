@@ -1,7 +1,7 @@
 import { promises as fs } from 'fs';
 import type { FamilyMealRating } from '@/types/meal-ratings';
 import { normalizeFamilyMealRatings, pruneFamilyMealRatings } from './meal-ratings';
-import type { SavedMeal, PlannedMeal, MealSettings, MealSlotType } from '@/types/config';
+import type { SavedMeal, PlannedMeal, MealSettings, MealSlotType, MealBoardState } from '@/types/config';
 import { createJsonStore } from './json-store';
 import { withDataTransaction } from './data-transaction';
 import { readConfig } from './config';
@@ -10,6 +10,7 @@ import { toISODate, DEFAULT_MEAL_SETTINGS, normalizeMealSettings } from './meal-
 import { normalizeGroceryChecked, type GroceryChecked } from './grocery-checks';
 import { normalizeStoredMeal, normalizeStoredPlanEntry } from './meal-courses';
 import { normalizeMealieExtras, type MealieExtras } from './mealie-map';
+import { normalizeMealBoardState } from './meal-board';
 import { logger } from '@/lib/logger';
 
 const log = logger('meal-settings-migration');
@@ -31,6 +32,13 @@ export interface MealData {
    * are dropped once the plan has no meals in that week.
    */
   groceryChecked: GroceryChecked;
+  /**
+   * The meal board: today's choices, meals cooked this week, marks and weekly aims
+   *
+   * See `meal-board.ts` for the rules. Optional: a household that never opened
+   * the board has none, which reads as an empty board.
+   */
+  board?: MealBoardState;
   /**
    * Household meal settings (see MealSettings)
    *
@@ -265,6 +273,7 @@ async function parseAndMigrate(
   const mealieExtras = normalizeMealieExtras(raw.mealieExtras);
   if (mealieExtras) data.mealieExtras = mealieExtras;
   if (typeof raw.mealieShoppingList === 'string' && raw.mealieShoppingList) data.mealieShoppingList = raw.mealieShoppingList;
+  if (raw.board !== undefined) data.board = normalizeMealBoardState(raw.board);
 
   const needsMigration = (data.plan as unknown as Record<string, unknown>[]).some(
     (entry) => !('date' in entry && typeof entry.date === 'string') && 'day' in entry,

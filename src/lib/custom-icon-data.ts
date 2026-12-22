@@ -207,6 +207,10 @@ async function stillIcon(image: ReturnType<typeof sharp>): Promise<Buffer> {
 // ── Files ────────────────────────────────────────────────────────────
 
 async function syncDirectory(directory: string): Promise<void> {
+  // Windows cannot open a directory as a handle, so the fsync below fails with
+  // EPERM there. NTFS has no directory sync to ask for and the rename it
+  // follows is already ordered, so a Windows host skips it.
+  if (process.platform === 'win32') return;
   const handle = await fs.open(directory, 'r');
   try { await handle.sync(); } finally { await handle.close(); }
 }

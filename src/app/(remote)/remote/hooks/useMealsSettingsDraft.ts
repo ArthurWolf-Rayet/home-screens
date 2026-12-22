@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import type { MealPlanSource, MealSettings, MealSlotType, TimeFormat, WeekStartDay } from '@/types/config';
 import {
   toggleMealSlot,
+  setMealSlotName,
   setMealSlotDefaultTime,
   setMealWeekStart,
   setMealTimeFormat,
@@ -38,6 +39,9 @@ export function useMealsSettingsDraft(
   // draft-then-Save behaviour around them is this sheet's own.
   const toggleSlot = (slot: MealSlotType) => setDraft(toggleMealSlot(draft, slot));
 
+  const setSlotName = (slot: MealSlotType, name: string) =>
+    setDraft(setMealSlotName(draft, slot, name));
+
   const setDefaultTime = (slot: MealSlotType, time: string | undefined) =>
     setDraft(setMealSlotDefaultTime(draft, slot, time));
 
@@ -69,6 +73,7 @@ export function useMealsSettingsDraft(
     draft,
     setDraft,
     toggleSlot,
+    setSlotName,
     setDefaultTime,
     setWeekStartDay,
     setTimeFormat,

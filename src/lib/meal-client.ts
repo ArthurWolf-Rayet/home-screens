@@ -13,6 +13,8 @@ import { normalizeGroceryChecked, withGroceryWeek, type GroceryChecked, type Gro
 import { MEAL_RATINGS_URL, normalizeFamilyMealRatings } from '@/lib/meal-ratings';
 import type { FamilyMealRating } from '@/types/meal-ratings';
 import type { WallPlanChange, WallPlanOutcome } from '@/lib/meal-plan-wall';
+import { normalizeMealBoardState } from '@/lib/meal-board';
+import type { MealBoardState } from '@/types/config';
 
 /**
  * The transport contract of `/api/meals/data`, shared by the phone's Meals
@@ -39,6 +41,8 @@ export interface MealSnapshot {
   plan: PlannedMeal[];
   /** Each week's grocery ticks (see `grocery-checks.ts`). */
   groceryChecked: GroceryChecked;
+  /** The meal board: today's choices, cooked meals, marks and aims (see `meal-board.ts`). */
+  board: MealBoardState;
   /** Each person's stars for a recipe (see `meal-ratings.ts`); saved one vote at a time, never with the plan. */
   familyRatings: FamilyMealRating[];
   settings: MealSettings;
@@ -110,6 +114,7 @@ export function readMealAnswer(json: unknown, fallbackTimeFormat: TimeFormat): M
     savedMeals: merged.savedMeals,
     plan: merged.plan,
     groceryChecked: normalizeGroceryChecked(d.groceryChecked),
+    board: normalizeMealBoardState(d.board),
     familyRatings: normalizeFamilyMealRatings(d.familyRatings),
     settings,
     globalTimeFormat: d.globalTimeFormat === '24h' || d.globalTimeFormat === '12h' ? d.globalTimeFormat : fallbackTimeFormat,
@@ -636,6 +641,9 @@ export async function saveMealVote(fetcher: MealFetch, mealId: string, memberId:
 
 export const WALL_PLAN_URL = '/api/meals/plan/wall';
 
+/** Where the meal board is changed (choose, cook, marks, aims). */
+export const BOARD_URL = '/api/meals/board';
+
 /** What the hub says back for a wall's change: what happened, whether anything was written, and the Undo ticket. */
 export interface WallPlanAnswer {
   outcome?: WallPlanOutcome;
@@ -682,6 +690,35 @@ export async function sendWallPlanChange(fetcher: MealFetch, body: WallPlanChang
   if (res.status === 403 && json?.code === 'meals.wallPlanOff') return { ok: false, reason: 'off' };
   if (res.status === 400 && json?.code === 'meals.wallPlanDay') return { ok: false, reason: 'day' };
   throw mealieRefusal('save', json, 'The menu could not be changed.');
+}
+
+/** What a board change sends to the hub, one of the actions in `meal-board.ts` and its route. */
+export type MealBoardChange =
+  | { action: 'choose'; date: string; slot: MealSlotType; mealId: string; effort?: 'easy' | 'effort'; time?: string }
+  | { action: 'unchoose'; date: string; slot: MealSlotType }
+  | { action: 'cook'; date: string; slot: MealSlotType; memberId: string; mealName?: string; mealId?: string; weekStartDay?: 'sunday' | 'monday' }
+  | { action: 'confirm'; date: string; slot: MealSlotType; mealId: string; confirmed?: boolean }
+  | { action: 'takenOut'; date: string; slot: MealSlotType; item: string }
+  | { action: 'setTime'; date: string; slot: MealSlotType; time?: string }
+  | { action: 'mark'; mealId: string; useFirst?: boolean; useBy?: string }
+  | { action: 'aims'; easy?: number; effort?: number };
+
+/**
+ * Send one board change (`POST /api/meals/board`). The hub's answer is the
+ * meals as they read afterwards; it takes the place of the copy every card on
+ * this wall draws at once. `changed` says whether anything was written.
+ */
+export async function sendBoardChange(fetcher: MealFetch, body: MealBoardChange): Promise<{ changed: boolean }> {
+  const res = await fetcher(BOARD_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const json = await readJson(res);
+  if (!res.ok) throw new MealClientError('save', refusalMessage(json, 'The meal board could not be changed.'));
+  const answer = asSnapshot(json, '12h');
+  if (answer) displayCache.replace(mealsDataUrl(), answer, TTL_MS);
+  return { changed: (json as { changed?: unknown } | null)?.changed === true };
 }
 
 /**

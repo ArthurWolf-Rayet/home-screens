@@ -13,6 +13,7 @@ export function useMealForm() {
   const [formCookTime, setFormCookTime] = useState<number | ''>('');
   const [formServings, setFormServings] = useState<number | ''>('');
   const [formDifficulty, setFormDifficulty] = useState<SavedMeal['difficulty']>(undefined);
+  const [formDescription, setFormDescription] = useState('');
   const [formTags, setFormTags] = useState<string[]>([]);
   const [formIngredients, setFormIngredients] = useState<MealIngredient[]>([]);
   const [formRecipeUrl, setFormRecipeUrl] = useState('');
@@ -31,6 +32,7 @@ export function useMealForm() {
     setFormCookTime(fields.cookTime ?? '');
     setFormServings(fields.servings ?? '');
     setFormDifficulty(fields.difficulty);
+    setFormDescription(fields.description ?? '');
     setFormTags(fields.tags);
     setFormIngredients(fields.ingredients);
     setFormRecipeUrl(fields.recipeUrl);
@@ -57,7 +59,7 @@ export function useMealForm() {
   const buildMealData = (): SavedMeal | null => buildSavedMeal(
     {
       name: formName, emoji: formEmoji, prepTime: formPrepTime, cookTime: formCookTime, servings: formServings,
-      difficulty: formDifficulty, kind: formCategory, tags: formTags, ingredients: formIngredients,
+      difficulty: formDifficulty, description: formDescription, kind: formCategory, tags: formTags, ingredients: formIngredients,
       recipeUrl: formRecipeUrl, notes: formNotes, favorite: formFavorite,
     },
     editingMeal === 'new' ? null : editingMeal,
@@ -79,6 +81,8 @@ export function useMealForm() {
     setFormServings,
     formDifficulty,
     setFormDifficulty,
+    formDescription,
+    setFormDescription,
     formCategory,
     setFormCategory,
     formTags,

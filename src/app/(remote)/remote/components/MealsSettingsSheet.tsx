@@ -38,7 +38,7 @@ export default function MealsSettingsSheet({ settings, globalTimeFormat, mealieC
   const tCore = useTranslate('core');
 
   const {
-    draft, toggleSlot, setDefaultTime, setWeekStartDay, setTimeFormat, setPlanSource,
+    draft, toggleSlot, setSlotName, setDefaultTime, setWeekStartDay, setTimeFormat, setPlanSource,
     saving, saveError, handleSave,
   } = useMealsSettingsDraft(settings, onSave, onClose);
 
@@ -55,6 +55,8 @@ export default function MealsSettingsSheet({ settings, globalTimeFormat, mealieC
         <MealsSettingsSlotsSection
           enabledSlots={draft.enabledSlots}
           onToggleSlot={toggleSlot}
+          slotNames={draft.slotNames}
+          onSetSlotName={setSlotName}
         />
 
         <MealsSettingsWeekStartSection

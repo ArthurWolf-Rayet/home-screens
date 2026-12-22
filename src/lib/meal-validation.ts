@@ -32,6 +32,23 @@ export function validateMealPlan(plan: unknown): string | null {
   return null;
 }
 
+/** Why a meal board cannot be written, or null. */
+export function validateMealBoard(board: unknown): string | null {
+  if (!isRecord(board)) return 'The meal board must be an object.';
+  if (board.chosen !== undefined && !Array.isArray(board.chosen)) return 'The meal board choices must be a list.';
+  if (board.cooked !== undefined && !Array.isArray(board.cooked)) return 'The meal board cooked meals must be a list.';
+  if (board.confirmed !== undefined && !Array.isArray(board.confirmed)) return 'The meal board confirmations must be a list.';
+  if (board.marks !== undefined && !isRecord(board.marks)) return 'The meal board marks must be an object.';
+  if (board.aims !== undefined && !isRecord(board.aims)) return 'The meal board aims must be an object.';
+  if (board.chosen !== undefined && (board.chosen as unknown[]).some((c) => !isRecord(c) || typeof c.date !== 'string' || typeof c.slot !== 'string' || typeof c.mealId !== 'string')) {
+    return 'Each meal board choice needs a date, a meal time and a meal.';
+  }
+  if (Array.isArray(board.confirmed) && board.confirmed.some((c) => !isRecord(c) || typeof c.date !== 'string' || typeof c.slot !== 'string' || typeof c.mealId !== 'string')) {
+    return 'Each meal board confirmation needs a date, a meal time and a meal.';
+  }
+  return null;
+}
+
 /**
  * Why a whole meals file cannot be written, or null. Grocery ticks and
  * settings are not checked: the store keeps only a map of week to ticked
@@ -42,5 +59,6 @@ export function validateMealPlan(plan: unknown): string | null {
 export function validateMealData(raw: unknown): string | null {
   if (!isRecord(raw)) return 'Meals need saved meals and a plan.';
   // Ratings are optional in older backups, but malformed votes must not be restored.
-  return validateSavedMeals(raw.savedMeals) ?? validateMealPlan(raw.plan) ?? validateFamilyMealRatings(raw.familyRatings);
+  return validateSavedMeals(raw.savedMeals) ?? validateMealPlan(raw.plan) ?? validateFamilyMealRatings(raw.familyRatings)
+    ?? (raw.board !== undefined ? validateMealBoard(raw.board) : null);
 }

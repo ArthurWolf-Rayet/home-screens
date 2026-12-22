@@ -115,6 +115,20 @@ export function getMealSlotLabelKey(slot: MealSlotType): string {
   return `meal-planner.slots.${slot}`;
 }
 
+/**
+ * What a meal time is called in this household: the name set in meal settings
+ * (lunch shown as "Dinner", dinner as "Tea"), else the usual word in the
+ * language. `tModules` reads the `modules` dictionary.
+ */
+export function mealSlotLabel(
+  settings: Pick<MealSettings, 'slotNames'> | undefined | null,
+  slot: MealSlotType,
+  tModules: (key: string) => string,
+): string {
+  const custom = settings?.slotNames?.[slot]?.trim();
+  return custom || tModules(getMealSlotLabelKey(slot));
+}
+
 /** Canonical slot ordering — matches chronological time windows */
 export const SLOT_ORDER: MealSlotType[] = ['breakfast', 'lunch', 'snack', 'dinner'];
 
@@ -775,6 +789,15 @@ export function normalizeMealSettings(raw: unknown): MealSettings {
     }
   }
 
+  const slotNames: Partial<Record<MealSlotType, string>> = {};
+  if (r.slotNames && typeof r.slotNames === 'object') {
+    for (const [k, v] of Object.entries(r.slotNames as Record<string, unknown>)) {
+      if (VALID_SLOT_SET.has(k as MealSlotType) && typeof v === 'string' && v.trim()) {
+        slotNames[k as MealSlotType] = v.trim().slice(0, 30);
+      }
+    }
+  }
+
   const timeFormat: TimeFormat | undefined =
     r.timeFormat === '24h' || r.timeFormat === '12h' ? r.timeFormat : undefined;
   // Kept with no Mealie connected: refusing it would refuse every other meal
@@ -789,6 +812,7 @@ export function normalizeMealSettings(raw: unknown): MealSettings {
     enabledSlots,
     weekStartDay,
     defaultSlotTimes,
+    ...(Object.keys(slotNames).length > 0 ? { slotNames } : {}),
     ...(timeFormat ? { timeFormat } : {}),
     ...(planSource ? { planSource } : {}),
     ...(groceryExtrasListId ? { groceryExtrasListId } : {}),

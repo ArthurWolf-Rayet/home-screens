@@ -10,9 +10,12 @@ import { SECTION_HEADING } from './remote-styles';
 interface MealsSettingsSlotsSectionProps {
   enabledSlots: MealSlotType[];
   onToggleSlot: (slot: MealSlotType) => void;
+  /** The household's own names for its meal times (lunch shown as "Dinner", dinner as "Tea"). */
+  slotNames?: Partial<Record<MealSlotType, string>>;
+  onSetSlotName?: (slot: MealSlotType, name: string) => void;
 }
 
-export default function MealsSettingsSlotsSection({ enabledSlots, onToggleSlot }: MealsSettingsSlotsSectionProps) {
+export default function MealsSettingsSlotsSection({ enabledSlots, onToggleSlot, slotNames, onSetSlotName }: MealsSettingsSlotsSectionProps) {
   const t = useTranslate('remote');
   // Slot labels live in the `modules` namespace under `meal-planner.slots.*`,
   // so we need a second translator to resolve `getMealSlotLabelKey` against
@@ -27,12 +30,17 @@ export default function MealsSettingsSlotsSection({ enabledSlots, onToggleSlot }
       <p style={{ fontSize: 12, color: 'var(--hs-text-faint)', margin: '0 0 12px' }}>
         {t('mealsSettings.slots.description')}
       </p>
+      {onSetSlotName && (
+        <p style={{ fontSize: 12, color: 'var(--hs-text-faint)', margin: '0 0 12px' }}>
+          {t('mealsSettings.slots.namesHint')}
+        </p>
+      )}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {SLOT_ORDER.map((slot) => {
           const isEnabled = enabledSlots.includes(slot);
           const meta = SLOT_META[slot];
           const slotLabel = tModules(getMealSlotLabelKey(slot));
-          return (
+          const row = (
             <button
               key={slot}
               type="button"
@@ -78,8 +86,33 @@ export default function MealsSettingsSlotsSection({ enabledSlots, onToggleSlot }
               </div>
               <span style={{ flex: 1, fontSize: 15, fontWeight: 600, color: 'var(--hs-text-primary)' }}>
                 {slotLabel}
+                {slotNames?.[slot]?.trim() && slotNames[slot]?.trim() !== slotLabel && (
+                  <span style={{ marginLeft: 8, fontSize: 12, fontWeight: 500, color: 'var(--hs-text-faint)' }}>
+                    {t('mealsSettings.slots.shownAs', { name: slotNames[slot]?.trim() ?? '' })}
+                  </span>
+                )}
               </span>
             </button>
+          );
+          return (
+            <div key={slot} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+              {row}
+              {isEnabled && onSetSlotName && (
+                <input
+                  type="text"
+                  value={slotNames?.[slot] ?? ''}
+                  maxLength={30}
+                  onChange={(e) => onSetSlotName(slot, e.target.value)}
+                  placeholder={t('mealsSettings.slots.namePlaceholder', { label: slotLabel })}
+                  aria-label={t('mealsSettings.slots.nameAriaLabel', { label: slotLabel })}
+                  style={{
+                    width: '100%', boxSizing: 'border-box', padding: '8px 10px', minHeight: 40, fontSize: 13,
+                    borderRadius: 8, border: '1px solid var(--hs-border)', background: 'var(--hs-bg-panel)',
+                    color: 'var(--hs-text-primary)', fontFamily: 'inherit',
+                  }}
+                />
+              )}
+            </div>
           );
         })}
       </div>

@@ -189,12 +189,14 @@
       "lookNone": "Intet udseende passer",
       "lookWaiting": "Udseende venter på {key}",
       "lookWaitingNoKey": "Udseende venter på en live-værdi",
-      "lookUnnamed": "Udseende {n}"
+      "lookUnnamed": "Udseende {n}",
+      "notDue": "Skjult indtil skraldedag"
     },
     "lookShowingTitle": "Udseendet \"{name}\" ændrer dette modul lige nu.",
     "looksShowingTitle": "Udseenderne {name} ændrer dette modul lige nu.",
     "lookNoneTitle": "Dette modul har udseende-regler, men ingen af dem passer lige nu.",
-    "lookWaitingTitle": "Et udseende venter på en værdi, der ikke er udgivet endnu."
+    "lookWaitingTitle": "Et udseende venter på en værdi, der ikke er udgivet endnu.",
+    "notDueTitle": "Dette kort er skjult på skærmen, fordi ingen spand bliver hentet i dag eller i morgen."
   },
   "displaySwitcher": {
     "title": "Hvilket display redigerer du? (Tilsidesatte indstillinger findes under {place}.)",
@@ -4783,7 +4785,22 @@
       "iconColor": "Ikonfarve",
       "customCategoryName": "Navn på egen kategori",
       "defaultCustomLabel": "Haveaffald",
-      "highlightWhen": "Fremhæv"
+      "highlightWhen": "Fremhæv",
+      "binHeading": "Spand {n}",
+      "binName": "Spandens navn",
+      "defaultBinName": "Skraldedag",
+      "addBin": "Tilføj skraldedag",
+      "removeBin": "Fjern spand",
+      "maxBins": "Du kan tilføje op til {max} skraldedage.",
+      "maxBinsReached": "Du har {max} skraldedage, det maksimale.",
+      "collectionDay": "Afhentningsdag",
+      "dayNotSet": "Ikke valgt",
+      "icon": "Ikon",
+      "iconBin": "Spand",
+      "iconRecycle": "Genbrug",
+      "iconLeaf": "Blad",
+      "hideWhenNotDue": "Vis kun, når en spand skal ud",
+      "hideWhenNotDueHelp": "Skjuler dette kort på skærmen, medmindre en spand bliver hentet i dag eller i morgen."
     },
     "greeting": {
       "name": "Navn",
@@ -4919,7 +4936,8 @@
       "viewCompact": "Kompakt (i dag + i morgen)",
       "viewList": "Hele ugen som liste",
       "viewGrocery": "Indkøbsliste",
-      "viewRecipes": "Opskriftsbog",
+      
+      "viewBoard": "Madboard (Nem og Kræver mere)",
       "showEmoji": "Vis billeder",
       "showPrepTime": "Vis samlet tid",
       "showTags": "Vis tags",

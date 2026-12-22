@@ -109,6 +109,7 @@
   },
   "garbage-day": {
     "header": "Afhentningsplan",
+    "defaultBinName": "Skraldedag",
     "nextDay": "Næste {day}",
     "emptyState": "Angiv afhentningsdage i editoren, så vises de her",
     "labels": {
@@ -434,6 +435,61 @@
     "now": "Nu"
   },
   "meal-planner": {
+    "board": {
+      "fixed": "På planen",
+      "nothingChosen": "Intet valgt endnu",
+      "choose": "Vælg",
+      "chooseMealAria": "Vælg {meal} til {slot}",
+      "change": "Skift",
+      "cooked": "Sig tak til kokken",
+      "thanksTitle": "Hvem takker kokken?",
+      "thanksFor": "Tak for {meal}",
+      "thanksLoading": "Indlæser din familie…",
+      "thanksFailed": "Din familie kunne ikke indlæses. Prøv igen.",
+      "thanksNoMembers": "Tilføj din familie under {place} for at sige tak.",
+      "confirm": "Bekræft",
+      "confirmed": "Bekræftet",
+      "planned": "{count} planlagt",
+      "setTime": "Sæt et tidspunkt",
+      "useFirst": "Spis først",
+      "useBy": "Senest {day}",
+      "effort": {
+        "easy": "Nem",
+        "effort": "Kræver mere"
+      },
+      "count": "{count} tilbage",
+      "countOfAim": "{count} af {aim} tilbage",
+      "listEmpty": "Ingen retter på denne liste",
+      "noMeals": "Ingen gemte retter endnu. Tilføj retter under Måltider på din telefon.",
+      "suggested": "Foreslået",
+      "suggest": {
+        "useFirst": "I dag: vælg først en ret mærket Spis først.",
+        "aim": "Vælg i dag fra {list}: der er flere retter tilbage til målet.",
+        "turn": "Vælg i dag fra {list}: sidst valgte du fra den anden liste."
+      },
+      "chooser": {
+        "title": "Hvad skal vi have?",
+        "timeTitle": "Tidspunkt for {slot}",
+        "askTime": "Hvornår spiser I {slot}? Vi skal bruge tiden til optøning.",
+        "timeLabel": "Spisetid",
+        "useTime": "Vælg til {time}",
+        "late": "Det er for sent at tø op til dette måltid. Du kan stadig vælge det.",
+        "lateWithTime": "Det er for sent at tø op til {time}. Du kan stadig vælge det.",
+        "chooseAnyway": "Vælg alligevel",
+        "saveTime": "Gem tidspunkt"
+      },
+      "problem": {
+        "failed": "Det blev ikke gemt. Prøv igen."
+      },
+      "thaw": {
+        "done": "{name} er taget ud",
+        "noTime": "Sæt et tidspunkt for at vide, hvornår {name} skal tages ud",
+        "late": "For sent at tø {name} op til {time}",
+        "dayBefore": "Tag {name} ud dagen før, senest {time}",
+        "takeOut": "Tag {name} ud senest {time}",
+        "tick": "Taget ud: {name}"
+      }
+    },
     "recipeBook": {
       "title": "Opskriftsbog",
       "count": {

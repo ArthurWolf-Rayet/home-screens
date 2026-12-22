@@ -189,12 +189,14 @@
       "lookNone": "Aucune apparence ne correspond",
       "lookWaiting": "Apparences en attente de {key}",
       "lookWaitingNoKey": "Apparences en attente d'une valeur en direct",
-      "lookUnnamed": "Apparence {n}"
+      "lookUnnamed": "Apparence {n}",
+      "notDue": "Masqué jusqu'au jour des poubelles"
     },
     "lookShowingTitle": "L'apparence « {name} » modifie ce module en ce moment.",
     "looksShowingTitle": "Les apparences {name} modifient ce module en ce moment.",
     "lookNoneTitle": "Ce module a des apparences, mais aucune ne correspond en ce moment.",
-    "lookWaitingTitle": "Une apparence attend une valeur qui n'a pas encore été publiée."
+    "lookWaitingTitle": "Une apparence attend une valeur qui n'a pas encore été publiée.",
+    "notDueTitle": "Cette carte est masquée sur l'écran car aucun bac n'est collecté aujourd'hui ni demain."
   },
   "displaySwitcher": {
     "title": "Quel affichage modifiez-vous ? (Les remplacements de réglages sont dans {place}.)",
@@ -4783,7 +4785,22 @@
       "iconColor": "Couleur de l'icône",
       "customCategoryName": "Nom de la catégorie personnalisée",
       "defaultCustomLabel": "Déchets verts",
-      "highlightWhen": "Mettre en évidence quand"
+      "highlightWhen": "Mettre en évidence quand",
+      "binHeading": "Bac {n}",
+      "binName": "Nom du bac",
+      "defaultBinName": "Jour des poubelles",
+      "addBin": "Ajouter un jour de poubelle",
+      "removeBin": "Retirer le bac",
+      "maxBins": "Vous pouvez ajouter jusqu'à {max} jours de poubelle.",
+      "maxBinsReached": "Vous avez {max} jours de poubelle, le maximum autorisé.",
+      "collectionDay": "Jour de collecte",
+      "dayNotSet": "Non défini",
+      "icon": "Icône",
+      "iconBin": "Bac",
+      "iconRecycle": "Recyclage",
+      "iconLeaf": "Feuille",
+      "hideWhenNotDue": "Afficher seulement quand un bac est prévu",
+      "hideWhenNotDueHelp": "Masque cette carte sur l'écran sauf si un bac est collecté aujourd'hui ou demain."
     },
     "greeting": {
       "name": "Nom",
@@ -4919,7 +4936,8 @@
       "viewCompact": "Compact (aujourd'hui + demain)",
       "viewList": "Liste complète de la semaine",
       "viewGrocery": "Liste de courses",
-      "viewRecipes": "Livre de recettes",
+      
+      "viewBoard": "Tableau des repas (Facile et Plus d’effort)",
       "showEmoji": "Afficher les images",
       "showPrepTime": "Afficher le temps total",
       "showTags": "Afficher les étiquettes",

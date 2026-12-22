@@ -400,6 +400,8 @@
     }
   },
   "mealForm": {
+    "descriptionLabel": "Wat zit erin",
+    "descriptionPlaceholder": "bijv. Kip, rijst, doperwten",
     "titleNew": "Nieuwe maaltijd",
     "titleEdit": "Maaltijd bewerken",
     "addSubmit": "Maaltijd toevoegen",
@@ -460,6 +462,21 @@
       "subtitle": "{slot} · {day}"
     }
   },
+  "mealsBoard": {
+    "chosenHeading": "Maaltijden van vandaag",
+    "choosingFor": "Kiezen voor {slot}",
+    "takenOut": "Eruit",
+    "useBy": "Tot",
+    "useByAria": "Houdbaar tot voor {meal}",
+    "mealieUnavailable": "Het bord werkt met het Home Screens-plan. Ga terug via de maaltijdinstellingen om het te gebruiken.",
+    "pickTimePrompt": "Hoe laat eten jullie {meal} ({slot})?",
+    "pickTimeAria": "Eetijd",
+    "pickTimeButton": "Kiezen voor {time}",
+    "cancel": "Annuleren",
+    "listHeading": "Deze week op inspanning",
+    "aimsHeading": "Weekdoelen",
+    "aimAria": "Doel voor {list}"
+  },
   "mealsGrocery": {
     "itemsCountSingular": "{checked} van {total} item",
     "itemsCountPlural": "{checked} van {total} items",
@@ -490,6 +507,10 @@
       "heading": "Maaltijdmomenten",
       "description": "Welke maaltijden plan je? Dit verandert wat de muur en de editor laten zien.",
       "toggleAriaLabelEnabled": "{label}, ingeschakeld",
+      "namesHint": "Je kunt een maaltijd je eigen naam geven, zoals Dinner voor lunch of Tea voor avondeten. Laat leeg voor de gewone naam.",
+      "shownAs": "heet {name}",
+      "namePlaceholder": "Jouw naam voor {label}",
+      "nameAriaLabel": "Naam voor {label}",
       "toggleAriaLabelDisabled": "{label}, uitgeschakeld"
     },
     "weekStart": {

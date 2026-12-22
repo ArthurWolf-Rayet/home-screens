@@ -69,13 +69,16 @@ const TODOIST_NODUE = {
 const GD_NOW = new Date();
 const GD_TODAY_DOW = GD_NOW.getDay();
 const GD_TOMORROW_DOW = (GD_TODAY_DOW + 1) % 7;
+// Three days out: never today or tomorrow, so a due-only row stays hidden.
+const GD_NOT_SOON_DOW = (GD_TODAY_DOW + 3) % 7;
+const gdBin = (over: Record<string, unknown>) => ({
+  id: 'b1', name: 'Bin Day', day: 1, frequency: 'weekly', startDate: '', color: '#6ee7b7', icon: 'bin', ...over,
+});
 const gdLocalISO = (offsetDays: number): string => {
   const d = new Date(GD_NOW);
   d.setDate(d.getDate() + offsetDays);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
-// Same week as today → even week offset → collection week (biweekly "on" week).
-const GD_ANCHOR_ON = gdLocalISO(0);
 // One week before today → odd week offset → NOT a collection week (biweekly "off" week).
 const GD_ANCHOR_OFF = gdLocalISO(-7);
 
@@ -182,78 +185,45 @@ export const PERSONAL_VARIANTS: ConfigVariant[] = [
 
   // ======================= GARBAGE-DAY (network-free) =======================
   {
-    // trashColor tints the first (trash) icon's SVG stroke.
-    type: 'garbage-day', name: 'trash-color', kind: 'network-free',
-    config: { trashColor: '#ff0000' },
+    // The bin's colour tints its icon's SVG stroke.
+    type: 'garbage-day', name: 'bin-color', kind: 'network-free',
+    config: { bins: [gdBin({ color: '#ff0000', icon: 'bin' })] },
     expect: redStyle('svg', 'stroke'),
   },
   {
-    // recyclingColor tints the recycling icon (the stroke-width="2" SVG).
-    type: 'garbage-day', name: 'recycling-color', kind: 'network-free',
-    config: { recyclingColor: '#ff0000' },
-    expect: redStyle('svg[stroke-width="2"]', 'stroke'),
+    // The recycling icon is the wider-stroked triangle and takes the bin's colour.
+    type: 'garbage-day', name: 'recycle-icon', kind: 'network-free',
+    config: { bins: [gdBin({ name: 'E2E RECYCLE', icon: 'recycle', color: '#ff0000' })] },
+    expect: async (mod) => { await has('E2E RECYCLE')(mod); await redStyle('svg[stroke-width="2"]', 'stroke')(mod); },
   },
   {
-    // customColor tints the custom-stream icon; disable the others so it is the only SVG.
-    type: 'garbage-day', name: 'custom-color', kind: 'network-free',
-    config: { customDay: 4, customColor: '#ff0000', trashDay: -1, recyclingDay: -1 },
-    expect: redStyle('svg', 'stroke'),
-  },
-  {
-    // highlightMode 'day-of' highlights the row whose day IS today → "Today" badge.
+    // highlightMode 'day-of' highlights the bin collected today → "Today" badge.
     type: 'garbage-day', name: 'highlight-day-of', kind: 'network-free',
-    config: { trashDay: GD_TODAY_DOW, highlightMode: 'day-of', recyclingDay: -1, customDay: -1 },
+    config: { bins: [gdBin({ day: GD_TODAY_DOW })], highlightMode: 'day-of' },
     expect: has('Today'),
   },
   {
-    // highlightMode 'day-before' highlights the row whose day is TOMORROW → "Tomorrow" badge.
+    // highlightMode 'day-before' highlights the bin collected tomorrow → "Tomorrow" badge.
     type: 'garbage-day', name: 'highlight-day-before', kind: 'network-free',
-    config: { trashDay: GD_TOMORROW_DOW, highlightMode: 'day-before', recyclingDay: -1, customDay: -1 },
+    config: { bins: [gdBin({ day: GD_TOMORROW_DOW })], highlightMode: 'day-before' },
     expect: has('Tomorrow'),
   },
   {
-    // Biweekly + start date anchored to THIS week → collection week → highlighted today.
-    type: 'garbage-day', name: 'recycling-biweekly-on-week', kind: 'network-free',
-    config: {
-      recyclingDay: GD_TODAY_DOW, recyclingFrequency: 'biweekly', recyclingStartDate: GD_ANCHOR_ON,
-      highlightMode: 'day-of', trashDay: -1, customDay: -1,
-    },
-    expect: has('Today'),
-  },
-  {
-    // Same day, but the anchor is one week off → OFF week → no highlight (no "Today").
-    type: 'garbage-day', name: 'recycling-biweekly-off-week', kind: 'network-free',
-    config: {
-      recyclingDay: GD_TODAY_DOW, recyclingFrequency: 'biweekly', recyclingStartDate: GD_ANCHOR_OFF,
-      highlightMode: 'day-of', trashDay: -1, customDay: -1,
-    },
+    // Every-other-week bin anchored one week off this week → off week, no highlight.
+    type: 'garbage-day', name: 'biweekly-off-week', kind: 'network-free',
+    config: { bins: [gdBin({ day: GD_TODAY_DOW, frequency: 'biweekly', startDate: GD_ANCHOR_OFF })], highlightMode: 'day-of' },
     expect: async (mod) => {
-      await has('Recycling')(mod);
+      await has('Bin Day')(mod);
       await expect(mod).not.toContainText('Today');
     },
   },
   {
-    // Custom stream, biweekly on-week anchor → highlighted today under a custom label.
-    type: 'garbage-day', name: 'custom-biweekly-on-week', kind: 'network-free',
-    config: {
-      customDay: GD_TODAY_DOW, customFrequency: 'biweekly', customStartDate: GD_ANCHOR_ON, customLabel: 'E2E COMPOST',
-      highlightMode: 'day-of', trashDay: -1, recyclingDay: -1,
-    },
-    expect: async (mod) => {
-      await has('E2E COMPOST')(mod);
-      await has('Today')(mod);
-    },
-  },
-  {
-    // Trash biweekly off-week anchor → not a collection week → no "Today".
-    type: 'garbage-day', name: 'trash-biweekly-off-week', kind: 'network-free',
-    config: {
-      trashDay: GD_TODAY_DOW, trashFrequency: 'biweekly', trashStartDate: GD_ANCHOR_OFF,
-      highlightMode: 'day-of', recyclingDay: -1, customDay: -1,
-    },
-    expect: async (mod) => {
-      await has('Trash')(mod);
-      await expect(mod).not.toContainText('Today');
+    // hideWhenNotDue on with no bin due today or tomorrow → the card leaves the wall.
+    type: 'garbage-day', name: 'hide-when-not-due', kind: 'network-free',
+    config: { bins: [gdBin({ day: GD_NOT_SOON_DOW })], hideWhenNotDue: true },
+    expect: async (mod, page) => {
+      await expect(page.locator('[data-module-id="anchor"]')).toBeVisible();
+      await expect(mod).toHaveCount(0);
     },
   },
 

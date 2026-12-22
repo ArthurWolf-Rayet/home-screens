@@ -2,9 +2,10 @@
 
 import { useState, useCallback, useRef } from 'react';
 import { useTranslate } from '@/i18n';
-import type { SavedMeal, PlannedMeal, MealSettings, TimeFormat } from '@/types/config';
+import type { SavedMeal, PlannedMeal, MealSettings, TimeFormat, MealBoardState } from '@/types/config';
 import { DEFAULT_MEAL_SETTINGS } from '@/lib/meal-constants';
-import { MealClientError, saveMealSettings, type MealEdit, type MealSnapshot } from '@/lib/meal-client';
+import { MealClientError, saveMealSettings, sendBoardChange, type MealBoardChange, type MealEdit, type MealSnapshot } from '@/lib/meal-client';
+import { emptyMealBoard } from '@/lib/meal-board';
 import { HubUnreachableError } from '@/lib/hub-request';
 import type { MealieWireBlock } from '@/lib/meal-sources';
 import type { FamilyMealRating } from '@/types/meal-ratings';
@@ -20,6 +21,7 @@ export function useMealsData() {
   const [savedMeals, setSavedMeals] = useState<SavedMeal[]>([]);
   const [plan, setPlan] = useState<PlannedMeal[]>([]);
   const [groceryChecked, setGroceryChecked] = useState<GroceryChecked>({});
+  const [board, setBoard] = useState<MealBoardState>(() => emptyMealBoard());
   const [familyRatings, setFamilyRatings] = useState<FamilyMealRating[]>([]);
   const [settings, setSettings] = useState<MealSettings>({ ...DEFAULT_MEAL_SETTINGS });
   // Household GlobalSettings.timeFormat, reported alongside the meal settings
@@ -40,6 +42,7 @@ export function useMealsData() {
     setSavedMeals(snapshot.savedMeals);
     setPlan(snapshot.plan);
     setGroceryChecked(snapshot.groceryChecked);
+    setBoard(snapshot.board);
     setFamilyRatings(snapshot.familyRatings);
     setSource(snapshot.source);
     setMealie(snapshot.mealie);
@@ -148,6 +151,22 @@ export function useMealsData() {
     }
   }, [session, adoptData, tCore]);
 
+  /**
+   * Send one meal board change (`/api/meals/board`), then read the meals again
+   * so the phone shows what the hub now has. Answers whether it was saved.
+   */
+  const changeBoard = useCallback(async (body: MealBoardChange): Promise<boolean> => {
+    try {
+      await sendBoardChange(editorFetch, body);
+      await fetchData();
+      return true;
+    } catch (err) {
+      if (isSessionExpired(err)) return false;
+      setSaveError(err instanceof HubUnreachableError ? tCore('refusals.hubUnreachable') : tCore('refusals.saveFailed'));
+      return false;
+    }
+  }, [fetchData, tCore]);
+
   return {
     savedMeals,
     setSavedMeals,
@@ -155,6 +174,8 @@ export function useMealsData() {
     setPlan,
     groceryChecked,
     setGroceryChecked,
+    board,
+    changeBoard,
     familyRatings,
     settings,
     setSettings,

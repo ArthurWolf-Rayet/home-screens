@@ -19,7 +19,7 @@ export const TITLE_VARIANTS: ConfigVariant[] = [
   {
     type: 'garbage-day', name: 'hide-title', kind: 'network-free',
     config: { showTitle: false },
-    expect: lacks('Trash', 'Collection schedule'),
+    expect: lacks('Bin Day', 'Collection schedule'),
   },
   {
     type: 'history', name: 'hide-title', kind: 'networked', stubKey: 'history',
