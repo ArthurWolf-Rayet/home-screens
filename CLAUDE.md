@@ -8,6 +8,10 @@ Custom smart display system (a Dakboard / MagicMirror replacement). Web-based, r
 
 It also ships as a Docker image that runs the hub only (`Dockerfile`, `compose.example.yaml`, published per release by `.github/workflows/publish-container.yml`). `src/lib/host-capabilities.ts` (`HS_INSTALL_TYPE=docker`, set in the image and never in `data/`) answers what an install can do to its computer: routes refuse from it with `host.unavailable`, and the editor and phone hide from it. Ask "can it do this", never "is this Docker". The wall also has to run in a smart TV's own browser, back to Chromium 85; the rules are in `src/components/modules/CLAUDE.md`.
 
+## Fork deployment (this machine)
+
+This checkout is the fork `ArthurWolf-Rayet/home-screens`. Read `AGENTS.md` for the release and test workflow: the live hub is the Pi at `192.168.1.74`, it updates only from this fork's GitHub Releases via Settings → System → Check for updates, and no code is copied to it with `scp`/`rsync`. There is no local Pi emulation on Windows.
+
 ## Commands
 
 ```bash
