@@ -107,7 +107,6 @@ beforeEach(async () => {
     '/v1/hub': () => json({ label: 'Kitchen', subscribed: true, name: 'smith', address: `http://127.0.0.1:${doorPort}`, setUp, next: setUp ? null : 'setUp', website: 'https://account.remote.test' }),
     '/v1/hub/set-up': () => { setUp = true; return json({ name: 'smith', address: `http://127.0.0.1:${doorPort}`, connector: { kind: 'cloudflared', token: handedOver } }); },
     '/v1/hub/unlink': () => json({ linked: false }),
-    '/v1/hub/cut-off': () => json({ ok: true }),
   };
   vi.stubEnv('HS_REMOTE_ACCESS', '1');
   vi.stubEnv('HS_REMOTE_SERVICE_URL', SERVICE);
@@ -131,6 +130,12 @@ beforeEach(async () => {
 afterEach(async () => {
   // Whatever a case left running is stopped before the next.
   await remoteAccess().turnOff().catch(() => {});
+  // Turning off tells the service the line is closed without waiting for it; let that cut-off finish here, before the next case resets `asked`.
+  const cutOffsBefore = asked.filter((pathname) => pathname === '/v1/hub/cut-off').length;
+  const secretThere = await fs.stat(path.join(HELPER_DIR(), 'secret')).then(() => true, () => false);
+  if (secretThere) {
+    await until(async () => asked.filter((pathname) => pathname === '/v1/hub/cut-off').length > cutOffsBefore, 'cut-off after turn off');
+  }
   await closeRemoteDoorForAccess();
   freshRuntime();
   vi.unstubAllEnvs();
