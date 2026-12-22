@@ -16,7 +16,8 @@
  * their own tmpDir keep working unchanged on top of this.
  */
 import { afterEach, vi } from 'vitest';
-import { existsSync, mkdtempSync, mkdirSync, readdirSync, symlinkSync } from 'fs';
+import { existsSync, mkdtempSync, mkdirSync, readdirSync } from 'fs';
+import { linkInto } from './scripts/lib/sandbox-link';
 import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -40,7 +41,7 @@ const sandboxParent = runRoot && existsSync(runRoot) ? runRoot : os.tmpdir();
 const sandbox = mkdtempSync(path.join(sandboxParent, 'hs-vitest-'));
 for (const entry of readdirSync(repoRoot)) {
   if (entry === 'data' || entry === 'public') continue;
-  symlinkSync(path.join(repoRoot, entry), path.join(sandbox, entry));
+  linkInto(path.join(repoRoot, entry), path.join(sandbox, entry));
 }
 mkdirSync(path.join(sandbox, 'data'));
 sandboxPublicDir(repoRoot, sandbox);
@@ -58,12 +59,12 @@ function sandboxPublicDir(root: string, box: string): void {
   mkdirSync(path.join(box, 'public'));
   for (const entry of readdirSync(path.join(root, 'public'))) {
     if (entry === 'backgrounds') continue;
-    symlinkSync(path.join(root, 'public', entry), path.join(box, 'public', entry));
+    linkInto(path.join(root, 'public', entry), path.join(box, 'public', entry));
   }
   mkdirSync(path.join(box, 'public', 'backgrounds'));
   for (const entry of ['default.svg']) {
     try {
-      symlinkSync(path.join(root, 'public', 'backgrounds', entry), path.join(box, 'public', 'backgrounds', entry));
+      linkInto(path.join(root, 'public', 'backgrounds', entry), path.join(box, 'public', 'backgrounds', entry));
     } catch { /* asset absent in this checkout — tests that need it will say so */ }
   }
 }

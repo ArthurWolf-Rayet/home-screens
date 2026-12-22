@@ -1,4 +1,5 @@
-import { mkdtempSync, mkdirSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'fs';
+import { mkdtempSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'fs';
+import { linkInto } from '../../scripts/lib/sandbox-link';
 import os from 'os';
 import path from 'path';
 
@@ -24,7 +25,7 @@ export function createSandbox(dataFiles: Record<string, unknown> = {}): string {
   process.once('exit', () => removeSandbox(sandbox));
   for (const entry of readdirSync(REPO_ROOT)) {
     if (entry === 'data' || entry === 'public') continue;
-    symlinkSync(path.join(REPO_ROOT, entry), path.join(sandbox, entry));
+    linkInto(path.join(REPO_ROOT, entry), path.join(sandbox, entry));
   }
   mkdirSync(path.join(sandbox, 'data'));
 
@@ -38,12 +39,12 @@ export function createSandbox(dataFiles: Record<string, unknown> = {}): string {
   mkdirSync(path.join(sandbox, 'public'));
   for (const entry of readdirSync(path.join(REPO_ROOT, 'public'))) {
     if (entry === 'backgrounds') continue;
-    symlinkSync(path.join(REPO_ROOT, 'public', entry), path.join(sandbox, 'public', entry));
+    linkInto(path.join(REPO_ROOT, 'public', entry), path.join(sandbox, 'public', entry));
   }
   mkdirSync(path.join(sandbox, 'public', 'backgrounds'));
   for (const entry of ['default.svg']) {
     try {
-      symlinkSync(path.join(REPO_ROOT, 'public', 'backgrounds', entry), path.join(sandbox, 'public', 'backgrounds', entry));
+      linkInto(path.join(REPO_ROOT, 'public', 'backgrounds', entry), path.join(sandbox, 'public', 'backgrounds', entry));
     } catch { /* asset absent in this checkout */ }
   }
 

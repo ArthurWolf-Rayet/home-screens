@@ -34,10 +34,13 @@ export default defineConfig({
     // keep the default, so a slow one still shows up.
     projects: [
       { extends: true, test: { name: 'unit', exclude: ['scripts/**'] } },
-      {
-        extends: true,
+      // The shell-script tests drive real bash with POSIX tools (tar, stat,
+      // sudo stubs) and need a POSIX host. On Windows they only fail, so the
+      // project runs in CI and on Linux/macOS.
+      ...(process.platform === 'win32' ? [] : [{
+        extends: true as const,
         test: { name: 'scripts', include: ['scripts/**/*.test.ts'], testTimeout: 30_000, hookTimeout: 30_000 },
-      },
+      }]),
     ],
     coverage: {
       provider: 'v8',
