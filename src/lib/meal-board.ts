@@ -1,10 +1,10 @@
 import type {
   MealBoardAims, MealBoardChoice, MealBoardChoiceOrigin, MealBoardCooked, MealBoardEffort, MealBoardMark, MealBoardState,
-  MealBoardThanks, MealIngredient, MealSettings, MealSlotType, PlannedMeal, SavedMeal, WeekStartDay,
+  MealBoardThanks, MealSettings, MealSlotType, PlannedMeal, SavedMeal, WeekStartDay,
 } from '@/types/config';
-import { formatClockTime } from './clock-time';
+import { minutesToClockTime, parseTimeToMinutes } from './clock-time';
 import { groceryItemKey } from './grocery-checks';
-import { SLOT_ORDER, fromISODate, getWeekRange, resolveMealWithEntry, toISODate } from './meal-constants';
+import { SLOT_ORDER, fromISODate, resolveMealWithEntry, toISODate } from './meal-constants';
 
 /**
  * The rules of the meal board, as pure functions.
@@ -19,27 +19,24 @@ import { SLOT_ORDER, fromISODate, getWeekRange, resolveMealWithEntry, toISODate 
  * the edit changes nothing.
  */
 
-export const BOARD_EFFORTS: readonly MealBoardEffort[] = ['easy', 'effort'];
+const BOARD_EFFORTS: readonly MealBoardEffort[] = ['easy', 'effort'];
 
 /** How many meals from each list a household usually cooks in a week. */
-export const DEFAULT_BOARD_AIMS: MealBoardAims = { easy: 4, effort: 3 };
+const DEFAULT_BOARD_AIMS: MealBoardAims = { easy: 4, effort: 3 };
 
 /** Hours an ingredient that came home frozen needs to thaw, unless its row says otherwise. */
-export const DEFAULT_THAW_HOURS = 12;
+const DEFAULT_THAW_HOURS = 12;
 
 /** Most meals a week can aim for in one list; a bigger number is a typing slip. */
-export const MAX_BOARD_AIM = 28;
+const MAX_BOARD_AIM = 28;
 
 /**
- * Suffix a plugin's shared-state key ends with to bring "what came home"
- * facts to the board: `plugin:<plugin id>:meal-came-home`.
- *
- * The value is JSON: `{ "items": [{ "name": "Chicken", "frozen": true, "useBy": "2026-12-24" }] }`.
+ * Facts a plugin publishes under a shared-state key ending in `meal-came-home`:
+ * `plugin:<plugin id>:meal-came-home`. The value is JSON:
+ * `{ "items": [{ "name": "Chicken", "frozen": true, "useBy": "2026-12-24" }] }`.
  * `frozen` (or `inFreezer`) means the ingredient came home in the freezer and
  * needs taking out to thaw; `useBy` is its use-by date (`YYYY-MM-DD`).
  */
-export const CAME_HOME_STATE_SUFFIX = ':meal-came-home';
-
 export function emptyMealBoard(): MealBoardState {
   return { chosen: [], cooked: [], thanks: [], confirmed: [], marks: {}, aims: { ...DEFAULT_BOARD_AIMS } };
 }
@@ -68,11 +65,6 @@ function isSlot(value: unknown): value is MealSlotType {
  */
 export function mealBoardEffort(meal: Pick<SavedMeal, 'difficulty'>): MealBoardEffort {
   return meal.difficulty === 'medium' || meal.difficulty === 'hard' ? 'effort' : 'easy';
-}
-
-/** The week a day belongs to, as the date that week starts on. */
-export function boardWeekKey(date: string, weekStartDay: WeekStartDay): string {
-  return getWeekRange(fromISODate(date), weekStartDay).start;
 }
 
 function isMealie(meal: Pick<SavedMeal, 'id'>): boolean {
@@ -253,7 +245,7 @@ export function cameHomeFactsFromState(
 }
 
 /** What came home says about one ingredient name, by `groceryItemKey`. */
-export function cameHomeItem(facts: CameHomeFacts, name: string): CameHomeItem | null {
+function cameHomeItem(facts: CameHomeFacts, name: string): CameHomeItem | null {
   const k = groceryItemKey(name);
   if (!k) return null;
   return facts.items.find((item) => groceryItemKey(item.name) === k) ?? null;
@@ -283,7 +275,7 @@ export function whatsInIt(meal: Pick<SavedMeal, 'description' | 'notes' | 'ingre
 }
 
 /** The earliest use-by date the meal's ingredients carry in "what came home". */
-export function cameHomeUseBy(meal: Pick<SavedMeal, 'ingredients'>, facts: CameHomeFacts): { date: string; name: string } | null {
+function cameHomeUseBy(meal: Pick<SavedMeal, 'ingredients'>, facts: CameHomeFacts): { date: string; name: string } | null {
   let best: { date: string; name: string } | null = null;
   for (const ing of meal.ingredients ?? []) {
     if (typeof ing.name !== 'string' || !ing.name.trim()) continue;
@@ -384,7 +376,7 @@ export interface MealBoardPlanLists {
 }
 
 /** A stable key for a meal on the board: its saved id, else `text:<name>` for a typed meal. */
-export function boardMealKey(
+function boardMealKey(
   meal: Pick<SavedMeal, 'id'> | null,
   planned: Pick<PlannedMeal, 'mealId'> | undefined,
   name: string | null,
@@ -500,7 +492,7 @@ export function boardChoiceAt(board: MealBoardState, date: string, slot: MealSlo
 }
 
 /** The cooked record for one meal time of `date`, if that meal time was cooked. */
-export function boardCookedAt(board: MealBoardState, date: string, slot: MealSlotType): MealBoardCooked | undefined {
+function boardCookedAt(board: MealBoardState, date: string, slot: MealSlotType): MealBoardCooked | undefined {
   return (board.cooked ?? []).find((c) => c.date === date && c.slot === slot);
 }
 
@@ -732,7 +724,7 @@ export function boardThanksAt(board: MealBoardState, date: string, slot: MealSlo
 // ── Confirming a meal ────────────────────────────────────────────────
 
 /** True when `mealId` is confirmed for that meal time. */
-export function boardConfirmedAt(board: MealBoardState, date: string, slot: MealSlotType, mealId: string): boolean {
+function boardConfirmedAt(board: MealBoardState, date: string, slot: MealSlotType, mealId: string): boolean {
   return (board.confirmed ?? []).some((c) => c.date === date && c.slot === slot && c.mealId === mealId);
 }
 
@@ -868,13 +860,11 @@ export interface BoardThawItem {
 }
 
 function minutesOf(time: string): number {
-  const [h, m] = time.split(':').map(Number);
-  return h * 60 + m;
+  return parseTimeToMinutes(time) ?? 0;
 }
 
 function clockOf(minutes: number): string {
-  const wrapped = ((minutes % 1440) + 1440) % 1440;
-  return `${String(Math.floor(wrapped / 60)).padStart(2, '0')}:${String(wrapped % 60).padStart(2, '0')}`;
+  return minutesToClockTime(minutes);
 }
 
 export interface ThawInput {
@@ -924,12 +914,3 @@ export function boardThawItems({ meal, choice, slot, settings, facts, todayISO, 
   return out;
 }
 
-/** Ingredient rows a saved meal carries with a usable name (for forms and lists). */
-export function namedIngredients(meal: Pick<SavedMeal, 'ingredients'>): MealIngredient[] {
-  return (meal.ingredients ?? []).filter((i) => typeof i.name === 'string' && i.name.trim() !== '');
-}
-
-/** A deadline time in display form (`formatMealTime` with the household's format and locale). */
-export function formatBoardTime(time: string | null, format: '12h' | '24h', locale: string): string {
-  return time ? formatClockTime(time, format, locale) : '';
-}

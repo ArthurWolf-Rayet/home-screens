@@ -77,7 +77,7 @@ afterEach(() => {
 describe('the meal planner window by keyboard', () => {
   it('opens an empty cell with Enter, and the picked meal keeps the focus there', () => {
     renderWindow();
-    const empty = screen.getByRole('button', { name: 'Plan Tea for Tuesday 9/22' });
+    const empty = screen.getByRole('button', { name: 'Plan Dinner for Tuesday 9/22' });
     expect(empty.tabIndex).toBe(0);
     // A quiet drawn + and no words: the button's name says what it does.
     expect(empty.textContent).toBe('');
@@ -91,13 +91,13 @@ describe('the meal planner window by keyboard', () => {
 
     fireEvent.click(within(picker).getByText('Pizza'));
     // The same cell, now planned, still has the keyboard.
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Pizza, Tea, Tuesday 9/22' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Pizza, Dinner, Tuesday 9/22' }));
     expect(document.activeElement).toBe(empty);
   });
 
   it('opens a planned meal with Enter, moves into it, and comes back on Escape', () => {
     renderWindow();
-    const cell = screen.getByRole('button', { name: 'Tacos, Tea, Monday 9/21' });
+    const cell = screen.getByRole('button', { name: 'Tacos, Dinner, Monday 9/21' });
     expect(cell.tabIndex).toBe(0);
 
     cell.focus();
@@ -112,7 +112,7 @@ describe('the meal planner window by keyboard', () => {
 
   it('leaves the keys of the serving time and remove buttons to them', () => {
     renderWindow();
-    const cell = screen.getByRole('button', { name: 'Tacos, Tea, Monday 9/21' });
+    const cell = screen.getByRole('button', { name: 'Tacos, Dinner, Monday 9/21' });
     const remove = within(cell).getByRole('button', { name: 'Remove Tacos' });
     fireEvent.keyDown(remove, { key: 'Enter' });
     expect(screen.queryByTestId('meal-popover')).toBeNull();

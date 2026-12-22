@@ -166,6 +166,17 @@ const ALLOWED: Array<{ reason: string; exports: string[] }> = [
       'src/lib/phone-surfaces.ts#PHONE_SURFACES',
     ],
   },
+  {
+    reason: 'the meal board and garbage day rules are pure helpers tested directly, with the clock or facts passed in',
+    exports: [
+      'src/lib/garbage-day.ts#nextCollectionDate',
+      'src/lib/garbage-day.ts#hasBinDueSoon',
+      'src/lib/meal-board.ts#isCameHomeStateKey',
+      'src/lib/meal-board.ts#parseCameHomeFacts',
+      'src/lib/meal-thanks.ts#findThanksList',
+      'src/lib/meal-thanks.ts#mealThankText',
+    ],
+  },
 ];
 
 const keyOf = (hit: DeadExport) => (hit.name ? `${hit.file}#${hit.name}` : hit.file);

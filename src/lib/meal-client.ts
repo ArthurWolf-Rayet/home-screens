@@ -646,7 +646,7 @@ export async function saveMealVote(fetcher: MealFetch, mealId: string, memberId:
 export const WALL_PLAN_URL = '/api/meals/plan/wall';
 
 /** Where the meal board is changed (choose, cook, marks, aims). */
-export const BOARD_URL = '/api/meals/board';
+const BOARD_URL = '/api/meals/board';
 
 /** What the hub says back for a wall's change: what happened, whether anything was written, and the Undo ticket. */
 export interface WallPlanAnswer {

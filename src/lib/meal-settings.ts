@@ -59,27 +59,6 @@ export function setMealSlotDefaultTime(
   return { ...settings, defaultSlotTimes };
 }
 
-/** The longest name a household can give a meal time (e.g. "Dinner", "Tea"). */
-export const MAX_SLOT_NAME_LENGTH = 30;
-
-/**
- * Set or clear the household's own name for a meal time (lunch shown as
- * "Dinner", dinner as "Tea"). A blank name clears it and the usual name comes
- * back. Spaces are trimmed and the name is capped at `MAX_SLOT_NAME_LENGTH`.
- */
-export function setMealSlotName(settings: MealSettings, slot: MealSlotType, name: string): MealSettings {
-  const trimmed = name.trim().slice(0, MAX_SLOT_NAME_LENGTH);
-  const current = settings.slotNames?.[slot] ?? '';
-  if (current === trimmed) return settings;
-  const slotNames = { ...settings.slotNames };
-  if (trimmed) slotNames[slot] = trimmed;
-  else delete slotNames[slot];
-  const next = { ...settings };
-  if (Object.keys(slotNames).length > 0) next.slotNames = slotNames;
-  else delete next.slotNames;
-  return next;
-}
-
 /** Set the day the planning week starts on. */
 export function setMealWeekStart(settings: MealSettings, weekStartDay: WeekStartDay): MealSettings {
   return { ...settings, weekStartDay };

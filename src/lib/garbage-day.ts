@@ -17,9 +17,6 @@ import type {
 /** The most bins one Garbage Day module can hold. */
 export const MAX_GARBAGE_BINS = 8;
 
-/** The three icons a bin can choose, in picker order. */
-export const GARBAGE_BIN_ICONS: readonly GarbageBinIcon[] = ['bin', 'recycle', 'leaf'];
-
 /** Starting colour for each icon, also the fallback when a bin carries none. */
 export const GARBAGE_BIN_DEFAULT_COLORS: Record<GarbageBinIcon, string> = {
   bin: '#6ee7b7',
@@ -28,7 +25,7 @@ export const GARBAGE_BIN_DEFAULT_COLORS: Record<GarbageBinIcon, string> = {
 };
 
 /** The day every new bin starts on: Monday. */
-export const GARBAGE_DEFAULT_DAY = 1;
+const GARBAGE_DEFAULT_DAY = 1;
 
 /** A new bin with only its id set. Callers fill in the name and day. */
 export function newGarbageBin(over: Partial<GarbageBin> = {}): GarbageBin {
@@ -64,7 +61,7 @@ function addDays(date: Date, days: number): Date {
  * Determines if a given date falls on a collection week.
  * For biweekly: counts weeks since the anchor date; even weeks = collection week.
  */
-export function isCollectionWeek(
+function isCollectionWeek(
   now: Date,
   scheduleDay: number,
   frequency: GarbageFrequency,

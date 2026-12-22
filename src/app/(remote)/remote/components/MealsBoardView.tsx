@@ -20,7 +20,7 @@ import { useFamilyData } from '@/hooks/useFamilyData';
 import { useFormattingLocale, useTranslate } from '@/i18n';
 import MealsThanksSheet from './MealsThanksSheet';
 import PrimaryButton from './PrimaryButton';
-import { REMOTE_ACCENT, REMOTE_ACCENT_INK, SECTION_HEADING } from './remote-styles';
+import { REMOTE_ACCENT, REMOTE_ACCENT_INK, REMOTE_ON_ACCENT, SECTION_HEADING } from './remote-styles';
 
 interface MealsBoardViewProps {
   savedMeals: SavedMeal[];
@@ -271,7 +271,7 @@ export default function MealsBoardView({
                 }}
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 4, minHeight: 36, padding: '0 14px',
-                  borderRadius: 8, border: 0, background: meta.color, color: '#fff',
+                  borderRadius: 8, border: 0, background: meta.color, color: REMOTE_ON_ACCENT,
                   fontFamily: 'inherit', fontSize: 12, fontWeight: 700, cursor: 'pointer',
                 }}
               >

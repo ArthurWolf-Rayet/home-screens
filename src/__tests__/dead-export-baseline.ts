@@ -255,7 +255,6 @@ export const DEAD_EXPORT_BASELINE: readonly string[] = [
   'src/lib/meal-client.ts#loadMealieRange',
   'src/lib/meal-client.ts#loadMeals',
   'src/lib/meal-client.ts#saveMealEdit',
-  'src/lib/meal-constants.ts#SLOT_TIME_PRESETS',
   'src/lib/meal-constants.ts#SLOT_USUAL_TIMES',
   'src/lib/meal-constants.ts#mealPhases',
   'src/lib/meal-constants.ts#mealServingTime',

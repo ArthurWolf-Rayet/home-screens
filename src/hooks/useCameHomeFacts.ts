@@ -8,7 +8,7 @@ const EMPTY_SNAPSHOT: ReadonlyMap<string, { value: string }> = new Map();
 
 /**
  * What came home facts, from the shared-state bus: every plugin publishing a
- * key ending in `meal-came-home` (`CAME_HOME_STATE_SUFFIX` in `meal-board.ts`).
+ * key ending in `meal-came-home`.
  * Re-renders when a plugin publishes or clears one.
  */
 export function useCameHomeFacts(): CameHomeFacts {

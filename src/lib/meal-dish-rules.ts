@@ -101,6 +101,9 @@ export interface MealFormFields {
   favorite?: boolean;
 }
 
+/** The fields a form opens with: every field except the two optional ones, which keep their absence. */
+export type MealFormDefaults = Required<Omit<MealFormFields, 'effort' | 'description'>> & Pick<MealFormFields, 'effort' | 'description'>;
+
 /**
  * What a form opens with: a saved meal's values, or a new meal's (`null`).
  * A new meal starts with the plate; a saved meal with no picture stays
@@ -108,9 +111,6 @@ export interface MealFormFields {
  * wall. Tags are read in their stored form ("Batch Cook" is `batch-cook`),
  * once each, so every form ticks the same chip and saves the same word.
  */
-/** The fields a form opens with: every field except the two optional ones, which keep their absence. */
-export type MealFormDefaults = Required<Omit<MealFormFields, 'effort' | 'description'>> & Pick<MealFormFields, 'effort' | 'description'>;
-
 export function mealFormFields(meal: SavedMeal | null): MealFormDefaults {
   return {
     name: meal?.name ?? '',

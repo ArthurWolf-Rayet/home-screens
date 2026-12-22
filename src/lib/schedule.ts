@@ -12,6 +12,7 @@ import { parseLooseTimeToMinutes } from '@/lib/clock-time';
 import { wallClockParts, type WallClock } from '@/lib/timezone';
 import { isSunTime, sunMinutesToday, sunThroughTheYear, sunToday, type SunDay, type SunTime } from '@/lib/sun-clock';
 import { garbageDayLiveVisible } from '@/lib/garbage-day';
+import { localDateFromIso } from '@/lib/iso-date';
 
 /**
  * The clock a schedule or `time` condition is judged against. Live callers pass
@@ -51,8 +52,9 @@ export function passesModuleGates(
 /** The wall clock reading as a local Date at midday, so day math cannot cross a DST edge. */
 function scheduleClockDate(now: ScheduleClock): Date {
   if (now instanceof Date) return now;
-  const [y, m, d] = now.isoDate.split('-').map(Number);
-  return new Date(y, m - 1, d, 12, 0, 0);
+  const date = localDateFromIso(now.isoDate);
+  date.setHours(12, 0, 0, 0);
+  return date;
 }
 
 /**

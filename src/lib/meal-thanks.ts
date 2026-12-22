@@ -3,7 +3,7 @@ import { addItemIfNew, createList } from './todo-actions';
 import { fromISODate } from './meal-constants';
 
 /** The name of the shared to-do list that holds thank-you notes from the meal board. */
-export const THANKS_LIST_NAME = 'Thanks';
+const THANKS_LIST_NAME = 'Thanks';
 
 export interface MealThankInput {
   memberName: string;

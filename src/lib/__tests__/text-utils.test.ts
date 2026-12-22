@@ -152,7 +152,7 @@ describe('resolveTemplateVariables', () => {
 
   it('replaces {{date}}', () => {
     vi.setSystemTime(new Date(2026, 2, 12, 12, 0, 0));
-    expect(resolveTemplateVariables('{{date}}')).toBe('March 12, 2026');
+    expect(resolveTemplateVariables('{{date}}')).toBe('12 March 2026');
   });
 
   it('replaces {{time}} with 24h format', () => {
@@ -162,7 +162,7 @@ describe('resolveTemplateVariables', () => {
 
   it('replaces {{time12}} with 12h format', () => {
     vi.setSystemTime(new Date(2026, 2, 12, 14, 30, 0));
-    expect(resolveTemplateVariables('{{time12}}')).toBe('2:30 PM');
+    expect(resolveTemplateVariables('{{time12}}')).toBe('2:30 pm');
   });
 
   it('writes {{time}} and {{time12}} the way the language does', () => {
