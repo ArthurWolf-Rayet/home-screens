@@ -37,6 +37,8 @@ const SMALL: Record<MealPlannerView, MealViewOptions> = {
   grocery: only('title'),
   // A row always says how long the recipe takes, and a tap always opens its card.
   recipes: only('pictures', 'ratings'),
+  // The meal board draws its own cards: pictures and what a tap on a dish opens.
+  board: only('pictures', 'tapAction'),
 };
 
 const FULLSCREEN: Record<FullscreenMealPlannerView, MealViewOptions> = {

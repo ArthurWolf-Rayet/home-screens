@@ -407,6 +407,8 @@
     }
   },
   "mealForm": {
+    "descriptionLabel": "Qué lleva",
+    "descriptionPlaceholder": "p. ej. Pollo, arroz, guisantes",
     "titleNew": "Nueva comida",
     "titleEdit": "Editar comida",
     "addSubmit": "Añadir comida",
@@ -467,6 +469,21 @@
       "subtitle": "{slot} · {day}"
     }
   },
+  "mealsBoard": {
+    "chosenHeading": "Comidas de hoy",
+    "choosingFor": "Eligiendo para {slot}",
+    "takenOut": "Fuera",
+    "useBy": "Hasta",
+    "useByAria": "Consumir antes de para {meal}",
+    "mealieUnavailable": "El tablero funciona con el plan de Home Screens. Vuelve desde los ajustes de comidas para usarlo.",
+    "pickTimePrompt": "¿A qué hora coméis {meal} ({slot})?",
+    "pickTimeAria": "Hora de comer",
+    "pickTimeButton": "Elegir para las {time}",
+    "cancel": "Cancelar",
+    "listHeading": "El plan de la semana por esfuerzo",
+    "aimsHeading": "Objetivos de la semana",
+    "aimAria": "Objetivo para {list}"
+  },
   "mealsGrocery": {
     "itemsCountSingular": "{checked} de {total} artículo",
     "itemsCountPlural": "{checked} de {total} artículos",
@@ -512,6 +529,10 @@
       "heading": "Comidas del día",
       "description": "¿Qué comidas planificas? Esto cambia lo que muestran el monitor y el editor.",
       "toggleAriaLabelEnabled": "{label}, activado",
+      "namesHint": "Puedes darle tu propio nombre a cada comida, como Cena para la comida o Merienda para la cena. Déjalo en blanco para usar el nombre de siempre.",
+      "shownAs": "se muestra como {name}",
+      "namePlaceholder": "Tu nombre para {label}",
+      "nameAriaLabel": "Nombre para {label}",
       "toggleAriaLabelDisabled": "{label}, desactivado"
     },
     "weekStart": {

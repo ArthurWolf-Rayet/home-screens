@@ -1329,23 +1329,21 @@ const MODULE_DEFINITIONS: ModuleDefinition[] = [
     category: 'Personal',
     hasOwnTitle: true,
     defaultConfig: {
-      trashDay: 1,       // Monday
-      trashFrequency: 'weekly',
-      trashStartDate: '',
-      trashColor: '#6ee7b7',
-      recyclingDay: 1,
-      recyclingFrequency: 'weekly',
-      recyclingStartDate: '',
-      recyclingColor: '#93c5fd',
-      customDay: -1,     // disabled
-      customFrequency: 'weekly',
-      customStartDate: '',
-      customColor: '#fbbf24',
-      customLabel: 'Yard waste',
+      bins: [
+        {
+          id: 'bin-1',
+          name: 'Bin Day',
+          day: 1, // Monday
+          frequency: 'weekly',
+          startDate: '',
+          color: '#6ee7b7',
+          icon: 'bin',
+        },
+      ],
+      hideWhenNotDue: false,
       highlightMode: 'day-before',
       showTitle: true,
     },
-    defaultWords: { customLabel: 'configSections.garbage-day.defaultCustomLabel' },
     defaultSize: { w: 350, h: 320 },
   },
   {

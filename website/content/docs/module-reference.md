@@ -410,11 +410,11 @@ Requires a Todoist API token in settings. Markdown formatting in task content an
 {% /module %}
 
 {% module type="garbage-day" %}
-Trash and recycling collection schedule. Highlights when collection day is approaching based on your chosen trigger mode.
+Bin collection schedule. Add up to 8 bins, each with its own name, collection day, weekly or every-other-week cadence, one of three icons and a colour. Bins due today or tomorrow lead the card; the others sit below with their next collection day.
 
 {% fields /%}
 
-Supports up to 3 collection types: trash, recycling, and a customizable third type (e.g. yard waste, compost). Each type can run on its own weekly or biweekly schedule.
+Turn on **Only show when a bin is due** to hide the whole card on the display unless a bin is collected today or tomorrow.
 {% /module %}
 
 {% module type="affirmations" %}
@@ -448,6 +448,7 @@ Enabled slots, week start day, default slot times, and 12/24h formatting are **h
 - **list**: Full week listed vertically with day headers, showing only days with meals.
 - **grocery**: The grocery list the family uses: the Mealie shopping list while the meal plan lives in [Mealie](/docs/meals#mealie), otherwise this week's list built from the planned meals. Only what is still to get is shown, grouped like the phone shows it, with pages that turn every 15 seconds when the list is long. With `interactive` on, tap an item to tick it off; the pages hold still for a minute after a tick.
 - **recipes**: The family's recipes, one per row with a photo, the family's stars and the cooking time, under a search button and the first chips (Favorites, Recently made, All, cookbooks, categories). The same recipes as the Full-Screen Meal Planner's recipe book: Mealie's whenever [Mealie](/docs/meals#mealie) is connected, otherwise the meals saved with ingredients or notes. With `interactive` on, the rows scroll with a finger, tapping one opens its recipe card, and the search button (or the **+ N** chip) opens the whole recipe book over the screen with a keyboard to search.
+- **board**: The meal board: today's meal times from today's plan by default, with **Change**, **Confirm** and **Send thanks to chef**, then this week's other planned meals in **Easy** and **Effort** lists sorted by day and meal time. Medium or Hard difficulty recipes are Effort; everything else is Easy. **Confirm** locks a meal in; **Send thanks to chef** asks who is thanking, marks the meal cooked for the rest of the week and adds a line to the family's **Thanks** list. With `interactive` and `wallPlan` on, all three buttons work on the wall; the grown-up code for **Changing the menu** asks first when it is ticked. See [The meal board and thanks](/docs/meals#meal-board).
 
 **Family ratings:** a rated recipe shows its family average as stars; **compact** and the small **week** grid, which are tight on space, show one star and the average. With `interactive` on, a **Rate dinner** button sits at the bottom of the module and the recipe card has **Rate meal**. The button stays under a week with nothing planned yet, so last night's dinner can still be rated on Monday morning. `showFamilyRatings: false` hides the stars and the buttons on this module only. See [Rate dinner as a family](/docs/meals#family-ratings).
 

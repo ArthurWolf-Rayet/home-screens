@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo } from 'react';
-import type { MealPlannerView, FullscreenMealPlannerView, MealSettings, PlannedMeal, RecipeTapAction, SavedMeal, TimeFormat } from '@/types/config';
+import type { MealBoardState, MealPlannerView, FullscreenMealPlannerView, MealSettings, PlannedMeal, RecipeTapAction, SavedMeal, TimeFormat } from '@/types/config';
+import { emptyMealBoard } from '@/lib/meal-board';
 import type { FetchError } from '@/lib/fetch-error';
 import { useTZClock } from '@/hooks/useTZClock';
 import { useFetchData } from '@/hooks/useFetchData';
@@ -20,6 +21,7 @@ import type { WeekMeal } from '@/lib/meal-week-meals';
 const NO_MEALS: SavedMeal[] = [];
 const NO_PLAN: PlannedMeal[] = [];
 const NO_WEEK_MEALS: WeekMeal[] = [];
+const NO_BOARD: MealBoardState = emptyMealBoard();
 
 export interface WallMealsOptions {
   /** Which module is reading, for its poll interval. */
@@ -53,6 +55,8 @@ export interface WallMeals {
   plan: PlannedMeal[];
   /** The meals planned for a week with no day chosen, as the hub sent them (`weekMealsFor` picks a week's). */
   weekMeals: readonly WeekMeal[];
+  /** The meal board: today's choices, cooked meals, marks and aims (see `meal-board.ts`). */
+  board: MealBoardState;
   /** Where the plan came from, and why there is none when Mealie never answered. */
   mealie: MealieStatus;
   /** The grocery list, read only while the module shows it. */
@@ -147,6 +151,7 @@ export function useWallMeals({ moduleType, view, timezone, theme, config, screen
     weekDates,
     plan,
     weekMeals: data?.weekMeals ?? NO_WEEK_MEALS,
+    board: data?.board ?? NO_BOARD,
     mealie,
     grocery,
     familyRatings,

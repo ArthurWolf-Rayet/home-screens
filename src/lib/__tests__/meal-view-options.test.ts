@@ -39,7 +39,7 @@ describe('which switches a meal planner view reads', () => {
     expect(mealViewOptions('fullscreen-meal-planner', 'recipes').title).toBe(true);
     expect(mealViewOptions('fullscreen-meal-planner', 'recipe').title).toBe(false);
     expect(mealViewOptions('fullscreen-meal-planner', 'next-meal').title).toBe(false);
-    expect([...MEAL_PLANNER_VIEWS_WITHOUT_TITLE].sort()).toEqual(['compact', 'list', 'next-meal', 'recipes', 'week']);
+    expect([...MEAL_PLANNER_VIEWS_WITHOUT_TITLE].sort()).toEqual(['board', 'compact', 'list', 'next-meal', 'recipes', 'week']);
   });
 
   it('reads nothing for a view it does not know', () => {

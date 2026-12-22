@@ -33,7 +33,7 @@ A few endpoints are open at every level on purpose, and each one says so where i
 `GET /api/health` answers from any device on your network, with or without a password, and the [IP allowlist](/docs/networking#restrict-access-by-ip) never blocks it (the only other endpoints it always lets through are `GET /api/auth/status`, which the login page needs, and `GET /api/system/ready` below). It says what is running and whether it can save, and nothing about your household:
 
 ```json
-{"ok":true,"version":"1.15.0","build":"Xb2kQ7pL0sR4","schema":23,"uptime":864,"install":"device","storage":"ok"}
+{"ok":true,"version":"1.15.0","build":"Xb2kQ7pL0sR4","schema":24,"uptime":864,"install":"device","storage":"ok"}
 ```
 
 `uptime` is seconds since the hub started, `schema` is the newest settings format this release can read, `install` is `docker` when the hub runs from the Docker image and `device` otherwise, and `storage` is `ok` unless something is wrong with where the hub keeps its data: `cannot-write` when its data folder refuses, `full` when there is no room left, `password-unreadable` when it cannot open the file that keeps its password (nobody can sign in until the password reset command puts it right, see [Security](/docs/editor#security)), `newer-data` when the settings were saved by a newer version than this one (it shows them but will not change them), `not-kept` when a Docker container was started without a data folder, and `low-space` when less than 400 MB is free, which is what an update needs (saving still works). Home Screens uses this route itself: an update is only kept once the new version answers here, and a display-only Pi checks it before showing the connecting screen. It is also the first thing to try when a display is blank, see [Troubleshooting](/docs/troubleshooting#is-the-hub-running).
@@ -902,6 +902,24 @@ Toggles a grocery item's checked state on one week's list. If the item is alread
 On this week's list, a name on the list picked for the other things to buy ticks (or puts back) that to-do item instead, and is not added to `groceryChecked`. A name that is both a meal ingredient and on that list is ticked on both. `changed` counts either.
 
 While the meal plan lives in Mealie, the tick goes to the Mealie shopping list the family shops from instead, on every item with that `name` or `alsoCalled` (salt from two recipes is two items), and `week` is not used. **Response:** `{ "changed": true, "matched": 2, "source": "mealie" }`: `matched` is how many items carry the name, so `0` means it is not on the list.
+
+### POST /api/meals/board
+
+One change to the meal board. Display access: a session, a wall cookie or the display key. A wall (no session) may only choose, take back, mark cooked, confirm, tick a thawing item and set a time, and only while some Meal Planner module has **Plan meals on the wall** on, for today to the end of next week; when the grown-up code guards **Changing the menu**, it asks first. Marks and aims need a session.
+
+**Body:**
+```json
+{
+  "action": "cook",
+  "date": "2026-12-21",
+  "slot": "dinner",
+  "memberId": "member-1"
+}
+```
+
+`action` is `choose` (`date`, `slot`, `mealId`, optional `effort` and `time`), `unchoose` (`date`, `slot`), `cook` (`date`, `slot`, `memberId`, optional `mealName` and `mealId`), `confirm` (`date`, `slot`, `mealId`, optional `confirmed`), `takenOut` (`date`, `slot`, `item`), `setTime` (`date`, `slot`, optional `time`), `mark` (`mealId`, `useFirst`, `useBy`) or `aims` (`easy`, `effort`). `cook` marks the meal cooked for the week (including a typed plan meal), clears its mark and confirmation, and requires `memberId` to be someone in the family: it also adds a line to the shared **Thanks** list in `data/todos.json`, `[FamilyMemberName] was thankful for [Name of meal] on [date].`, making the list if it is missing. The name and id the surface showed travel with the request so the thank still lands after the meal leaves the board; if that meal is still in the recipe book its id is kept as `recipeId` on the thanks item, and otherwise the line is plain text. A person no longer in the family is `409` with `code: "family.memberRemoved"`; when neither the board nor the request names a meal, the answer is `400` with `code: "meals.noBoardMeal"`.
+
+**Response:** the same body as `GET /api/meals/data`, read after the change, plus `changed`: true when anything was written.
 
 ### POST /api/meals/favorite
 

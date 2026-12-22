@@ -120,6 +120,7 @@
   },
   "garbage-day": {
     "header": "Calendário de coleta",
+    "defaultBinName": "Dia da coleta",
     "nextDay": "Próxima {day}",
     "emptyState": "Defina os dias de coleta no editor e eles aparecem aqui",
     "labels": {
@@ -662,6 +663,61 @@
     "now": "Agora"
   },
   "meal-planner": {
+    "board": {
+      "fixed": "No plano",
+      "nothingChosen": "Nada escolhido ainda",
+      "choose": "Escolher",
+      "chooseMealAria": "Escolher {meal} para {slot}",
+      "change": "Trocar",
+      "cooked": "Agradecer ao chef",
+      "thanksTitle": "Quem está agradecendo ao chef?",
+      "thanksFor": "Obrigado por {meal}",
+      "thanksLoading": "Carregando sua família…",
+      "thanksFailed": "Não foi possível carregar sua família. Tente novamente.",
+      "thanksNoMembers": "Adicione sua família em {place} para agradecer.",
+      "confirm": "Confirmar",
+      "confirmed": "Confirmado",
+      "planned": "{count} planejados",
+      "setTime": "Definir um horário",
+      "useFirst": "Comer primeiro",
+      "useBy": "Até {day}",
+      "effort": {
+        "easy": "Fácil",
+        "effort": "Com mais trabalho"
+      },
+      "count": "faltam {count}",
+      "countOfAim": "faltam {count} de {aim}",
+      "listEmpty": "Nenhuma refeição nesta lista",
+      "noMeals": "Nenhuma refeição salva ainda. Adicione refeições em Refeições no celular.",
+      "suggested": "Sugerido",
+      "suggest": {
+        "useFirst": "Hoje: escolha primeiro uma refeição marcada como Comer primeiro.",
+        "aim": "Escolha hoje de {list}: faltam mais refeições para a meta.",
+        "turn": "Escolha hoje de {list}: da última vez você escolheu da outra lista."
+      },
+      "chooser": {
+        "title": "O que vamos comer?",
+        "timeTitle": "Horário de {slot}",
+        "askTime": "Que horas vocês comem {slot}? Para descongelar precisamos do horário.",
+        "timeLabel": "Horário da refeição",
+        "useTime": "Escolher para {time}",
+        "late": "Já é tarde para descongelar para esta refeição. Você pode escolher mesmo assim.",
+        "lateWithTime": "Já é tarde para descongelar para {time}. Você pode escolher mesmo assim.",
+        "chooseAnyway": "Escolher mesmo assim",
+        "saveTime": "Salvar horário"
+      },
+      "problem": {
+        "failed": "Isso não foi salvo. Tente de novo."
+      },
+      "thaw": {
+        "done": "{name} já está fora",
+        "noTime": "Defina um horário para saber quando tirar {name}",
+        "late": "Tarde demais para descongelar {name} para {time}",
+        "dayBefore": "Tire {name} na véspera, até {time}",
+        "takeOut": "Tire {name} até {time}",
+        "tick": "Fora: {name}"
+      }
+    },
     "recipeBook": {
       "title": "Livro de receitas",
       "count": {

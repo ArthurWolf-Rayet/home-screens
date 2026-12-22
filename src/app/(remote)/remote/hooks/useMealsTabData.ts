@@ -44,6 +44,8 @@ export function useMealsTabData(keptWeek: string | null = null) {
     plan,
     setPlan,
     groceryChecked,
+    board,
+    changeBoard,
     familyRatings,
     settings,
     setSettings,
@@ -239,6 +241,8 @@ export function useMealsTabData(keptWeek: string | null = null) {
     week: planActions.week,
     /** This week's plan in Mealie, for the grocery list's "This week's meals". */
     thisWeek,
+    board,
+    changeBoard,
     settings,
     globalTimeFormat,
     loading,

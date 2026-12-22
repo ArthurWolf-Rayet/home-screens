@@ -14,6 +14,7 @@ import MealsWeekNav from './MealsWeekNav';
 import MealsWeekView from './MealsWeekView';
 import MealsWeekMeals from './MealsWeekMeals';
 import MealsPlanView from './MealsPlanView';
+import MealsBoardView from './MealsBoardView';
 import MealsLibraryView from './MealsLibraryView';
 import MealsGroceryView from './MealsGroceryView';
 import MealsMealieLibraryView from './MealsMealieLibraryView';
@@ -51,6 +52,8 @@ export default function MealsTab({ onOpenList }: { onOpenList?: (listId: string)
     weekMeals,
     week,
     thisWeek,
+    board,
+    changeBoard,
     settings,
     globalTimeFormat,
     loading,
@@ -260,6 +263,20 @@ export default function MealsTab({ onOpenList }: { onOpenList?: (listId: string)
           hasPreviousWeek={hasPreviousWeekEntries}
           settings={settings}
           setSubView={openView}
+        />
+      )}
+
+      {subView === 'board' && (
+        <MealsBoardView
+          savedMeals={meals}
+          plan={plan}
+          board={board}
+          settings={settings}
+          globalTimeFormat={globalTimeFormat}
+          todayISO={todayISO}
+          nowMinutes={nowMinutes}
+          fromMealie={fromMealie}
+          onChange={changeBoard}
         />
       )}
 

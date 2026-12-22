@@ -59,8 +59,8 @@ describe('migrations', () => {
     expect(JSON.stringify(config)).toBe(original);
   });
 
-  it('getLatestSchemaVersion returns 23', () => {
-    expect(getLatestSchemaVersion()).toBe(23);
+  it('getLatestSchemaVersion returns 24', () => {
+    expect(getLatestSchemaVersion()).toBe(24);
   });
 });
 
@@ -295,9 +295,9 @@ describe('migration edge cases: legacy + multi-display registry', () => {
     const { config: result, migrationsRun } = migrateUp(config);
 
     expect(result.version).toBe(getLatestSchemaVersion());
-    expect(result.version).toBe(23);
-    // v2 through v22 run (v1 is the starting point, not re-applied).
-    expect(migrationsRun).toHaveLength(22);
+    expect(result.version).toBe(24);
+    // v2 through v23 run (v1 is the starting point, not re-applied).
+    expect(migrationsRun).toHaveLength(23);
     // Legacy single-display shape is preserved untouched: v2 leaves non-flag
     // modules alone, v3/v4/v5 are pure version bumps, v6 only touches
     // next-view countdowns (this fixture has no modules at all), v7 only
@@ -326,9 +326,9 @@ describe('migration edge cases: legacy + multi-display registry', () => {
 
     const { config: result, migrationsRun } = migrateUp(config);
 
-    expect(result.version).toBe(23);
-    // Only v4 through v22 remain to run from a v3 config.
-    expect(migrationsRun).toHaveLength(20);
+    expect(result.version).toBe(24);
+    // Only v4 through v23 remain to run from a v3 config.
+    expect(migrationsRun).toHaveLength(21);
     // The registry is passed through verbatim. Seeding a sibling `main` is the
     // editor store's addDisplay job (see stores/__tests__/editor-store.test.ts),
     // never a migration's, so a registry without `main` must stay that way.
@@ -798,7 +798,7 @@ describe('migration v11: starter backgrounds moved to /starter-backgrounds/', ()
 
     const { config: result, migrationsRun } = migrateUp(config);
 
-    expect(result.version).toBe(23);
+    expect(result.version).toBe(24);
     expect(migrationsRun).toContainEqual(expect.stringMatching(/^v11: /));
     expect(result.screens[0].backgroundImage).toBe('/starter-backgrounds/plum.svg');
   });
@@ -839,9 +839,9 @@ describe('migration v12: retired dev update channel renamed to rc', () => {
 
     const { config: result, migrationsRun } = migrateUp(config);
 
-    expect(result.version).toBe(23);
+    expect(result.version).toBe(24);
     expect(migrationsRun).toContainEqual(expect.stringMatching(/^v12: /));
-    expect(migrationsRun.at(-1)).toMatch(/^v23: /);
+    expect(migrationsRun.at(-1)).toMatch(/^v24: /);
     expect(result.settings.updateChannel).toBe('rc');
   });
 });
@@ -855,7 +855,7 @@ describe('migration v13: preserve family inputs for the coordinated fold', () =>
     config.settings.calendar = { ...config.settings.calendar, people, personSources };
     const before = structuredClone(config);
     const { config: migrated } = migrateUp(config);
-    expect(migrated.version).toBe(23);
+    expect(migrated.version).toBe(24);
     expect(migrated.settings.calendar.people).toEqual(people);
     expect(migrated.settings.calendar.personSources).toEqual(personSources);
     expect(config).toEqual(before);
@@ -1399,7 +1399,7 @@ describe('migration v18: photo modules and background rotation name their source
   it('is part of the full chain from v1', () => {
     const config = withModule(makeConfig(1), 'photo-slideshow', { source: 'local', directory: 'trips' });
     const { config: result, migrationsRun } = migrateUp(config);
-    expect(migrationsRun.at(-1)).toMatch(/^v23: /);
+    expect(migrationsRun.at(-1)).toMatch(/^v24: /);
     expect(result.screens[0].modules[0].config).toEqual({ photoSource: { kind: 'library', folder: 'trips' } });
   });
 });
@@ -1684,8 +1684,90 @@ describe('migration v23: card and screen conditions with no key picked are remov
     const config = withBlanks();
     config.version = 1;
     const { config: result, migrationsRun } = migrateUp(config);
-    expect(result.version).toBe(23);
-    expect(migrationsRun.at(-1)).toBe(DESCRIPTION);
+    expect(result.version).toBe(24);
+    expect(migrationsRun).toContain(DESCRIPTION);
     expect(result.screens[0].modules[0].visibility).toEqual({ conditions: [door] });
+  });
+});
+
+describe('migration v24: Garbage Day stores its bins in a list', () => {
+  const DESCRIPTION = 'v24: Garbage Day stores its bins in a list';
+  type Module = ScreenConfiguration['screens'][number]['modules'][number];
+  const STYLE = { opacity: 1, borderRadius: 12, padding: 16, backgroundColor: '', textColor: '#fff', fontFamily: 'Inter', fontSize: 16, backdropBlur: 0, borderWidth: 0, borderColor: '', shadowSize: 0 };
+  function garbage(id: string, config: Record<string, unknown>): Module {
+    return { id, type: 'garbage-day', position: { x: 0, y: 0 }, size: { w: 350, h: 320 }, zIndex: 1, config, style: STYLE } as Module;
+  }
+  const legacy = {
+    trashDay: 2,
+    trashFrequency: 'weekly',
+    trashStartDate: '2026-01-06',
+    trashColor: '#6b7280',
+    recyclingDay: 2,
+    recyclingFrequency: 'biweekly',
+    recyclingStartDate: '2026-01-06',
+    recyclingColor: '#22c55e',
+    customDay: -1,
+    customFrequency: 'weekly',
+    customStartDate: '2026-01-06',
+    customColor: '#3b82f6',
+    customLabel: 'Yard Waste',
+    highlightMode: 'day-before',
+    showTitle: true,
+  };
+
+  it('turns enabled streams into bins and drops the old fields', () => {
+    const config = makeConfig(23);
+    config.screens[0].modules = [garbage('g1', legacy)];
+    const { config: result, migrationsRun } = migrateUp(config, 24);
+    expect(result.version).toBe(24);
+    expect(migrationsRun).toEqual([DESCRIPTION]);
+    const migrated = result.screens[0].modules[0].config as Record<string, unknown>;
+    expect(migrated).toEqual({
+      bins: [
+        { id: 'bin-1', name: 'Trash', day: 2, frequency: 'weekly', startDate: '2026-01-06', color: '#6b7280', icon: 'bin' },
+        { id: 'bin-2', name: 'Recycling', day: 2, frequency: 'biweekly', startDate: '2026-01-06', color: '#22c55e', icon: 'recycle' },
+      ],
+      hideWhenNotDue: false,
+      highlightMode: 'day-before',
+      showTitle: true,
+    });
+  });
+
+  it('keeps a custom stream under its own label with the leaf icon', () => {
+    const config = makeConfig(23);
+    config.screens[0].modules = [garbage('g1', {
+      trashDay: -1, recyclingDay: -1, customDay: 4, customColor: '#ff0000', customLabel: 'Compost',
+    })];
+    const migrated = migrateUp(config, 24).config.screens[0].modules[0].config as { bins: unknown[] };
+    expect(migrated.bins).toEqual([
+      { id: 'bin-3', name: 'Compost', day: 4, frequency: 'weekly', startDate: '', color: '#ff0000', icon: 'leaf' },
+    ]);
+  });
+
+  it('leaves a module with no stream enabled with an empty list', () => {
+    const config = makeConfig(23);
+    config.screens[0].modules = [garbage('g1', { trashDay: -1, recyclingDay: -1, customDay: -1 })];
+    const migrated = migrateUp(config, 24).config.screens[0].modules[0].config as { bins: unknown[] };
+    expect(migrated.bins).toEqual([]);
+  });
+
+  it('leaves a module already on the bins shape alone', () => {
+    const config = makeConfig(23);
+    const modern = { bins: [], hideWhenNotDue: true, highlightMode: 'day-of' };
+    config.screens[0].modules = [garbage('g1', modern)];
+    const result = migrateUp(config, 24).config;
+    expect(result.screens[0].modules[0].config).toEqual(modern);
+  });
+
+  it('migrates screens owned by displays too', () => {
+    const config = makeConfig(23);
+    config.displays = [
+      {
+        id: 'kitchen', name: 'Kitchen', displayWidth: 1080, displayHeight: 1920,
+        screens: [{ id: 's1', name: 'S1', backgroundImage: '', modules: [garbage('g1', legacy)] }],
+      },
+    ] as ScreenConfiguration['displays'];
+    const result = migrateUp(config, 24).config;
+    expect((result.displays![0].screens![0].modules[0].config as { bins: unknown[] }).bins).toHaveLength(2);
   });
 });

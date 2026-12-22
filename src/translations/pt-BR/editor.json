@@ -205,12 +205,14 @@
       "lookNone": "Nenhum visual combina",
       "lookWaiting": "Visuais esperando {key}",
       "lookWaitingNoKey": "Visuais esperando um valor ao vivo",
-      "lookUnnamed": "Visual {n}"
+      "lookUnnamed": "Visual {n}",
+      "notDue": "Oculto até o dia da coleta"
     },
     "lookShowingTitle": "O visual \"{name}\" está mudando este módulo agora.",
     "looksShowingTitle": "Os visuais {name} estão mudando este módulo agora.",
     "lookNoneTitle": "Este módulo tem visuais, mas nenhum combina agora.",
-    "lookWaitingTitle": "Um visual espera um valor que ainda não foi publicado."
+    "lookWaitingTitle": "Um visual espera um valor que ainda não foi publicado.",
+    "notDueTitle": "Este cartão está oculto no display porque nenhuma lixeira é coletada hoje ou amanhã."
   },
   "displaySwitcher": {
     "title": "Qual display você está editando? (Substituições de configurações ficam em {place}.)",
@@ -5369,7 +5371,22 @@
       "iconColor": "Cor do ícone",
       "customCategoryName": "Nome da categoria personalizada",
       "defaultCustomLabel": "Resíduos de jardim",
-      "highlightWhen": "Destacar quando"
+      "highlightWhen": "Destacar quando",
+      "binHeading": "Lixeira {n}",
+      "binName": "Nome da lixeira",
+      "defaultBinName": "Dia da coleta",
+      "addBin": "Adicionar dia da coleta",
+      "removeBin": "Remover lixeira",
+      "maxBins": "Você pode adicionar até {max} dias da coleta.",
+      "maxBinsReached": "Você tem {max} dias da coleta, o máximo permitido.",
+      "collectionDay": "Dia da coleta",
+      "dayNotSet": "Não definido",
+      "icon": "Ícone",
+      "iconBin": "Lixeira",
+      "iconRecycle": "Reciclagem",
+      "iconLeaf": "Folha",
+      "hideWhenNotDue": "Mostrar só quando uma lixeira estiver para sair",
+      "hideWhenNotDueHelp": "Esconde este cartão no display a menos que uma lixeira seja coletada hoje ou amanhã."
     },
     "greeting": {
       "name": "Nome",
@@ -5505,7 +5522,8 @@
       "viewCompact": "Compacto (hoje + amanhã)",
       "viewList": "Lista da semana inteira",
       "viewGrocery": "Lista de compras",
-      "viewRecipes": "Livro de receitas",
+      
+      "viewBoard": "Quadro de refeições (Fácil e Com esforço)",
       "showEmoji": "Mostrar imagens",
       "showPrepTime": "Mostrar tempo total",
       "showTags": "Mostrar tags",

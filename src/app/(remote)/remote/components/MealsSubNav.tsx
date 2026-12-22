@@ -1,6 +1,6 @@
 'use client';
 
-import { BookOpen, CalendarDays, LayoutGrid, ShoppingCart, type LucideIcon } from 'lucide-react';
+import { BookOpen, CalendarDays, ClipboardList, LayoutGrid, ShoppingCart, type LucideIcon } from 'lucide-react';
 import { useTranslate } from '@/i18n';
 import { MEALS_SUB_VIEWS, type MealsSubView } from './meals-shared';
 import SegmentedTabs from './SegmentedTabs';
@@ -10,6 +10,7 @@ import SegmentedTabs from './SegmentedTabs';
 const ICONS: Record<MealsSubView, LucideIcon> = {
   week: CalendarDays,
   plan: LayoutGrid,
+  board: ClipboardList,
   library: BookOpen,
   grocery: ShoppingCart,
 };

@@ -158,6 +158,9 @@ export function validateTodoData(raw: unknown): string | null {
       if (item.assigneeIds !== undefined && (!Array.isArray(item.assigneeIds) || item.assigneeIds.some((a) => typeof a !== 'string'))) {
         return `${at}: assigneeIds must be a list of ids`;
       }
+      if (item.recipeId !== undefined && (typeof item.recipeId !== 'string' || !item.recipeId.trim() || item.recipeId.length > 200)) {
+        return `${at}: recipeId must name a recipe`;
+      }
     }
   }
   return null;

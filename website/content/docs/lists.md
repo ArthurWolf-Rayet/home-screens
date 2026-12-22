@@ -52,6 +52,8 @@ The gear next to the count opens the list: rename it, give it a colour, or tidy 
 
 **Delete list** removes the list and everything on it, after asking. Home Screens saves a backup on the hub first, so a list deleted by mistake can come back: open **Settings > Backups & data** on a computer and restore that backup from **Backups on this hub**. That puts everything back to that moment, not only the list.
 
+A list called **Thanks** can also be filled by the meal board: when someone taps **Send thanks to chef**, picks their name and the meal is marked cooked, a line is added to **Thanks** such as **Mia was thankful for Tacos on December 21, 2026.** Home Screens makes the list if it is missing. See [The meal board and thanks](/docs/meals#meal-board).
+
 ## 4. Ticking off on the wall
 
 **Tap on the wall** is on for new To-Do modules. On a touchscreen a tap ticks the item in the **List** and **Board** views; the other views and any display without touch just show the list. Turn it off in the module's settings if you would rather the wall be read-only.

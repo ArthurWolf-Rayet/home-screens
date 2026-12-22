@@ -289,6 +289,7 @@ describe('a saved meal in a form and out of it', () => {
   it('starts a new meal with the plate and nothing else', () => {
     expect(mealFormFields(null)).toEqual({
       name: '', emoji: '🍽️', prepTime: undefined, cookTime: undefined, servings: undefined, difficulty: undefined,
+      effort: undefined, description: '',
       kind: 'main', tags: [], ingredients: [], recipeUrl: '', notes: '', favorite: false,
     });
   });

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 23,
+  "schemaVersion": 24,
   "categories": [
     "Full Screen",
     "Time & Date",
@@ -5253,146 +5253,34 @@
       "fillsCanvas": false,
       "fields": [
         {
-          "name": "trashDay",
+          "name": "bins",
           "optional": false,
           "type": {
-            "kind": "number",
-            "text": "number"
+            "kind": "array",
+            "text": "GarbageBin[]"
           },
-          "description": "Trash collection day (0=Sun through 6=Sat, -1=disabled)",
-          "default": 1
+          "description": "The bins the household puts out, up to 8.",
+          "default": [
+            {
+              "id": "bin-1",
+              "name": "Bin Day",
+              "day": 1,
+              "frequency": "weekly",
+              "startDate": "",
+              "color": "#6ee7b7",
+              "icon": "bin"
+            }
+          ]
         },
         {
-          "name": "trashFrequency",
+          "name": "hideWhenNotDue",
           "optional": false,
           "type": {
-            "kind": "string",
-            "text": "GarbageFrequency",
-            "values": [
-              "weekly",
-              "biweekly"
-            ]
+            "kind": "boolean",
+            "text": "boolean"
           },
-          "description": "Collection frequency: `weekly` or `biweekly`",
-          "default": "weekly"
-        },
-        {
-          "name": "trashStartDate",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "string"
-          },
-          "description": "Anchor date for biweekly calculation (ISO date)",
-          "default": ""
-        },
-        {
-          "name": "trashColor",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "string"
-          },
-          "description": "Trash icon color",
-          "default": "#6ee7b7"
-        },
-        {
-          "name": "recyclingDay",
-          "optional": false,
-          "type": {
-            "kind": "number",
-            "text": "number"
-          },
-          "description": "Recycling collection day (same format as `trashDay`)",
-          "default": 1
-        },
-        {
-          "name": "recyclingFrequency",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "GarbageFrequency",
-            "values": [
-              "weekly",
-              "biweekly"
-            ]
-          },
-          "description": "Recycling frequency: `weekly` or `biweekly`",
-          "default": "weekly"
-        },
-        {
-          "name": "recyclingStartDate",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "string"
-          },
-          "description": "Anchor date for biweekly recycling",
-          "default": ""
-        },
-        {
-          "name": "recyclingColor",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "string"
-          },
-          "description": "Recycling icon color",
-          "default": "#93c5fd"
-        },
-        {
-          "name": "customDay",
-          "optional": false,
-          "type": {
-            "kind": "number",
-            "text": "number"
-          },
-          "description": "Custom collection day (-1 = disabled)",
-          "default": -1
-        },
-        {
-          "name": "customFrequency",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "GarbageFrequency",
-            "values": [
-              "weekly",
-              "biweekly"
-            ]
-          },
-          "description": "Custom frequency: `weekly` or `biweekly`",
-          "default": "weekly"
-        },
-        {
-          "name": "customStartDate",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "string"
-          },
-          "description": "Anchor date for biweekly custom collection",
-          "default": ""
-        },
-        {
-          "name": "customColor",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "string"
-          },
-          "description": "Custom icon color",
-          "default": "#fbbf24"
-        },
-        {
-          "name": "customLabel",
-          "optional": false,
-          "type": {
-            "kind": "string",
-            "text": "string"
-          },
-          "description": "Label for the custom collection type",
-          "default": "Yard waste"
+          "description": "Show the card on the display only when a bin is collected today or tomorrow.",
+          "default": false
         },
         {
           "name": "highlightMode",
@@ -5405,7 +5293,7 @@
               "day-before"
             ]
           },
-          "description": "When to highlight: `day-of` or `day-before`",
+          "description": "When to highlight a bin: `day-of` or `day-before`.",
           "default": "day-before"
         },
         {
@@ -5555,7 +5443,8 @@
               "compact",
               "list",
               "grocery",
-              "recipes"
+              "recipes",
+              "board"
             ]
           },
           "description": "Display style: `week`, `today`, `next-meal`, `compact`, `list`, `grocery` (the grocery list), or `recipes` (the family's recipes to browse and search, each opening on a recipe card)",
@@ -5675,7 +5564,8 @@
         "compact",
         "list",
         "grocery",
-        "recipes"
+        "recipes",
+        "board"
       ]
     },
     {
@@ -7900,7 +7790,7 @@
             "text": "number"
           },
           "description": "Config schema version. The app updates it when it upgrades an older file; never edit it by hand",
-          "default": 23
+          "default": 24
         },
         {
           "name": "settings",
@@ -10755,6 +10645,15 @@
           "description": "Ingredient names checked off each week's grocery list, keyed by the date that week starts on. The list itself is built from the week's planned meals and is not stored"
         },
         {
+          "name": "board",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "text": "MealBoardState"
+          },
+          "description": "The meal board: today's choices, meals cooked this week, marks and weekly aims"
+        },
+        {
           "name": "settings",
           "optional": false,
           "type": {
@@ -10881,6 +10780,28 @@
           "description": "How hard it is to make"
         },
         {
+          "name": "effort",
+          "optional": true,
+          "type": {
+            "kind": "string",
+            "text": "\"easy\" | \"effort\"",
+            "values": [
+              "easy",
+              "effort"
+            ]
+          },
+          "description": "Which of the meal board's two lists it sits in: `easy` or `effort`. Unset follows `difficulty`"
+        },
+        {
+          "name": "description",
+          "optional": true,
+          "type": {
+            "kind": "string",
+            "text": "string"
+          },
+          "description": "A short line saying what it is made of, for the meal board (e.g. \"Chicken, rice, peas\")"
+        },
+        {
           "name": "servings",
           "optional": true,
           "type": {
@@ -10978,6 +10899,15 @@
             ]
           },
           "description": "Grocery aisle"
+        },
+        {
+          "name": "thawHours",
+          "optional": true,
+          "type": {
+            "kind": "number",
+            "text": "number"
+          },
+          "description": "Hours to thaw it when it comes home frozen. Absent uses the board's usual 12 hours"
         }
       ]
     },
@@ -11023,6 +10953,15 @@
           },
           "description": "Default serving time per slot, as 24-hour `HH:MM`. A planned meal's own `time` wins",
           "default": {}
+        },
+        {
+          "name": "slotNames",
+          "optional": true,
+          "type": {
+            "kind": "object",
+            "text": "Partial<Record<MealSlotType, string>>"
+          },
+          "description": "What the household calls each meal of the day (e.g. \"Dinner\" for lunch, \"Tea\" for dinner). Unset uses the usual name"
         },
         {
           "name": "timeFormat",
@@ -12719,6 +12658,15 @@
         {
           "method": "GET",
           "access": "session"
+        }
+      ]
+    },
+    {
+      "path": "/api/meals/board",
+      "methods": [
+        {
+          "method": "POST",
+          "access": "display"
         }
       ]
     },

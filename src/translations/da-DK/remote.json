@@ -407,6 +407,8 @@
     }
   },
   "mealForm": {
+    "descriptionLabel": "Hvad er i den",
+    "descriptionPlaceholder": "f.eks. Kylling, ris, ærter",
     "titleNew": "Nyt måltid",
     "titleEdit": "Redigér måltid",
     "addSubmit": "Tilføj måltid",
@@ -467,6 +469,21 @@
       "subtitle": "{slot} · {day}"
     }
   },
+  "mealsBoard": {
+    "chosenHeading": "Dagens måltider",
+    "choosingFor": "Vælger til {slot}",
+    "takenOut": "Taget ud",
+    "useBy": "Senest",
+    "useByAria": "Holdbar til for {meal}",
+    "mealieUnavailable": "Tavlen virker med Home Screens-planen. Skift tilbage i måltidsindstillingerne for at bruge den.",
+    "pickTimePrompt": "Hvornår spiser I {meal} ({slot})?",
+    "pickTimeAria": "Spisetid",
+    "pickTimeButton": "Vælg til {time}",
+    "cancel": "Annuller",
+    "listHeading": "Ugens plan efter indsats",
+    "aimsHeading": "Ugens mål",
+    "aimAria": "Mål for {list}"
+  },
   "mealsGrocery": {
     "itemsCountSingular": "{checked} af {total} vare",
     "itemsCountPlural": "{checked} af {total} varer",
@@ -512,6 +529,10 @@
       "heading": "Måltider i planen",
       "description": "Hvilke måltider planlægger du? Det ændrer, hvad væggen og editoren viser.",
       "toggleAriaLabelEnabled": "{label}, slået til",
+      "namesHint": "Du kan give et måltid dit eget navn, som Frokost eller Aftensmad. Lad den stå tom for at bruge det sædvanlige navn.",
+      "shownAs": "vises som {name}",
+      "namePlaceholder": "Dit navn for {label}",
+      "nameAriaLabel": "Navn for {label}",
       "toggleAriaLabelDisabled": "{label}, slået fra"
     },
     "weekStart": {

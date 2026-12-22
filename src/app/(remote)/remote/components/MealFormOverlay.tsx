@@ -74,6 +74,8 @@ export default function MealFormOverlay({
     setFormServings,
     formDifficulty,
     setFormDifficulty,
+    formDescription,
+    setFormDescription,
     formCategory,
     setFormCategory,
     formTags,
@@ -89,7 +91,7 @@ export default function MealFormOverlay({
     nameInputRef,
   } = form;
   const dirty = useFormDirty([
-    formName, formEmoji, formPrepTime, formCookTime, formServings, formDifficulty, formCategory,
+    formName, formEmoji, formPrepTime, formCookTime, formServings, formDifficulty, formDescription, formCategory,
     formTags, formIngredients, formRecipeUrl, formNotes, formFavorite,
   ]);
 
@@ -212,6 +214,17 @@ export default function MealFormOverlay({
             })}
           </div>
         </div>
+      </div>
+
+      <div style={{ marginBottom: 24 }}>
+        <div style={COMPACT_LABEL}>{t('mealForm.descriptionLabel')}</div>
+        <input
+          type="text"
+          value={formDescription}
+          onChange={(e) => setFormDescription(e.target.value)}
+          placeholder={t('mealForm.descriptionPlaceholder')}
+          style={COMPACT_FIELD}
+        />
       </div>
 
       <div style={{ marginBottom: 24 }}>

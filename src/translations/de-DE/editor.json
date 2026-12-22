@@ -205,12 +205,14 @@
       "lookNone": "Kein Aussehen passt",
       "lookWaiting": "Aussehen wartet auf {key}",
       "lookWaitingNoKey": "Aussehen wartet auf einen Live-Wert",
-      "lookUnnamed": "Aussehen {n}"
+      "lookUnnamed": "Aussehen {n}",
+      "notDue": "Bis zum Abfuhrtag ausgeblendet"
     },
     "lookShowingTitle": "Das Aussehen „{name}“ ändert dieses Modul gerade.",
     "looksShowingTitle": "Mehrere Aussehen ändern dieses Modul gerade: {name}.",
     "lookNoneTitle": "Dieses Modul hat Aussehen-Regeln, aber gerade passt keine.",
-    "lookWaitingTitle": "Ein Aussehen wartet auf einen Wert, der noch nicht veröffentlicht wurde."
+    "lookWaitingTitle": "Ein Aussehen wartet auf einen Wert, der noch nicht veröffentlicht wurde.",
+    "notDueTitle": "Diese Karte wird auf dem Display ausgeblendet, weil heute und morgen keine Tonne abgeholt wird."
   },
   "displaySwitcher": {
     "title": "Welches Display bearbeitest du gerade? (Einstellungs-Überschreibungen liegen unter {place}.)",
@@ -5369,7 +5371,22 @@
       "iconColor": "Symbolfarbe",
       "customCategoryName": "Eigener Kategoriename",
       "defaultCustomLabel": "Gartenabfall",
-      "highlightWhen": "Hervorheben am"
+      "highlightWhen": "Hervorheben am",
+      "binHeading": "Tonne {n}",
+      "binName": "Name der Tonne",
+      "defaultBinName": "Abfuhrtag",
+      "addBin": "Abfuhrtag hinzufügen",
+      "removeBin": "Tonne entfernen",
+      "maxBins": "Du kannst bis zu {max} Abfuhrtage hinzufügen.",
+      "maxBinsReached": "Du hast {max} Abfuhrtage, mehr geht nicht.",
+      "collectionDay": "Abholtag",
+      "dayNotSet": "Nicht festgelegt",
+      "icon": "Symbol",
+      "iconBin": "Tonne",
+      "iconRecycle": "Wertstoff",
+      "iconLeaf": "Blatt",
+      "hideWhenNotDue": "Nur zeigen, wenn eine Tonne dran ist",
+      "hideWhenNotDueHelp": "Blendet diese Karte auf dem Display aus, außer eine Tonne wird heute oder morgen abgeholt."
     },
     "greeting": {
       "name": "Name",
@@ -5505,7 +5522,8 @@
       "viewCompact": "Kompakt (heute + morgen)",
       "viewList": "Vollständige Wochenliste",
       "viewGrocery": "Einkaufsliste",
-      "viewRecipes": "Rezeptbuch",
+      
+      "viewBoard": "Essensboard (Einfach und Aufwendig)",
       "showEmoji": "Bilder anzeigen",
       "showPrepTime": "Gesamtzeit anzeigen",
       "showTags": "Tags anzeigen",

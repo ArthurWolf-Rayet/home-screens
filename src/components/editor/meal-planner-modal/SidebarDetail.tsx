@@ -99,7 +99,7 @@ export default function SidebarDetail({ meal, onSave, onDelete, onToggleFavorite
     setTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
   }
 
-  function updateIngredient(index: number, field: keyof MealIngredient, value: string) {
+  function updateIngredient(index: number, field: 'name' | 'amount' | 'category', value: string) {
     setIngredients((prev) => {
       const next = prev.map((i) => ({ ...i }));
       if (field === 'category') {

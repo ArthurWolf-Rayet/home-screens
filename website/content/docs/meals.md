@@ -12,7 +12,7 @@ Plan the week's dinners on your phone, see them on the wall, and take the grocer
 
 ## 1. Put a meal planner on a screen
 
-In the editor, drag **Meal Planner** from the **Personal** group onto a screen. Its views are in the module's settings: the whole **week**, **today**, the **next meal**, a **compact** strip, a **list**, the **grocery list**, and your **Recipe book**. The **Full-Screen Meal Planner** fills the screen with a week, a day, a **menu board**, the next meal, the next meal's **recipe**, the grocery list, or a **recipe book**.
+In the editor, drag **Meal Planner** from the **Personal** group onto a screen. Its views are in the module's settings: the whole **week**, **today**, the **next meal**, a **compact** strip, a **list**, the **meal board**, the **grocery list**, and your **Recipe book**. The **Full-Screen Meal Planner** fills the screen with a week, a day, a **menu board**, the next meal, the next meal's **recipe**, the grocery list, or a **recipe book**.
 
 The planner is empty until you add meals, which you do on a phone or in the editor with **Edit meal plan** in the module's settings (the Full-Screen Meal Planner has it too).
 
@@ -33,6 +33,14 @@ Under **Plan**, tap a day and a slot and pick a meal from the library, or type o
 A meal is marked **Now** from a quarter of an hour before its serving time until an hour and a half after, on the phone and on the wall. A meal with no time of its own goes by the usual time for that meal from the meal settings, or 7:30 AM for breakfast, noon for lunch, 3:30 PM for a snack and 6 PM for dinner when none is set. Then the next meal takes over, so late in the evening the wall already shows tomorrow's breakfast.
 
 {% screenshot name="remote-meals" phone=true caption="This week's dinners on the family remote. Today is marked and the next meal is highlighted." /%}
+
+## The meal board and thanks {% #meal-board %}
+
+The **Meal board** is a working board for today and this week. On the phone, open **Meals**, then **Meal board**. On the wall, pick the **Meal board (easy and effort)** view of a Meal Planner module. Today's Lunch and Dinner start from today's plan: **Change** picks a different dish, **Confirm** marks the meal as locked in (it then reads **Confirmed**), and **Send thanks to chef** records who is thanking.
+
+This week's other planned meals sit in two lists, **Easy** and **Effort**, with the day and meal time for each. A recipe with difficulty **Medium** or **Hard** in the library goes in **Effort**; everything else goes in **Easy**. A full week of Lunch and Dinner is 14 meals across the two lists.
+
+**Send thanks to chef** asks who is thanking. Pick a person, and the meal is marked cooked and leaves the board for the rest of the week (next week it is back with nothing marked). A line also goes on your **Thanks** list under [Lists](/docs/lists): **Mia was thankful for Tacos on December 21, 2026.** If there is no list called **Thanks**, Home Screens makes one. The date is written in your household's formatting language. On a touchscreen wall, changing, confirming and thanking are available while **Plan meals on the wall** is on; the [grown-up code](/docs/chores#what-kids-can-and-cannot-do) for **Changing the menu** asks first when it is ticked.
 
 ## Sides, desserts and drinks
 

@@ -120,6 +120,7 @@
   },
   "garbage-day": {
     "header": "Abfuhrkalender",
+    "defaultBinName": "Abfuhrtag",
     "nextDay": "Nächster {day}",
     "emptyState": "Lege im Editor Abfuhrtage fest, dann erscheinen sie hier",
     "labels": {
@@ -646,6 +647,61 @@
     "now": "Jetzt"
   },
   "meal-planner": {
+    "board": {
+      "fixed": "Im Plan",
+      "nothingChosen": "Noch nichts gewählt",
+      "choose": "Wählen",
+      "chooseMealAria": "{meal} für {slot} wählen",
+      "change": "Ändern",
+      "cooked": "Dem Koch danken",
+      "thanksTitle": "Wer bedankt sich beim Koch?",
+      "thanksFor": "Danke für {meal}",
+      "thanksLoading": "Deine Familie wird geladen…",
+      "thanksFailed": "Deine Familie konnte nicht geladen werden. Versuch es noch einmal.",
+      "thanksNoMembers": "Füge deine Familie unter {place} hinzu, um Danke zu sagen.",
+      "confirm": "Bestätigen",
+      "confirmed": "Bestätigt",
+      "planned": "{count} geplant",
+      "setTime": "Uhrzeit festlegen",
+      "useFirst": "Zuerst essen",
+      "useBy": "Bis {day}",
+      "effort": {
+        "easy": "Einfach",
+        "effort": "Aufwendig"
+      },
+      "count": "noch {count}",
+      "countOfAim": "noch {count} von {aim}",
+      "listEmpty": "Keine Gerichte in dieser Liste",
+      "noMeals": "Noch keine gespeicherten Gerichte. Füge Gerichte unter Mahlzeiten auf deinem Handy hinzu.",
+      "suggested": "Vorschlag",
+      "suggest": {
+        "useFirst": "Heute zuerst ein Gericht mit „Zuerst essen“ wählen.",
+        "aim": "Heute aus {list} wählen: dort sind mehr Gerichte für das Ziel übrig.",
+        "turn": "Heute aus {list} wählen: zuletzt kam die andere Liste dran."
+      },
+      "chooser": {
+        "title": "Was soll es geben?",
+        "timeTitle": "Uhrzeit für {slot}",
+        "askTime": "Wann esst ihr {slot}? Zum Auftauen brauchen wir die Uhrzeit.",
+        "timeLabel": "Essenszeit",
+        "useTime": "Für {time} wählen",
+        "late": "Zum Auftauen ist es für diese Mahlzeit zu spät. Du kannst es trotzdem wählen.",
+        "lateWithTime": "Zum Auftauen für {time} ist es zu spät. Du kannst es trotzdem wählen.",
+        "chooseAnyway": "Trotzdem wählen",
+        "saveTime": "Uhrzeit speichern"
+      },
+      "problem": {
+        "failed": "Das wurde nicht gespeichert. Versuche es noch einmal."
+      },
+      "thaw": {
+        "done": "{name} herausgenommen",
+        "noTime": "Lege eine Uhrzeit fest, um zu wissen, wann du {name} herausnehmen musst",
+        "late": "Zu spät, um {name} für {time} aufzutauen",
+        "dayBefore": "Nimm {name} am Vortag bis {time} heraus",
+        "takeOut": "Nimm {name} bis {time} heraus",
+        "tick": "Herausgenommen: {name}"
+      }
+    },
     "recipeBook": {
       "title": "Rezeptbuch",
       "count": {

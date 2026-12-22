@@ -205,12 +205,14 @@
       "lookNone": "Geen uiterlijk past",
       "lookWaiting": "Uiterlijk wacht op {key}",
       "lookWaitingNoKey": "Uiterlijk wacht op een live-waarde",
-      "lookUnnamed": "Uiterlijk {n}"
+      "lookUnnamed": "Uiterlijk {n}",
+      "notDue": "Verborgen tot de afvaldag"
     },
     "lookShowingTitle": "Het uiterlijk \"{name}\" verandert deze module nu.",
     "looksShowingTitle": "De uiterlijken {name} veranderen deze module nu.",
     "lookNoneTitle": "Deze module heeft uiterlijk-regels, maar er past er nu geen.",
-    "lookWaitingTitle": "Een uiterlijk wacht op een waarde die nog niet is gepubliceerd."
+    "lookWaitingTitle": "Een uiterlijk wacht op een waarde die nog niet is gepubliceerd.",
+    "notDueTitle": "Deze kaart is verborgen op het scherm omdat er vandaag en morgen geen bak wordt opgehaald."
   },
   "displaySwitcher": {
     "title": "Welk display bewerk je nu? (Instellingen per display pas je aan bij {place}.)",
@@ -5369,7 +5371,22 @@
       "iconColor": "Pictogramkleur",
       "customCategoryName": "Eigen categorienaam",
       "defaultCustomLabel": "Tuinafval",
-      "highlightWhen": "Markeren wanneer"
+      "highlightWhen": "Markeren wanneer",
+      "binHeading": "Bak {n}",
+      "binName": "Naam van de bak",
+      "defaultBinName": "Afvaldag",
+      "addBin": "Afvaldag toevoegen",
+      "removeBin": "Bak verwijderen",
+      "maxBins": "Je kunt tot {max} afvaldagen toevoegen.",
+      "maxBinsReached": "Je hebt {max} afvaldagen, het maximum.",
+      "collectionDay": "Ophaaldag",
+      "dayNotSet": "Niet ingesteld",
+      "icon": "Pictogram",
+      "iconBin": "Bak",
+      "iconRecycle": "Recyclen",
+      "iconLeaf": "Blad",
+      "hideWhenNotDue": "Alleen tonen als er een bak buiten moet",
+      "hideWhenNotDueHelp": "Verbergt deze kaart op het scherm, tenzij er vandaag of morgen een bak wordt opgehaald."
     },
     "greeting": {
       "name": "Naam",
@@ -5505,7 +5522,8 @@
       "viewCompact": "Compact (vandaag + morgen)",
       "viewList": "Volledige weeklijst",
       "viewGrocery": "Boodschappenlijst",
-      "viewRecipes": "Receptenboek",
+      
+      "viewBoard": "Maaltijdbord (Makkelijk en Meer moeite)",
       "showEmoji": "Afbeeldingen tonen",
       "showPrepTime": "Totale tijd tonen",
       "showTags": "Tags tonen",

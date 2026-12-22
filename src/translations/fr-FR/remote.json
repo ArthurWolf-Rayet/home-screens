@@ -407,6 +407,8 @@
     }
   },
   "mealForm": {
+    "descriptionLabel": "Ce qu'il y a dedans",
+    "descriptionPlaceholder": "ex. Poulet, riz, petits pois",
     "titleNew": "Nouveau repas",
     "titleEdit": "Modifier le repas",
     "addSubmit": "Ajouter le repas",
@@ -467,6 +469,21 @@
       "subtitle": "{slot} · {day}"
     }
   },
+  "mealsBoard": {
+    "chosenHeading": "Repas du jour",
+    "choosingFor": "Choix pour {slot}",
+    "takenOut": "Sorti",
+    "useBy": "Avant le",
+    "useByAria": "À consommer avant le pour {meal}",
+    "mealieUnavailable": "Le tableau marche avec le plan Home Screens. Reviens depuis les réglages des repas pour l'utiliser.",
+    "pickTimePrompt": "À quelle heure mangez-vous {meal} ({slot}) ?",
+    "pickTimeAria": "Heure du repas",
+    "pickTimeButton": "Choisir pour {time}",
+    "cancel": "Annuler",
+    "listHeading": "Le plan de la semaine par effort",
+    "aimsHeading": "Objectifs de la semaine",
+    "aimAria": "Objectif pour {list}"
+  },
   "mealsGrocery": {
     "itemsCountSingular": "{checked} sur {total} article",
     "itemsCountPlural": "{checked} sur {total} articles",
@@ -512,6 +529,10 @@
       "heading": "Créneaux de repas",
       "description": "Quels repas planifies-tu ? Cela change ce qu'affichent le mur et l'éditeur.",
       "toggleAriaLabelEnabled": "{label}, activé",
+      "namesHint": "Tu peux donner ton propre nom à un repas, comme Dîner pour le déjeuner ou Thé pour le dîner. Laisse vide pour garder le nom habituel.",
+      "shownAs": "affiché comme {name}",
+      "namePlaceholder": "Ton nom pour {label}",
+      "nameAriaLabel": "Nom pour {label}",
       "toggleAriaLabelDisabled": "{label}, désactivé"
     },
     "weekStart": {

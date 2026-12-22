@@ -88,6 +88,10 @@ export interface MealFormFields {
   cookTime: number | '' | undefined;
   servings: number | '' | undefined;
   difficulty: SavedMeal['difficulty'];
+  /** The board list the form picked; left out by a form that has none, and the meal keeps the one it had. */
+  effort?: SavedMeal['effort'];
+  /** The short "what's in it" line; left out by a form that has none, and the meal keeps the one it had. */
+  description?: string;
   kind: NonNullable<SavedMeal['category']>;
   tags: string[];
   ingredients: MealIngredient[];
@@ -104,7 +108,10 @@ export interface MealFormFields {
  * wall. Tags are read in their stored form ("Batch Cook" is `batch-cook`),
  * once each, so every form ticks the same chip and saves the same word.
  */
-export function mealFormFields(meal: SavedMeal | null): Required<MealFormFields> {
+/** The fields a form opens with: every field except the two optional ones, which keep their absence. */
+export type MealFormDefaults = Required<Omit<MealFormFields, 'effort' | 'description'>> & Pick<MealFormFields, 'effort' | 'description'>;
+
+export function mealFormFields(meal: SavedMeal | null): MealFormDefaults {
   return {
     name: meal?.name ?? '',
     emoji: meal ? meal.emoji ?? '' : DEFAULT_MEAL_EMOJI,
@@ -112,6 +119,8 @@ export function mealFormFields(meal: SavedMeal | null): Required<MealFormFields>
     cookTime: meal?.cookTime,
     servings: meal?.servings,
     difficulty: meal?.difficulty,
+    effort: meal?.effort,
+    description: meal?.description ?? '',
     kind: meal ? mealKind(meal) : 'main',
     tags: [...new Set((meal?.tags ?? []).map(normalizeTag))],
     ingredients: (meal?.ingredients ?? []).map((row) => ({ ...row })),
@@ -137,6 +146,8 @@ export function buildSavedMeal(fields: MealFormFields, existing: SavedMeal | nul
     cookTime: Number(fields.cookTime) || undefined,
     servings: Number(fields.servings) || undefined,
     difficulty: fields.difficulty,
+    effort: fields.effort !== undefined ? fields.effort : existing?.effort,
+    description: fields.description !== undefined ? fields.description.trim() || undefined : existing?.description,
     category: kindToSave(fields.kind, existing?.category),
     tags: fields.tags.length > 0 ? fields.tags : undefined,
     ingredients: ingredientsToSave(fields.ingredients),

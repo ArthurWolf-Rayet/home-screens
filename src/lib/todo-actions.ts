@@ -243,8 +243,18 @@ export interface AddItemInput {
   text: unknown;
   dueDate?: unknown;
   assigneeIds?: unknown;
+  /** The recipe book meal a meal-board thank names, when it has one. */
+  recipeId?: unknown;
   /** Insert at the top instead of the end. */
   position?: unknown;
+}
+
+function cleanRecipeId(raw: unknown): string | undefined {
+  if (raw === undefined || raw === null || raw === '') return undefined;
+  if (typeof raw !== 'string' || raw.trim().length > 200) {
+    throw new TodoError(400, 'lists.badRequest', 'recipeId must name a recipe');
+  }
+  return raw.trim() || undefined;
 }
 
 export function addItem(data: TodoData, listId: string, input: AddItemInput, now = new Date()): { data: TodoData; item: TodoListItem } {
@@ -253,6 +263,7 @@ export function addItem(data: TodoData, listId: string, input: AddItemInput, now
     throw new TodoError(400, 'lists.tooManyItems', `A list can hold up to ${TODO_LIMITS.maxItemsPerList} items`, { max: TODO_LIMITS.maxItemsPerList });
   }
   const iso = now.toISOString();
+  const recipeId = cleanRecipeId(input.recipeId);
   const item: TodoListItem = {
     id: uuid(),
     text: cleanText(input.text),
@@ -260,6 +271,7 @@ export function addItem(data: TodoData, listId: string, input: AddItemInput, now
     createdAt: iso,
     dueDate: cleanDueDate(input.dueDate),
     assigneeIds: cleanAssignees(input.assigneeIds),
+    ...(recipeId ? { recipeId } : {}),
   };
   const items = input.position === 'top' ? [item, ...list.items] : [...list.items, item];
   return { data: replaceList(data, { ...list, items, updatedAt: iso }), item };

@@ -1,5 +1,5 @@
 import { Clock, Eye, EyeOff, Layers, Palette, PowerOff, type LucideIcon } from 'lucide-react';
-import { evaluateVisibility, isModuleEnabled, isModuleVisible, type ScheduleClock } from '@/lib/schedule';
+import { evaluateVisibility, isModuleEnabled, isModuleLiveVisible, isModuleVisible, type ScheduleClock } from '@/lib/schedule';
 import { describeSchedule } from '@/lib/schedule-summary';
 import { referencesStateKeys, verdictStatesFor } from '@/lib/condition-verdicts';
 import type { SharedStateEntry } from '@/lib/shared-state-types';
@@ -11,7 +11,7 @@ import { formatList } from '@/i18n/formatters';
 export type ModuleStatusTone = 'off' | 'waiting' | 'active' | 'background';
 
 export interface ModuleStatus {
-  key: 'disabled' | 'schedule' | 'condition' | 'looks' | 'backgroundProvider' | 'everyScreen';
+  key: 'disabled' | 'schedule' | 'condition' | 'notDue' | 'looks' | 'backgroundProvider' | 'everyScreen';
   tone: ModuleStatusTone;
   /** Short enough for a chip on the canvas: "Hidden", "Mon to Fri, 7:00 AM to 9:00 AM". */
   label: string;
@@ -168,6 +168,15 @@ export function describeModuleStatus(mod: ModuleInstance, ctx: ModuleStatusConte
               ? t(onDisplay ? 'draggableModule.conditionUnmetTitle' : 'draggableModule.conditionUnmetTitleEditor')
               : t('draggableModule.conditionGatedTitle'),
         icon: verdict === 'unmet' ? EyeOff : Eye,
+      });
+    }
+    if (mod.type === 'garbage-day' && !isModuleLiveVisible(mod, now)) {
+      out.push({
+        key: 'notDue',
+        tone: 'waiting',
+        label: t('draggableModule.status.notDue'),
+        detail: t('draggableModule.notDueTitle'),
+        icon: EyeOff,
       });
     }
   }

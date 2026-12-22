@@ -52,6 +52,7 @@ export function MealPlannerConfigSection({ mod, screenId }: { mod: ModuleInstanc
     { value: 'list', label: t('configSections.meal-planner.viewList') },
     { value: 'grocery', label: t('configSections.meal-planner.viewGrocery') },
     { value: 'recipes', label: t('configSections.meal-planner.viewRecipes') },
+    { value: 'board', label: t('configSections.meal-planner.viewBoard') },
   ];
   const [showModal, setShowModal] = useState(false);
   const meals = useMealPlannerData<Config>({ mod, set, showModal });

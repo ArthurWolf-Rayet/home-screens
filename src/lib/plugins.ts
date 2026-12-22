@@ -106,9 +106,9 @@ export class NotAPluginArchiveError extends Error {
 }
 
 /** Run tar; an archive it refuses (a non-zero exit) is a `NotAPluginArchiveError`. */
-async function runTar(args: string[]): Promise<string> {
+async function runTar(args: string[], options?: { cwd?: string }): Promise<string> {
   try {
-    return (await execFileAsync('tar', args)).stdout;
+    return (await execFileAsync('tar', args, options ?? {})).stdout;
   } catch (err) {
     // A number is tar's exit status. Anything else (no tar on this machine)
     // is the hub's own trouble and keeps its real cause.
@@ -125,14 +125,22 @@ async function runTar(args: string[]): Promise<string> {
  * Caller owns cleanup of both the tarball file and the tmp directory.
  */
 export async function extractPluginTarball(tarPath: string, tmpDir: string): Promise<void> {
-  const listing = await runTar(['-tzf', tarPath]);
+  // GNU tar reads an archive named `C:\...` after -f as a remote host called
+  // "C", and fails with "Cannot connect to C". A hub on Windows hands it
+  // exactly that path, so the archive is named by its own file name from its
+  // own folder: no drive letter reaches tar's argument, and the Pi reads it
+  // the same way.
+  const cwd = path.dirname(path.resolve(tarPath));
+  const archive = path.basename(tarPath);
+  const out = path.resolve(tmpDir);
+  const listing = await runTar(['-tzf', archive], { cwd });
   if (listing.split('\n').some((entry) => entry.split('/').includes('..'))) {
     throw new Error('Tarball contains path traversal entries');
   }
-  await fs.rm(tmpDir, { recursive: true, force: true });
-  await fs.mkdir(tmpDir, { recursive: true });
-  await runTar(['-xzf', tarPath, '-C', tmpDir, '--strip-components=1']);
-  await assertOnlyPlainFiles(tmpDir);
+  await fs.rm(out, { recursive: true, force: true });
+  await fs.mkdir(out, { recursive: true });
+  await runTar(['-xzf', archive, '-C', out, '--strip-components=1'], { cwd });
+  await assertOnlyPlainFiles(out);
 }
 
 /** More entries than any real plugin ships; a tarball past it is refused. */

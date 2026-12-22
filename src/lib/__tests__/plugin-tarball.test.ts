@@ -24,7 +24,9 @@ async function pack(fill: (pkg: string) => Promise<void>): Promise<string> {
   await fs.writeFile(path.join(pkg, 'dist', 'bundle.js'), '// bundle');
   await fill(pkg);
   const tarball = path.join(work, 'plugin.tar.gz');
-  execFileSync('tar', ['-czf', tarball, '-C', path.join(work, 'src'), 'pkg']);
+  // Named from its own folder, the way `extractPluginTarball` reads it: GNU tar
+  // on Windows takes a `C:\...` name after -f for a remote host.
+  execFileSync('tar', ['-czf', 'plugin.tar.gz', '-C', path.join(work, 'src'), 'pkg'], { cwd: work });
   return tarball;
 }
 

@@ -93,19 +93,10 @@ const noRoutesTrafficConfig: TrafficConfig = {
 } as TrafficConfig;
 
 const garbageConfig: GarbageDayConfig = {
-  trashDay: 1,
-  trashFrequency: 'weekly',
-  trashStartDate: '',
-  trashColor: '#6ee7b7',
-  recyclingDay: 1,
-  recyclingFrequency: 'weekly',
-  recyclingStartDate: '',
-  recyclingColor: '#93c5fd',
-  customDay: -1,
-  customFrequency: 'weekly',
-  customStartDate: '',
-  customColor: '#fbbf24',
-  customLabel: '',
+  bins: [
+    { id: 'bin-1', name: 'Bin Day', day: 1, frequency: 'weekly', startDate: '', color: '#6ee7b7', icon: 'bin' },
+  ],
+  hideWhenNotDue: false,
   highlightMode: 'day-of',
 };
 

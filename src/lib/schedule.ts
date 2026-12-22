@@ -7,9 +7,11 @@ import type {
   VisibilityCondition,
 } from '@/types/config';
 import type { SharedStateEntry } from '@/lib/shared-state-types';
+import type { GarbageDayConfig } from '@/types/config';
 import { parseLooseTimeToMinutes } from '@/lib/clock-time';
 import { wallClockParts, type WallClock } from '@/lib/timezone';
 import { isSunTime, sunMinutesToday, sunThroughTheYear, sunToday, type SunDay, type SunTime } from '@/lib/sun-clock';
+import { garbageDayLiveVisible } from '@/lib/garbage-day';
 
 /**
  * The clock a schedule or `time` condition is judged against. Live callers pass
@@ -40,7 +42,29 @@ export function passesModuleGates(
   now: ScheduleClock,
   states: ReadonlyMap<string, SharedStateEntry>,
 ): boolean {
-  return isModuleEnabled(mod) && isModuleVisible(mod.schedule, now) && evaluateVisibility(mod.visibility, states, now);
+  return isModuleEnabled(mod)
+    && isModuleVisible(mod.schedule, now)
+    && evaluateVisibility(mod.visibility, states, now)
+    && isModuleLiveVisible(mod, now);
+}
+
+/** The wall clock reading as a local Date at midday, so day math cannot cross a DST edge. */
+function scheduleClockDate(now: ScheduleClock): Date {
+  if (now instanceof Date) return now;
+  const [y, m, d] = now.isoDate.split('-').map(Number);
+  return new Date(y, m - 1, d, 12, 0, 0);
+}
+
+/**
+ * Per-module rule that reads the clock alone, for modules whose own settings
+ * hide the card on some days (Garbage Day's "only show when a bin is due").
+ * Shared by the display gates and the editor's status chip so both agree.
+ */
+export function isModuleLiveVisible(mod: ModuleInstance, now: ScheduleClock): boolean {
+  if (mod.type === 'garbage-day') {
+    return garbageDayLiveVisible(mod.config as Partial<GarbageDayConfig> | undefined, scheduleClockDate(now));
+  }
+  return true;
 }
 
 /**

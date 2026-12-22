@@ -407,6 +407,8 @@
     }
   },
   "mealForm": {
+    "descriptionLabel": "O que tem",
+    "descriptionPlaceholder": "ex. Frango, arroz, ervilhas",
     "titleNew": "Nova refeição",
     "titleEdit": "Editar refeição",
     "addSubmit": "Adicionar refeição",
@@ -467,6 +469,21 @@
       "subtitle": "{slot} · {day}"
     }
   },
+  "mealsBoard": {
+    "chosenHeading": "Refeições de hoje",
+    "choosingFor": "Escolhendo para {slot}",
+    "takenOut": "Fora",
+    "useBy": "Até",
+    "useByAria": "Consumir até para {meal}",
+    "mealieUnavailable": "O painel funciona com o plano do Home Screens. Volte pelas configurações de refeições para usá-lo.",
+    "pickTimePrompt": "Que horas vocês comem {meal} ({slot})?",
+    "pickTimeAria": "Horário da refeição",
+    "pickTimeButton": "Escolher para {time}",
+    "cancel": "Cancelar",
+    "listHeading": "Plano da semana por esforço",
+    "aimsHeading": "Metas da semana",
+    "aimAria": "Meta para {list}"
+  },
   "mealsGrocery": {
     "itemsCountSingular": "{checked} de {total} item",
     "itemsCountPlural": "{checked} de {total} itens",
@@ -512,6 +529,10 @@
       "heading": "Refeições",
       "description": "Quais refeições você planeja? Isso muda o que aparece no painel e no editor.",
       "toggleAriaLabelEnabled": "{label}, ativada",
+      "namesHint": "Você pode dar seu próprio nome a cada refeição, como Jantar para o almoço ou Chá para o jantar. Deixe em branco para usar o nome comum.",
+      "shownAs": "aparece como {name}",
+      "namePlaceholder": "Seu nome para {label}",
+      "nameAriaLabel": "Nome para {label}",
       "toggleAriaLabelDisabled": "{label}, desativada"
     },
     "weekStart": {
