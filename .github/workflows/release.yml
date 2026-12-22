@@ -101,6 +101,7 @@ jobs:
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
 
+<<<<<<< HEAD
   # The Docker image, for the same tag and after the release exists, so a
   # failed release never leaves an image behind. It does not hold up the Pi
   # image, and the Pi image does not hold it up.
@@ -270,3 +271,5 @@ jobs:
             image-creation/out/*.img.xz \
             image-creation/out/*.img.xz.sha256 \
             --repo "${{ github.repository }}" --clobber
+=======
+>>>>>>> ccbba82e (Let a fork take updates from its own releases and skip the Pi image job)
