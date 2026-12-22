@@ -14,7 +14,6 @@ import { useTranslate } from '@/i18n';
 import type { ModuleInstance, GarbageDayConfig, GarbageBin, GarbageBinIcon } from '@/types/config';
 import {
   GARBAGE_BIN_DEFAULT_COLORS,
-  GARBAGE_BIN_ICONS,
   MAX_GARBAGE_BINS,
   binColor,
   newGarbageBin,

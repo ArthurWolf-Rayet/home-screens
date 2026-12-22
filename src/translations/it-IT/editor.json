@@ -205,12 +205,14 @@
       "lookNone": "Nessun aspetto corrisponde",
       "lookWaiting": "Aspetti in attesa di {key}",
       "lookWaitingNoKey": "Aspetti in attesa di un valore in tempo reale",
-      "lookUnnamed": "Aspetto {n}"
+      "lookUnnamed": "Aspetto {n}",
+      "notDue": "Nascosto fino al giorno del ritiro"
     },
     "lookShowingTitle": "In questo momento l'aspetto «{name}» sta cambiando questo modulo.",
     "looksShowingTitle": "In questo momento questo modulo è cambiato da questi aspetti: {name}.",
     "lookNoneTitle": "Questo modulo ha degli aspetti, ma in questo momento nessuno corrisponde.",
-    "lookWaitingTitle": "Un aspetto è in attesa di un valore che non è ancora stato pubblicato."
+    "lookWaitingTitle": "Un aspetto è in attesa di un valore che non è ancora stato pubblicato.",
+    "notDueTitle": "Questa scheda è nascosta sul display perché oggi o domani non c'è alcun ritiro."
   },
   "displaySwitcher": {
     "title": "Quale display stai modificando? (Le impostazioni personalizzate per display si trovano in {place}.)",
@@ -5369,7 +5371,22 @@
       "iconColor": "Colore dell'icona",
       "customCategoryName": "Nome della categoria personalizzata",
       "defaultCustomLabel": "Sfalci e potature",
-      "highlightWhen": "Quando evidenziare"
+      "highlightWhen": "Quando evidenziare",
+      "binHeading": "Bidone {n}",
+      "binName": "Nome del bidone",
+      "defaultBinName": "Giorno del ritiro",
+      "addBin": "Aggiungi giorno di ritiro",
+      "removeBin": "Rimuovi bidone",
+      "maxBins": "Puoi aggiungere fino a {max} giorni di ritiro.",
+      "maxBinsReached": "Hai {max} giorni di ritiro, il massimo consentito.",
+      "collectionDay": "Giorno di raccolta",
+      "dayNotSet": "Non impostato",
+      "icon": "Icona",
+      "iconBin": "Bidone",
+      "iconRecycle": "Riciclo",
+      "iconLeaf": "Foglia",
+      "hideWhenNotDue": "Mostra solo quando c'è un ritiro",
+      "hideWhenNotDueHelp": "Nasconde questa scheda sul display se oggi o domani non c'è alcun ritiro."
     },
     "greeting": {
       "name": "Nome",
@@ -5532,7 +5549,8 @@
       "wallPlanHelp": "Chiunque sia davanti alla parete può mettere una ricetta nel menu, per questa settimana e la prossima: un pulsante «Metti nel menu» su ogni ricetta e un più sui pasti vuoti nelle viste della settimana. I pasti scritti a mano e le nuove ricette restano sul telefono.",
       "extrasList": "Le altre cose da comprare vanno in",
       "extrasListNone": "Nessuna (senza riga per aggiungere)",
-      "extrasListHelp": "Una delle tue liste. Quello che c'è ancora compare in fondo alla lista della spesa, qui e sul telefono. Vale per tutte le schede della spesa."
+      "extrasListHelp": "Una delle tue liste. Quello che c'è ancora compare in fondo alla lista della spesa, qui e sul telefono. Vale per tutte le schede della spesa.",
+      "viewBoard": "Bacheca dei pasti (facile e impegnativo)"
     },
     "moon-phase": {
       "showIllumination": "Mostra l'illuminazione in %",

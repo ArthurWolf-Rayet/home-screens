@@ -3,6 +3,9 @@
     "hubUnreachable": "Couldn't reach Home Screens, so that wasn't saved. Check the connection and try again.",
     "saveFailed": "That didn't save. Try again.",
     "failed": "Something went wrong. Try again.",
+    "host": {
+      "unavailable": "This copy of Home Screens runs in Docker, so that is done on the computer running Docker instead."
+    },
     "lists": {
       "nameRequired": "Give the list a name.",
       "nameTooLong": "List names can be up to {max} characters.",
@@ -52,7 +55,7 @@
       "fileGone": "{name} isn't there any more.",
       "fileExists": "{name} is already in that folder.",
       "nameClash": "Two of the files are called {name}; only one can go there.",
-      "reservedName": "Names starting with \"rotation-\" are kept for rotating backgrounds at the top level. Rename {name} first.",
+      "reservedName": "Names starting with \"rotation-\" are kept for rotating backgrounds in the main folder. Rename {name} first.",
       "badName": "That folder name can't be used. Try one made of letters and numbers.",
       "tooDeep": "Folders can only go {max} levels deep.",
       "folderExists": "There's already a folder called {name} here.",
@@ -141,12 +144,26 @@
       "codeNeeded": "Enter the code you were sent.",
       "wrongCode": "That code didn't work. Check it and try again.",
       "expired": "This sign-in ran out. Start it again.",
-      "notApproved": "The sign-in wasn't approved. Start it again if you want to connect."
+      "notApproved": "The sign-in wasn't approved. Start it again if you want to connect.",
+      "keysNeeded": "Fill in the keys under Connection setup first, then click Connect."
     },
     "backup": {
       "notABackup": "That file isn't a Home Screens backup.",
       "noRoom": "There isn't enough room on Home Screens for this backup.",
       "noRoomForPictures": "There isn't enough room on Home Screens for the pictures in this backup."
+    },
+    "storage": {
+      "cannotWrite": "Home Screens can't save anything right now because it isn't allowed to write to its data folder.",
+      "full": "Home Screens can't save anything right now because its storage is full. Free up some space and it will start saving again.",
+      "newerData": "These settings were saved by a newer version of Home Screens, so this version can't change them."
+    },
+    "savedNotes": {
+      "full": "Saved notes is full. Download older ones, then clear them out to make room.",
+      "notFound": "That saved note is no longer here.",
+      "badRequest": "That didn't work for saved notes. Reload the page and try again."
+    },
+    "hiddenEvents": {
+      "tooMany": "You have {max} hidden events. Show some again first."
     }
   },
   "today": "Today",
@@ -174,9 +191,7 @@
   "status": {
     "saving": "Saving…",
     "copied": "Copied",
-    "uploadingCount": "Uploading {current} of {total}…",
-    "connected": "Connected",
-    "disabled": "Disabled"
+    "uploadingCount": "Uploading {current} of {total}…"
   },
   "relativeTime": {
     "justNow": "just now",
@@ -241,6 +256,10 @@
     "title": "Sign in",
     "ipBlocked": "This device isn't allowed to sign in",
     "enterPasswordToContinue": "Enter your password to continue",
+    "enterHubPassword": "Enter the Home Screens password to continue",
+    "onlyChores": "Only need chores?",
+    "openChores": "Open Kids' chores",
+    "choresNoPassword": "No password needed.",
     "accessRestricted": "Access restricted",
     "accessRestrictedDescription": "Home Screens only accepts connections from certain devices, and this one isn't on the list. Signing in won't help. Ask whoever set up Home Screens to add this device, or try again from a device that is already allowed.",
     "passwordPlaceholder": "Password",
@@ -251,6 +270,12 @@
     "backToDisplay": "Back to the wall",
     "loginFailed": "That didn't sign you in. Try again.",
     "unreachable": "Can't reach Home Screens",
+    "unreadable": {
+      "title": "Nobody can sign in right now",
+      "body": "Home Screens can't open the file that keeps its password. Whoever set up Home Screens can fix that on the computer Home Screens runs on (plug in a keyboard), or from another computer using a terminal. Run:",
+      "dockerBody": "Home Screens can't open the file that keeps its password. Whoever set up Home Screens can fix that on the computer running Docker. In the folder with your compose file, run:",
+      "after": "That turns the password off and lets Home Screens open the file again. This page carries on by itself once it can, and you can set a new password in {place}."
+    },
     "errors": {
       "wrongPassword": "That password isn't right.",
       "tooManyTries": {
@@ -263,8 +288,13 @@
       "title": "Resetting the password",
       "body": "Whoever set up Home Screens can clear the password. On the computer Home Screens runs on (plug in a keyboard), or from another computer using a terminal, run:",
       "fallback": "If that command isn't there, deleting the file {file} in the Home Screens folder does the same thing.",
-      "after": "Home Screens then opens without a password, and you can set a new one in {place}."
+      "after": "Home Screens then opens without a password, and you can set a new one in {place}.",
+      "dockerBody": "Whoever set up Home Screens can clear the password. On the computer running Docker, in the folder with your compose file, run:"
     }
+  },
+  "dockerUpdate": {
+    "line": "This copy of Home Screens runs in Docker, so it is updated from the computer running Docker: get the new image and start the container again. Your settings come along.",
+    "switchTagLine": "This copy of Home Screens runs in Docker, so it is updated from the computer running Docker. The image tag you use now won't bring this version: in your compose file, change the tag to {tag}, then get the new image and start the container again. Your settings come along."
   },
   "errors": {
     "fetchFailed": "Couldn't connect to load this data",
@@ -419,7 +449,15 @@
     "openEditor": "Open the editor"
   },
   "alerts": {
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "seen": {
+      "motion": "Motion",
+      "person": "Person",
+      "vehicle": "Vehicle",
+      "animal": "Animal",
+      "package": "Package",
+      "ring": "Doorbell"
+    }
   },
   "family": {
     "title": "Family",
@@ -511,7 +549,6 @@
     "formats": "PNG, JPG, WebP or GIF, up to 5 MB.",
     "page": {
       "title": "Your icons",
-      "description": "Pictures your family added. Use them for meals, chores, rewards, people and routines.",
       "count": {
         "one": "{count} icon",
         "other": "{count} icons"
@@ -554,19 +591,19 @@
     "settingsRow": {
       "description": {
         "zero": "Add your own pictures",
-        "one": "{count} picture you added",
-        "other": "{count} pictures you added"
+        "one": "{count} icon you added",
+        "other": "{count} icons you added"
       }
     },
     "backup": {
       "include": "Include your icons",
       "includeWithSize": "Include your icons ({size})",
       "adds": "Adds {size} to the file",
-      "help": "The pictures you added for meals, chores, rewards, people and routines. Leave this off to keep the file small.",
+      "help": "The icons you added for meals, chores, rewards, people and routines. Leave this off to keep the file small.",
       "missing": "Some meals and chores used your own icons, which were not in this backup. They will show the usual picture instead.",
       "leftOut": "Saved, but your icons could not be added. Try again to include them.",
-      "leftOutWhenOff": "Your pictures will be left out",
-      "restoreNoIcons": "This backup doesn't include your pictures. Meals and chores that used them will show a standard picture."
+      "leftOutWhenOff": "Your icons will be left out",
+      "restoreNoIcons": "This backup doesn't include your icons. Meals and chores that used them will show a standard icon instead."
     },
     "addShort": "Add",
     "addYourOwnLink": "Add your own picture",
@@ -632,7 +669,7 @@
     "average": "★ {average} / 5 · Family votes: {count}",
     "forMeal": "Rate {meal}",
     "who": "Who is rating?",
-    "choose": "Choose a family member",
+    "choose": "Tap your name first",
     "stars": "Choose 1 to 5 stars",
     "star": "{count} stars",
     "yourVote": "Your rating: {rating} / 5",
@@ -656,7 +693,7 @@
   "chores": {
     "changedElsewhere": "Someone else changed the chores. Your last change wasn't saved. Please try it again.",
     "coverage": "Coverage: {covered} of 7 days",
-    "holdToUncheck": "Press and hold to un-check",
+    "holdToUncheck": "Hold to take the tick off",
     "deleteBody": "The chore goes away. Tickets the kids have already earned for it stay on their cards."
   },
   "rewards": {
@@ -734,7 +771,12 @@
         "one": "1 more",
         "other": "{count} more"
       },
-      "listGone": "That list isn't in Mealie any more."
+      "listGone": "That list isn't in Mealie any more.",
+      "recipes": {
+        "one": "1 meal is on {list}.",
+        "other": "{count} meals are on {list}."
+      },
+      "recipesUndone": "Taken back off {list}."
     },
     "suggest": {
       "allPlanned": "Every tea this week is already planned.",
@@ -764,6 +806,7 @@
       "label": "From Mealie"
     },
     "openMealie": "Open Mealie",
+    "pickDayHint": "Pick the day in Mealie.",
     "unreachable": {
       "title": "Can't reach Mealie right now",
       "description": "Your meals are in Mealie, and Home Screens can't get to it. Check that Mealie is running, then try again."
@@ -796,6 +839,7 @@
       "untick": "To untick {chore} for {member}",
       "todoistClose": "To close {task}",
       "calendarRemove": "To remove {title}",
+      "calendarHide": "To hide {title}",
       "calendarChangeSeries": "To change {title} every time"
     },
     "wrong": "That's not it. Try again.",
@@ -861,9 +905,11 @@
     "integrations": "API keys",
     "media": "Pictures & videos",
     "icons": "Your icons",
+    "savedNotes": "Saved notes",
     "meals": "Meals",
     "network": "Network",
     "security": "Security",
+    "remoteAccess": "Remote access",
     "stats": "Status",
     "system": "System & updates",
     "displays": "Displays",
@@ -877,7 +923,10 @@
     "removeTitle": "Remove “{name}”?",
     "clearTitle": "Clear “{name}”?",
     "cantUndo": "This can't be undone.",
-    "backupFirst": "A backup is saved on the hub first. If you change your mind, restore it under {place} on a computer."
+    "backupFirst": "Home Screens saves a backup first. If you change your mind, restore it under {place} on a computer."
+  },
+  "library": {
+    "mainFolder": "Main folder"
   },
   "lists": {
     "removeDoneTitle": {
@@ -908,5 +957,118 @@
   },
   "hubReach": {
     "lostSince": "Can't reach Home Screens since {time}"
+  },
+  "storageProblem": {
+    "dockerFix": "Make the data and backgrounds folders belong to user 1000, or set user: in your compose file, then start the container again.",
+    "deviceFix": "Restart the device. If it keeps happening, the memory card may be wearing out.",
+    "fullFix": "The quickest way to make room is to remove pictures or videos in {place}.",
+    "lowSpace": "Home Screens is almost out of room. An update needs {need} MB free, and once the room runs out nothing can be saved. Remove some pictures or videos in {place}.",
+    "newerDataDockerFix": "Get the newer image (docker compose pull, then docker compose up -d), or put back the copy of your data folder from before.",
+    "newerDataDeviceFix": "Update Home Screens from {place}.",
+    "notKept": "Nothing you set up here will be kept. This container was started without a data folder, so everything is lost when the container is replaced. Add the data and backgrounds folders from the example compose file.",
+    "passwordUnreadable": "Home Screens can't open the file that keeps its password, so nobody can sign in. Whoever set up Home Screens can fix that by running {command} on the computer Home Screens runs on. That turns the password off, and you can set a new one in {place}.",
+    "passwordUnreadableDocker": "Home Screens can't open the file that keeps its password, so nobody can sign in. Whoever set up Home Screens can fix that by running {command} in the folder with your compose file, on the computer running Docker. That turns the password off, and you can set a new one in {place}."
+  },
+  "savedNotes": {
+    "title": "Saved",
+    "count": "{count} saved",
+    "picked": "{count} picked",
+    "room": "room for about {count} more",
+    "used": "{used} of {max}",
+    "select": "Select",
+    "selectHint": "Click a note to pick it. Hold Shift and click another to pick everything in between.",
+    "more": "More",
+    "nearlyFull": "Saved is nearly full. Download the older notes, then clear them out.",
+    "full": "Saved is full, so new drawings are not being kept. Clear out older notes to make room.",
+    "keep": {
+      "label": "Keep every drawing",
+      "note": "Kids draw cute things. Every drawing made on the wall is kept here, even after it comes off the wall."
+    },
+    "empty": {
+      "title": "Nothing saved yet",
+      "body": "Drawings made on the wall show up here, and you can keep any note from the Board."
+    },
+    "someone": "Someone",
+    "drawing": "Drawing",
+    "loadError": "Couldn't load your saved notes. Check that Home Screens is on and try again.",
+    "deleted": {
+      "one": "Deleted 1 saved note",
+      "other": "Deleted {count} saved notes"
+    },
+    "downloadCount": "Download {count}",
+    "deleteCount": "Delete {count}",
+    "deleteConfirm": {
+      "question": {
+        "one": "Delete this saved note?",
+        "other": "Delete {count} saved notes?"
+      },
+      "consequence": {
+        "one": "It is gone for good.",
+        "other": "They are gone for good."
+      }
+    },
+    "clear": {
+      "title": "Clear out older notes",
+      "titleMore": "Clear out older notes…",
+      "before": "Delete everything saved before",
+      "summary": {
+        "one": "This deletes 1 note, from {from} to {to}. It is gone for good.",
+        "other": "This deletes {count} notes, from {from} to {to}. They are gone for good."
+      },
+      "summaryOne": {
+        "one": "This deletes 1 note from {month}. It is gone for good.",
+        "other": "This deletes {count} notes from {month}. They are gone for good."
+      },
+      "nothingOlder": "Everything saved is from the same month, so there is nothing older to clear out. Use Select to delete notes one by one.",
+      "downloadFirst": "Download them first"
+    },
+    "download": {
+      "title": "Download saved notes",
+      "action": "Download",
+      "actionMore": "Download…",
+      "what": "What",
+      "everything": "Everything",
+      "look": "Look for drawings",
+      "explain": "You get a zip file with a picture of every drawing and one page of all your notes that you can open or print.",
+      "size": {
+        "one": "1 note, about {size}.",
+        "other": "{count} notes, about {size}."
+      },
+      "working": {
+        "one": "Getting 1 note ready…",
+        "other": "Getting {count} notes ready…"
+      },
+      "workingPlain": "Getting your notes ready…",
+      "keepOpen": "Keep this page open until it finishes.",
+      "done": "Downloaded",
+      "lookFor": "Look for {name} in your downloads.",
+      "makeRoom": {
+        "one": "Make room: delete this 1",
+        "other": "Make room: delete these {count}"
+      },
+      "failed": "The download didn't finish. Try again.",
+      "unreachable": "Couldn't reach Home Screens, so nothing was downloaded. Check the connection and try again."
+    },
+    "looks": {
+      "paper": "Paper",
+      "chalk": "Chalkboard",
+      "marker": "Whiteboard",
+      "card": "Night"
+    },
+    "viewer": {
+      "position": "{index} of {count}",
+      "downloadPicture": "Download picture",
+      "previous": "Previous note",
+      "next": "Next note",
+      "holdHint": "Press and hold the picture to save it to your photos."
+    },
+    "board": {
+      "keep": "Keep in Saved",
+      "inSaved": "In Saved",
+      "saveAgain": "Save again",
+      "oldWords": "The copy in Saved has the old words.",
+      "copyStays": "A copy stays in Saved.",
+      "kept": "Kept in Saved"
+    }
   }
 }

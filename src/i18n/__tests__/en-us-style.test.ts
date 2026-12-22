@@ -104,6 +104,8 @@ const CAPITALS_KEPT: Record<string, string> = {
   'modules:notes.masthead': "the notes board's newspaper name",
   'remote:choresTab.goalLine.ariaLabel': 'names the Rewards view',
   'remote:mealsGrocery.openInLists': 'names the Lists tab',
+  'editor:configSections.garbage-day.defaultBinName': 'default name of a bin day card',
+  'modules:garbage-day.defaultBinName': 'default name of a bin day card',
   'remote:mealsTab.subNav.board': 'the tab is named Effort Board',
   'remote:choresTab.empty.addChores': 'names the Manage view',
   'remote:timers.waitForTap': 'names the Done button',

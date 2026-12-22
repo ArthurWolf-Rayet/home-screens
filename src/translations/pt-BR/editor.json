@@ -5522,7 +5522,6 @@
       "viewCompact": "Compacto (hoje + amanhã)",
       "viewList": "Lista da semana inteira",
       "viewGrocery": "Lista de compras",
-      
       "viewBoard": "Quadro de refeições (Fácil e Com esforço)",
       "showEmoji": "Mostrar imagens",
       "showPrepTime": "Mostrar tempo total",
@@ -5550,7 +5549,8 @@
       "wallPlanHelp": "Qualquer pessoa pode colocar uma receita no cardápio pelo painel, nesta semana e na próxima: um botão “Colocar no cardápio” em cada receita e um sinal de mais nas refeições vazias das visualizações de semana. Para digitar uma refeição ou criar uma receita nova, use o celular.",
       "extrasList": "Outras compras vão para",
       "extrasListNone": "Nenhuma (sem linha para adicionar)",
-      "extrasListHelp": "Uma das suas listas. O que ainda está nela aparece no fim da lista de compras, aqui e no celular. Todos os cartões de compras usam a mesma."
+      "extrasListHelp": "Uma das suas listas. O que ainda está nela aparece no fim da lista de compras, aqui e no celular. Todos os cartões de compras usam a mesma.",
+      "viewRecipes": "Livro de receitas"
     },
     "moon-phase": {
       "showIllumination": "Mostrar % de iluminação",

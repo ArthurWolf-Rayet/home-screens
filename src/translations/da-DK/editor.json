@@ -5522,7 +5522,6 @@
       "viewCompact": "Kompakt (i dag + i morgen)",
       "viewList": "Hele ugen som liste",
       "viewGrocery": "Indkøbsliste",
-      
       "viewBoard": "Madboard (Nem og Kræver mere)",
       "showEmoji": "Vis billeder",
       "showPrepTime": "Vis samlet tid",
@@ -5550,7 +5549,8 @@
       "wallPlanHelp": "Alle ved væggen kan sætte en opskrift på madplanen for denne og næste uge: en knap »Sæt på madplanen« på hver opskrift og et plus ved tomme måltider i ugevisningerne. Måltider, man selv skriver ind, og nye opskrifter laves stadig på telefonen.",
       "extrasList": "Andre indkøb kommer på",
       "extrasListNone": "Ingen (ingen tilføj-linje)",
-      "extrasListHelp": "En af jeres lister. Det, der stadig står på den, vises sidst i indkøbslisten, her og på telefonen. Alle indkøbskort deler den."
+      "extrasListHelp": "En af jeres lister. Det, der stadig står på den, vises sidst i indkøbslisten, her og på telefonen. Alle indkøbskort deler den.",
+      "viewRecipes": "Opskriftsbog"
     },
     "moon-phase": {
       "showIllumination": "Vis oplyst i %",

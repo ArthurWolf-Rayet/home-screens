@@ -442,6 +442,14 @@ export function buildDefaultModule(
   }
   // The registry's default news feed is English; a household on another
   // locale should start on a feed written in its own language.
+  if (opts.t && type === 'garbage-day' && (!opts.configOverrides || !('bins' in opts.configOverrides))) {
+    const bins = config.bins;
+    if (Array.isArray(bins)) {
+      config.bins = bins.map((bin) => bin && typeof bin === 'object'
+        ? { ...(bin as Record<string, unknown>), name: opts.t!('configSections.garbage-day.defaultBinName') }
+        : bin);
+    }
+  }
   if (type === 'news' || type === 'fullscreen-news') {
     const preset = defaultPresetForLocale(opts.locale);
     config.feeds = [{ id: `default-${preset.id}`, url: preset.url, label: preset.publisher }];

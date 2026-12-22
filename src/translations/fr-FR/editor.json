@@ -5522,7 +5522,6 @@
       "viewCompact": "Compact (aujourd'hui + demain)",
       "viewList": "Liste complète de la semaine",
       "viewGrocery": "Liste de courses",
-      
       "viewBoard": "Tableau des repas (Facile et Plus d’effort)",
       "showEmoji": "Afficher les images",
       "showPrepTime": "Afficher le temps total",
@@ -5550,7 +5549,8 @@
       "wallPlanHelp": "Tout le monde peut mettre une recette au menu depuis le mur, pour cette semaine et la suivante : un bouton « Mettre au menu » sur chaque recette, et un bouton + sur les repas libres dans les vues qui montrent la semaine. Les repas tapés à la main et les nouvelles recettes restent sur le téléphone.",
       "extrasList": "Les autres achats vont sur",
       "extrasListNone": "Aucune (pas de ligne Ajouter)",
-      "extrasListHelp": "Une de vos listes. Ce qui reste dessus apparaît à la fin de la liste de courses, ici et sur le téléphone. Toutes les cartes de courses la partagent."
+      "extrasListHelp": "Une de vos listes. Ce qui reste dessus apparaît à la fin de la liste de courses, ici et sur le téléphone. Toutes les cartes de courses la partagent.",
+      "viewRecipes": "Livre de recettes"
     },
     "moon-phase": {
       "showIllumination": "Afficher le % d'illumination",

@@ -107,7 +107,7 @@ describe('householdTimeFormat', () => {
     expect(settingsTimeFormat({ locale: 'en-US', formattingLocale: 'da-DK' })).toBe('24h');
     expect(settingsTimeFormat({ locale: 'da-DK' })).toBe('24h');
     expect(settingsTimeFormat({ locale: 'da-DK', timeFormat: '12h' })).toBe('12h');
-    expect(settingsTimeFormat(undefined)).toBe('12h');
+    expect(settingsTimeFormat(undefined)).toBe('24h');
   });
 });
 
@@ -199,8 +199,8 @@ describe('times in the formatting language', () => {
     expect(formatClockTime('00:00', '24h', 'es-ES')).toBe('0:00');
   });
 
-  it('writes a tag Intl cannot read in US English rather than throwing', () => {
-    expect(formatClockTime('18:30', '12h', 'not a tag')).toBe('6:30 PM');
+  it('writes a tag Intl cannot read in the default locale rather than throwing', () => {
+    expect(formatClockTime('18:30', '12h', 'not a tag')).toBe('6:30 pm');
   });
 });
 

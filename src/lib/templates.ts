@@ -5,7 +5,7 @@ import { publicFetch } from '@/lib/hub-request';
 
 type TemplateOrientation = 'portrait' | 'landscape';
 
-/** A module setting in a template that holds words, and the editor key that says them. */
+/** A module setting in a template that holds words, and the editor key that says them. `field` may be a dot path. */
 export interface TemplateWord {
   module: ModuleType;
   field: string;
@@ -128,8 +128,8 @@ export const TEMPLATE_CATALOG: TemplateMeta[] = [
     moduleTypes: ['meal-planner', 'clock', 'calendar', 'garbage-day', 'sticky-note'],
     words: [
       { module: 'sticky-note', field: 'content', key: 'templatePicker.templates.kitchen-display.noteText' },
-      // The third bin is off in the template, and its name shows once it is turned on.
-      { module: 'garbage-day', field: 'customLabel', key: 'configSections.garbage-day.defaultCustomLabel' },
+      { module: 'garbage-day', field: 'bins.0.name', key: 'configSections.garbage-day.trash' },
+      { module: 'garbage-day', field: 'bins.1.name', key: 'configSections.garbage-day.recycling' },
     ],
   },
   {
@@ -175,8 +175,15 @@ function localizeTemplate(
       modules: screen.modules.map((module) => {
         const own = words.filter((w) => w.module === module.type);
         if (own.length === 0) return module;
-        const config = { ...module.config };
-        for (const w of own) config[w.field] = t(w.key);
+        const config = JSON.parse(JSON.stringify(module.config)) as Record<string, unknown>;
+        for (const w of own) {
+          const path = w.field.split('.');
+          let target: Record<string, unknown> | unknown[] = config;
+          for (const part of path.slice(0, -1)) {
+            target = (target as Record<string, unknown>)[part] as Record<string, unknown> | unknown[];
+          }
+          (target as Record<string, unknown>)[path[path.length - 1]] = t(w.key);
+        }
         return { ...module, config };
       }),
     })),

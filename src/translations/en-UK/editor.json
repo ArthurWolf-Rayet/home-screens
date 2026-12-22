@@ -5,6 +5,16 @@
       "corrupt": "The saved timetables could not be read. Restore or repair the file before making changes.",
       "reopen": "Reopen the timetables page and try saving again.",
       "invalid": "Something in the timetables couldn't be saved as it is. Reload the page and make the change again."
+    },
+    "remoteAccess": {
+      "homeOnly": "That can only be done at home, on your own Wi-Fi.",
+      "blocked": "Remote access can't be set up yet. This page says what to do first.",
+      "serviceUnreachable": "Couldn't reach the remote access service, so nothing changed. Try again in a moment.",
+      "tooMany": "Too many codes were asked for. Wait a few minutes and try again.",
+      "alreadyLinked": "This Home Screens is already linked.",
+      "notLinked": "This Home Screens isn't linked to an account yet.",
+      "notReady": "There is still something to finish on the website first.",
+      "cannotRun": "Remote access can't run on this computer."
     }
   },
   "languageAndRegion": {
@@ -32,10 +42,10 @@
       "cozy": "Roomy (easier from across the room)",
       "snug": "Compact (fits more)"
     },
-    "objectFit": "Object fit",
-    "objectFitCover": "Cover",
-    "objectFitContain": "Contain",
-    "objectFitFill": "Fill",
+    "objectFit": "Fit",
+    "objectFitCover": "Fill the space (may crop)",
+    "objectFitContain": "Show the whole picture",
+    "objectFitFill": "Stretch",
     "showDescription": "Show description",
     "showTitle": "Show title",
     "apiKey": "API key",
@@ -72,11 +82,15 @@
   },
   "page": {
     "loading": "Loading…",
-    "tooNarrowMessage": "The editor requires a screen at least {minWidth}px wide.",
+    "tooNarrowMessage": "The editor needs a bigger screen, like a laptop.",
     "tooNarrowHint": "Please use a desktop browser or widen your window.",
     "toolbar": {
       "pluginsButton": "Plugins",
       "settingsButton": "Settings",
+      "pluginUpdates": {
+        "one": "{count} plugin update",
+        "other": "{count} plugin updates"
+      },
       "previewButton": "Preview",
       "retryButton": "Retry",
       "unsaved": "Unsaved changes…",
@@ -93,7 +107,8 @@
         "loadTheirs": "Load their changes",
         "keepMine": "Keep mine"
       },
-      "savedToDisplay": "Saved to {name}"
+      "savedToDisplay": "Saved to {name}",
+      "savedOnWall": "Saved. The wall shows it in a few seconds if it's on."
     },
     "loadError": {
       "title": "Home Screens couldn't open your saved setup",
@@ -107,6 +122,7 @@
     "noScreenSelected": "No screen selected",
     "ghostCoordinatesAriaLabel": "Drop position {x}, {y}",
     "undoTitle": "Undo (Cmd+Z)",
+    "undoNothingTitle": "Nothing to undo yet. Changes from before you opened the editor can be put back in {place}, under {saves}.",
     "undoAriaLabel": "Undo",
     "redoTitle": "Redo (Cmd+Shift+Z)",
     "redoAriaLabel": "Redo",
@@ -167,20 +183,20 @@
     "conditionGatedTitle": "Shows only when its conditions are met",
     "backgroundProviderTitle": "Runs hidden in the background and never shown on the display",
     "everyScreenTitle": "Shows on every screen of this display, on top of that screen's modules",
-    "conditionMetTitle": "Conditions met, showing on the display now",
+    "conditionMetTitle": "Conditions met on the display, would show right now",
     "conditionUnmetTitle": "Conditions not met, hidden on the display now",
     "conditionMetTitleEditor": "Conditions met, would show right now",
     "conditionUnmetTitleEditor": "Conditions not met, would hide right now",
     "status": {
       "hidden": "Hidden",
       "hiddenDetail": "Turned off, so it never appears on the display. Turn it back on under Visibility.",
-      "scheduledActiveDetail": "{summary} It is showing right now.",
+      "scheduledActiveDetail": "{summary} It would show right now.",
       "scheduledInactiveDetail": "{summary} It is off the wall right now.",
       "conditionOnKey": "Waiting for {key}",
       "conditionNoKey": "Waiting for a live value",
-      "conditionMet": "Showing now",
+      "conditionMet": "Would show now",
       "conditionUnmet": "Hidden now",
-      "conditionTimeMet": "Showing at this time",
+      "conditionTimeMet": "Shows at this time",
       "conditionTimeUnmet": "Hidden at this time",
       "background": "Runs in the background",
       "everyScreen": "On every screen",
@@ -246,6 +262,8 @@
     "copyName": "{name} copy",
     "opensOnlyBadge": "When opened",
     "opensOnlyTooltip": "shows only when opened",
+    "screensaverBadge": "Screensaver",
+    "screensaverTooltip": "shown as the screensaver",
     "deleteConfirmOpeners": {
       "one": "{names} has a button that opens this screen. That button goes with it.",
       "other": "{names} have buttons that open this screen. Those buttons go with it."
@@ -280,7 +298,7 @@
     "moduleCountPlural": "{count} modules",
     "durationLabel": "How long this screen shows",
     "secondsUnit": "seconds",
-    "stickyBadge": "Sticky",
+    "stickyBadge": "Stays",
     "stickyHint": "Set this to 0 to stay on this screen until someone taps it or uses the remote.",
     "rotationOffHint": "Automatic rotation is off for this display, so every screen stays up until someone moves it along.",
     "shortDurationWarning": "Shorter than {seconds} seconds and the screen may change before its news and weather finish loading.",
@@ -288,6 +306,7 @@
     "inheritsHintValue": "{seconds} seconds",
     "inheritsHintAfter": ", the same as your other screens.",
     "overrideButton": "Use a different time",
+    "changeForAllButton": "Change it for every screen",
     "resetButton": "Back to the usual",
     "rotationTurn": "Takes its turn with the other screens",
     "rotationOpened": "Shows only when opened",
@@ -302,6 +321,14 @@
     "rotationOrphaned": "Nothing opens this screen, so it never shows. Give a module on another screen an Open button to it, or set it to take its turn.",
     "switchedOff": "This screen is switched off, so nothing shows it.",
     "switchOn": "Switch on",
+    "switchedOffScreensaver": "This screen is switched off, so it takes no turn and no button opens it. It is still shown as the screensaver.",
+    "changeScreensaver": "Change the screensaver",
+    "wallStatus": {
+      "on": "In the wall's rotation now",
+      "notNow": "Not on the wall right now.",
+      "otherProfile": "The profile showing now leaves it out.",
+      "conditional": "In the wall's rotation while its conditions match."
+    },
     "openedOnlyWhen": "Its open buttons only show {when}.",
     "openedOnlyConditions": "Its open buttons only show while the conditions below match.",
     "openerNameCount": "{name} ({count})",
@@ -310,6 +337,18 @@
     "goBackAfterChangedRounded": "Changed {from} to {to}: whole or half minutes.",
     "goBackAfterChangedClamped": "Changed {from} to {to} minutes, a whole day.",
     "goBackAfterKept": "That is not a number of minutes, so it stays at {to}.",
+    "backButtonLabel": "Back button on the wall",
+    "backButtonBanner": "Wide bar",
+    "backButtonSmall": "Small button",
+    "backButtonNone": "None",
+    "backButtonCornerLabel": "Corner",
+    "backButtonCornerBottomLeft": "Bottom left",
+    "backButtonCornerBottomRight": "Bottom right",
+    "backButtonCornerTopLeft": "Top left",
+    "backButtonCornerTopRight": "Top right",
+    "backButtonSmallHelp": "An arrow in a corner, over what the screen shows. It moves along the edge if something shown on every screen is in the way.",
+    "backButtonNoneHelp": "No button is drawn, and nothing warns before the display goes back.",
+    "backButtonNoneStuck": "Nothing on this screen leads away from it, so the wall still shows the small button. Add a Display Control with screen buttons, or set a go-back time, and the button goes.",
     "artModeGroup": "Art mode",
     "artModeToggle": "Art mode",
     "artModeHint": "Hides this screen's modules and shows only the picture and its label.",
@@ -328,6 +367,7 @@
     "shapeRepeat": "Same hours on each day I pick",
     "shapeSpan": "One stretch across several days",
     "weekPreviewTitle": "Your week",
+    "dayPresetsLabel": "Days",
     "timeWindowTitle": "Time window",
     "fromLabel": "From",
     "untilLabel": "Until",
@@ -351,6 +391,37 @@
       "window": "{start} to {end}",
       "windowSpanned": "{start} until {end} {span}"
     },
+    "sun": {
+      "kindLabel": "{end}: kind of time",
+      "kinds": {
+        "set": "A set time",
+        "sunrise": "Sunrise",
+        "sunset": "Sunset"
+      },
+      "words": {
+        "sunrise": "sunrise",
+        "sunset": "sunset"
+      },
+      "summary": {
+        "fromOnly": "from {start}",
+        "untilOnly": "until {end}",
+        "window": {
+          "sunStart": "{start} to {end}",
+          "sunEnd": "{start} to {end}",
+          "sunBoth": "{start} to {end}"
+        },
+        "windowSpanned": {
+          "sunStart": "{start} until {end} {span}",
+          "sunEnd": "{start} until {end} {span}",
+          "sunBoth": "{start} until {end} {span}"
+        }
+      },
+      "today": "Today the sun rises at {sunrise} and sets at {sunset}. The wall follows it each day.",
+      "noneToday": "The sun does not rise or set at home today, so a sun time counts as left empty.",
+      "emptyToday": "Not today: today's sunrise or sunset falls outside these hours.",
+      "dragHeld": "Sunrise and sunset move through the year, so this end stops here.",
+      "noPlace": "Home Screens needs your location to follow the sun. Set it in {place}. Until then a sun time counts as left empty."
+    },
     "allDayHint": "Leave both empty to show all day.",
     "opened": {
       "enableLabel": "Only let it open at certain times",
@@ -362,6 +433,14 @@
     }
   },
   "registry": {
+    "defaultWords": {
+      "sticky-note": {
+        "content": "Write something here"
+      },
+      "text": {
+        "content": "Hello, world!"
+      }
+    },
     "categories": {
       "fullScreen": "Full-screen views",
       "timeAndDate": "Time & date",
@@ -420,7 +499,8 @@
       "display-control": "Display Control",
       "traffic": "Traffic / Commute",
       "notes": "Notes",
-      "quick-timer": "Quick Timer"
+      "quick-timer": "Quick Timer",
+      "system-health": "System Health"
     },
     "descriptions": {
       "fullscreen-calendar": "Your whole week or month, filling the screen",
@@ -469,7 +549,8 @@
       "display-control": "Buttons to wake, sleep or change screens by touch",
       "traffic": "How long the drive to work or school takes",
       "notes": "Notes the family writes on the phone, shown on the wall until they expire",
-      "quick-timer": "Tap a length to start a kitchen timer on the wall"
+      "quick-timer": "Tap a length to start a kitchen timer on the wall",
+      "system-health": "How warm and how busy the computer behind the wall is"
     },
     "keywords": {
       "fullscreen-calendar": "agenda schedule events week month family",
@@ -518,7 +599,8 @@
       "display-control": "touch buttons sleep wake brightness next screen",
       "traffic": "commute drive route traffic school work",
       "notes": "notes board message family fridge post",
-      "quick-timer": "timer countdown minutes kitchen cooking quick start"
+      "quick-timer": "timer countdown minutes kitchen cooking quick start",
+      "system-health": "temperature cpu raspberry pi heat hot cooling fan load memory storage disk power uptime health stats"
     },
     "viewDescriptions": {
       "fullscreen-meal-planner": {
@@ -527,6 +609,13 @@
     }
   },
   "settings": {
+    "searchWords": {
+      "orientation": "portrait landscape sideways turn rotate upright on its side",
+      "rotation": "faster slower how long speed change screens faster seconds",
+      "sleep": "night bedtime turn off at night dark overnight",
+      "pictures": "photos pictures videos upload wallpaper slideshow library",
+      "profiles": "profile morning evening weekend weekday school days"
+    },
     "sidebar": {
       "defaults": "Defaults",
       "defaultsHelp": "Used by every display until overridden.",
@@ -583,6 +672,7 @@
       "description": "Used by weather, moon phase, sunrise/sunset, and air quality modules.",
       "timezoneLabel": "Time zone",
       "timezoneHelp": "Usually the same as your town. Change it only if your home keeps a different time.",
+      "timezoneHelpTownDiffers": "Your town is on {zone}, not the time zone above. Change it unless your home keeps a different time on purpose.",
       "timezoneSearchWords": "time zone timezone clock clocks hour",
       "timezoneUnset": {
         "title": "Pick your time zone",
@@ -617,7 +707,17 @@
         "detectedCoords": "Found {lat}, {lon}.",
         "detectFailed": "Couldn't work out where you are. Type your town instead.",
         "zoneSet": "Time zone set to {zone} to match.",
+        "unitsSetMetric": "Temperatures in °C. Change it under {place}.",
+        "unitsSetImperial": "Temperatures in °F. Change it under {place}.",
         "notFound": "No place by that name was found. Try a nearby town."
+      },
+      "townDiffers": {
+        "zone": "This town is on {zone}, but your screens are on {saved}.",
+        "units": "This town usually uses {units}, but your weather shows {saved}.",
+        "both": "This town is on {zone} and usually uses {units}, but your screens are on {savedZone} and your weather shows {savedUnits}.",
+        "useZone": "Use {zone}",
+        "useUnits": "Use {units}",
+        "keep": "Keep as it is"
       },
       "queryLabel": "Your town or zip code",
       "clockCheck": {
@@ -625,8 +725,8 @@
         "screens": "Your screens",
         "computer": "This computer",
         "hub": "The hub",
-        "advice": "Your screens always follow the time zone above. This computer can show a different time when you are away from home; that is fine.",
-        "adviceUnset": "Until a time zone is picked, your screens follow the hub's clock. This computer can show a different time when you are away from home; that is fine."
+        "advice": "Your screens always follow the time zone above. This computer can show a different time when you are away from home, but at home they should show the same time.",
+        "adviceUnset": "Until a time zone is picked, your screens follow the hub's clock. This computer can show a different time when you are away from home, but at home they should show the same time."
       },
       "timezoneNotPicked": "Not picked yet",
       "zoneTime": "{place} time",
@@ -636,7 +736,8 @@
         "button": "Set the hub to {zone}",
         "settingButton": "Changing…",
         "success": "The hub's clock now matches your screens.",
-        "error": "Couldn't change the clock on Home Screens. Try again."
+        "error": "Couldn't change the clock on Home Screens. Try again.",
+        "dockerMessage": "The hub's own clock is on {zone}. In Docker that comes from the TZ line in your compose file. Set it to {timezone} and start the container again."
       }
     },
     "calendarPage": {
@@ -659,7 +760,6 @@
         "verifyCredentialsPart3": ".",
         "signInHelp": "Sign in to automatically see your calendars. Requires a Google OAuth client of type \"TVs and Limited Input devices\" in the Cloud Console.",
         "copyCode": "Copy code",
-        "googleOnly": "Google only",
         "pausedExplanation": "Google isn't connected right now, so these calendars have stopped updating. Sign in again above to bring them back.",
         "goneExplanation": "Google doesn't list these calendars any more. They may have been deleted, or stopped being shared with you. Remove them below.",
         "stillUsedByPhotos": "Disconnected on this hub. Google Photos import still uses the same Google sign-in, so your Google account keeps listing Home Screens until you disconnect Google Photos too.",
@@ -715,7 +815,8 @@
         "help": "Show public holidays on calendar modules. Data from Nager.Date."
       },
       "shared": {
-        "daysAheadLabel": "Days ahead"
+        "daysAheadLabel": "Days ahead",
+        "hideDeclinedHint": "Google and iCloud calendars know which events are yours. For an iCal / ICS feed, add your email to the feed."
       },
       "health": {
         "heading": "Source status",
@@ -801,6 +902,15 @@
         "empty": "Turn a calendar on first.",
         "reset": "Back to time order"
       },
+      "hidden": {
+        "heading": "Hidden events",
+        "description": "Events your family chose not to show. They are still on their own calendars. To hide one, open it on the wall or on the phone.",
+        "empty": "Nothing is hidden.",
+        "everyTime": "Every time",
+        "showAgain": "Show again",
+        "showAgainAria": "Show {title} again",
+        "loadFailed": "Couldn't read the hidden events. Reload the page to try again."
+      },
       "swatches": {
         "heading": "Colors to choose from",
         "help": "The colors offered when you change a calendar's color on the wall. The wall cannot mix a new color, so put the ones you actually use within reach here.",
@@ -863,7 +973,7 @@
         "savedTo": "Saved {filename} to your downloads.",
         "includeIconsLabel": "Include your icons",
         "picturesLabel": "Pictures in the backup",
-        "picturesSearchWords": "photos videos library slideshow background zip",
+        "picturesSearchWords": "photos videos library zip",
         "notIncluded": "A backup can't hold other programs you run next to Home Screens, such as a service one of your plugins talks to. Save those separately.",
         "pluginsSize": "Your plugins add about {size} to every backup."
       },
@@ -875,11 +985,45 @@
         "lastBackup": "Last backup: {date}",
         "noBackups": "No backups recorded yet"
       },
+      "earlierSaves": {
+        "title": "Earlier saves",
+        "description": "When you start changing things in the editor, Home Screens keeps your screens and settings as they were just before. Changes less than {minutes} minutes apart count as one. The last {count} are kept, so a change you regret can be undone days later.",
+        "empty": "Nothing here yet. Your next save in the editor starts the list.",
+        "scope": "Only screens and settings. Chores, lists, meals and pictures are not part of a save; use a backup for those.",
+        "now": "now",
+        "goBack": "Go back to this",
+        "showMore": "Show {count} more",
+        "screens": {
+          "one": "{count} screen",
+          "other": "{count} screens"
+        },
+        "modules": {
+          "one": "{count} module",
+          "other": "{count} modules"
+        },
+        "when": {
+          "today": "Today, {time}",
+          "yesterday": "Yesterday, {time}"
+        },
+        "from": {
+          "today": "from today at {time}",
+          "yesterday": "from yesterday at {time}",
+          "day": "from {date} at {time}"
+        },
+        "dialog": {
+          "title": "Go back to the save {when}?",
+          "message": "Your screens and settings will look the way they did then: {contents}.\n\nChores, lists, meals and pictures stay as they are now. How things are now is kept in the list, so you can come back.",
+          "confirm": "Go back"
+        },
+        "done": "Back to the save {when}. The wall updates in a few seconds.",
+        "failed": "Couldn't go back to that save. Try again.",
+        "gone": "That save is no longer kept. Pick another one.",
+        "loadFailed": "Couldn't read the earlier saves. Try again."
+      },
       "configBackups": {
         "heading": "Snapshots before updates",
         "description": "Home Screens saves a snapshot of your settings before every update, so a bad update can be undone. Nothing to set up.",
         "empty": "No backups yet. Backups are created automatically before each upgrade.",
-        "sizeKb": "{size} KB",
         "download": "Download",
         "restore": "Restore",
         "restoreDialog": {
@@ -973,7 +1117,7 @@
           "one": "backup",
           "other": "backups"
         },
-        "keepHelp": "Older backups are removed to make room.",
+        "keepHelp": "Older backups are removed to make room. Backups saved just before something is removed are counted separately and kept for at least a week, up to 30 of them.",
         "picturesHelp": "Pictures make every backup much bigger. Once a week is plenty for most homes.",
         "keys": {
           "label": "Include my keys and connected accounts",
@@ -1118,6 +1262,7 @@
           "emptyNext": "No backups yet. The first one is saved {when}.",
           "keys": "Keys",
           "pictures": "Pictures",
+          "beforeRemoval": "Before a removal",
           "download": "Download",
           "restore": "Restore",
           "remove": "Delete",
@@ -1132,7 +1277,11 @@
               "one": "Puts back {count} picture ({size}).",
               "other": "Puts back {count} pictures and videos ({size})."
             },
-            "confirm": "Restore"
+            "confirm": "Restore",
+            "savedNotes": {
+              "one": "Adds {count} saved note. The ones you have now stay.",
+              "other": "Adds {count} saved notes. The ones you have now stay."
+            }
           },
           "removeConfirm": {
             "title": "Delete this backup?",
@@ -1146,7 +1295,7 @@
       "unitsLabel": "Units",
       "imperialOption": "Imperial (°F, mph)",
       "metricOption": "Metric (°C, km/h)",
-      "locationWarning": "Set your location for weather to work. Enter a zip code or city name, or use Detect.",
+      "locationWarning": "Weather needs to know where you live. Set your town under {place}.",
       "providersLabel": "Providers",
       "loadingProviderStatus": "Loading provider status…",
       "radar": {
@@ -1383,6 +1532,7 @@
         "displayIdHelpPart2": ". Cannot be changed without reconfiguring the Pi.",
         "dangerZoneHeading": "Danger zone",
         "dangerZoneMainHelp": "The main display is the one this Pi shows itself, so it can't be deleted. Deleting it would leave its screens with nowhere to go.",
+        "dangerZoneMainHelpNoHubScreen": "The main display is the one Home Screens started with, so it can't be deleted. Deleting it would leave its screens with nowhere to go.",
         "dangerZoneRemovableHelp": "Deleting a display stops serving it and deletes its screens. That Pi can show up here again, waiting to be added.",
         "removeButton": "Delete {name}",
         "removeConfirmMessage": "This deletes its screens. That Pi can show up here again, waiting to be added.",
@@ -1515,6 +1665,18 @@
       "screensaverLabel": "Screensaver",
       "screensaverClock": "Drifting clock",
       "screensaverBlank": "Blank (dim only)",
+      "screensaverScreen": "One of your screens",
+      "screensaverScreenLabel": "Screen to show",
+      "screensaverScreenPick": "Pick a screen",
+      "screensaverGroupOff": "Switched off",
+      "screensaverScreenHelp": "The display rests on this screen when it dims by itself, after a few quiet minutes or at the dim time you set. The first touch wakes it and goes back to where it was. A screen with only pictures works best. A switched-off screen shows here and nowhere else.",
+      "screensaverScreenSleepsHint": "It turns off after {minutes} more quiet minutes. To keep the screen up all day, set \"{field}\" to {off} above.",
+      "screensaverScreenNone": "No screen picked yet, so the drifting clock shows for now.",
+      "screensaverAddPictureScreen": "Add a picture screen",
+      "screensaverPictureScreenName": "Art",
+      "screensaverScreenAdded": "Added the screen {name}, showing paintings. It is switched off, so it shows only as the screensaver. Open it in the editor to choose other pictures.",
+      "screensaverScreenGone": "The screen that was picked has been deleted, so the drifting clock shows instead.",
+      "screensaverScreenPerDisplay": "To rest on one of a display's own screens, pick it on that display's page: {names}.",
       "dimmedSectionHelp": "The screensaver shows only when the display dims by itself, after a few quiet minutes or at the dim time you set. Turning the brightness down from the remote just darkens the display.",
       "nothingDimsNote": "Nothing dims this display by itself right now, so the screensaver won't show until you turn on dimming above.",
       "legend": {
@@ -1537,7 +1699,6 @@
       "loadFailed": "Couldn't load your pictures and videos",
       "tryAgain": "Try again",
       "allFolders": "All pictures & videos",
-      "topLevel": "Top level (no folder)",
       "allKinds": "All kinds",
       "images": "Images",
       "videos": "Videos",
@@ -1607,7 +1768,7 @@
         "size": "File size",
         "notUsed": "Not used anywhere yet",
         "lastPictureHint": "The last picture a slideshow shows can't be deleted. Add another one to {folder} first.",
-        "lastPictureHintTop": "The last picture a slideshow shows can't be deleted. Add another one to the top level of the library first."
+        "lastPictureHintTop": "The last picture a slideshow shows can't be deleted. Add another one to the main folder first."
       },
       "unusedOnly": "Unused only",
       "storage": "Library uses {size}, {free} free on this hub",
@@ -1667,6 +1828,14 @@
       "description": "Pictures your family added. Use them for meals, chores, rewards, people, routines and screen icons.",
       "addPictures": "Add your own pictures",
       "searchWords": "emoji custom upload sticker photo picture icon"
+    },
+    "savedNotesPage": {
+      "description": "The notes and drawings your family keeps. Download them as pictures and a page you can print, and clear out old ones when you like.",
+      "keepDrawings": "Keep every drawing",
+      "download": "Download saved notes",
+      "clear": "Clear out older notes",
+      "searchWords": "keepsake drawing kids art doodle scrapbook archive memories",
+      "downloadWords": "export zip png print pictures photos"
     },
     "integrationsPage": {
       "description": "Keys and logins that unlock extra content: calendars, photos, traffic, news. They stay on this device. A Google sign-in with Home Screens' app renews through its sign-in helper, which keeps nothing.",
@@ -1849,7 +2018,7 @@
       "loading": "Loading network information…",
       "unavailable": {
         "heading": "Network",
-        "message": "Network settings are only available on the display device."
+        "message": "Home Screens can't change the network on this computer. Use the computer's own Wi-Fi and network settings instead."
       },
       "interfaces": {
         "heading": "Interfaces",
@@ -2012,7 +2181,11 @@
         "testButton": "Test connection",
         "testingButton": "Testing…"
       },
-      "description": "The Wi-Fi and network address this device uses."
+      "description": "The Wi-Fi and network address this device uses.",
+      "setElsewhere": {
+        "message": "Wi-Fi, the network address and the device name belong to the computer running Docker, so they are set there and not here.",
+        "address": "Displays reach Home Screens at the address of that computer, on the port you chose for the container."
+      }
     },
     "mealsPage": {
       "loading": "Loading meal settings…",
@@ -2098,7 +2271,8 @@
         "currentLabel": "You're on version {version}",
         "rcBuildBadge": "Release candidate",
         "betaBuildBadge": "Beta build",
-        "nightlyBuildBadge": "Test build"
+        "nightlyBuildBadge": "Test build",
+        "dockerBadge": "Docker"
       },
       "upgradeInProgress": {
         "title": "An update is running",
@@ -2120,10 +2294,15 @@
         "stepMissingTitle": "v{next} needs another update first",
         "stepMissingLine": "v{next} needs v{version} installed first, and that version could not be found. Check back later.",
         "blockedDowngradeTitle": "Can't switch to v{version}",
-        "blockedDowngradeLine": "Going back to v{version} would leave settings that version can't read."
+        "blockedDowngradeLine": "Going back to v{version} would leave settings that version can't read.",
+        "failedBeforeTitle": "v{version} did not work here",
+        "failedBeforeLine": "This display tried v{version} before and had to go back. Keep using this version and install the next update when it comes out.",
+        "tryAgainButton": "Try it again anyway"
       },
       "failedUpdate": {
         "line": "The update to {tag} did not start, so this display went back to v{version}.",
+        "lineEarlierVersion": "The update to {tag} did not start, so this display went back to the version it had before.",
+        "couldNotRead": "The update to {tag} started but could not read some of what you have saved, so this display went back to v{version}. Nothing was lost. Keep using this version and install the next update when it comes out.",
         "dismiss": "Got it"
       },
       "restartNeeded": {
@@ -2173,7 +2352,8 @@
           "installed": "{when}. Installed {tag}.",
           "upToDate": "{when}. Already up to date.",
           "didNotStart": "{when}. {tag} did not start, so this display went back to v{version}. It won't try {tag} again.",
-          "failedBefore": "{when}. Skipped {tag}, which did not start last time.",
+          "couldNotRead": "{when}. {tag} could not read some of what you have saved, so this display went back to v{version}. Nothing was lost. It won't try {tag} again, and it will install the next update as usual.",
+          "failedBefore": "{when}. Skipped {tag}, which did not work here last time.",
           "needsPassword": "{when}. Couldn't update: this device needs its password entered once. Install the update from the box above to enter it.",
           "failed": "{when}. Couldn't install {tag}. Install it from the box above to try again and see what went wrong.",
           "unreachable": "{when}. Couldn't reach the update server. It will try again tomorrow.",
@@ -2207,7 +2387,6 @@
         "help": "Go back to the version you were on before. To undo a settings change instead, restore a snapshot from the Backups & data page.",
         "showAll": "Show all {count} versions",
         "olderWarning": "Older versions may not understand your current settings.",
-        "needsFirst": "Needs v{version} first",
         "cannotRead": "Can't read your current settings"
       },
       "upgradeDialog": {
@@ -2237,18 +2416,28 @@
         "heading": "If something seems stuck",
         "restartService": "Restart Home Screens",
         "rebootSystem": "Restart the whole device",
-        "help": "Restarting Home Screens reloads the app and takes a few seconds. Restarting the device takes a minute or two."
+        "help": "Restarting Home Screens reloads the app and takes a few seconds. Restarting the device takes a minute or two.",
+        "dockerHelp": "Home Screens stops and Docker starts it again, which takes a few seconds. This needs the container set to restart by itself (restart: unless-stopped, as in the example file). To restart the whole computer, do it on the computer running Docker."
       },
       "powerStatus": {
         "restartScheduled": "Home Screens is restarting. This page reloads in a moment…",
         "rebootScheduled": "The device is restarting. The wall comes back in a minute or two…",
-        "processing": "Working…"
+        "processing": "Working…",
+        "back": "Home Screens is back.",
+        "notBackTitle": "Home Screens has not come back yet",
+        "notBackLine": "Docker may not be set to start it again. Start the container from the computer running Docker."
       },
-      "description": "Keep Home Screens up to date, and go back if an update causes trouble."
+      "description": "Keep Home Screens up to date, and go back if an update causes trouble.",
+      "updateElsewhere": {
+        "title": "Version {version} is ready",
+        "howLink": "How to update in Docker",
+        "whatsNew": "What's new"
+      }
     },
     "profilesPage": {
       "heading": "Profiles",
-      "description": "Profiles control which screens are shown on the display and in what order. Create different layouts for morning, evening, weekends, etc. When no profile is active, all screens rotate in the default tab order.",
+      "description": "Profiles swap whole sets of screens. To show one screen only on some days or hours, click an empty spot on that screen in the editor and use Schedule. When no profile is active, all screens rotate in tab order.",
+      "openEditor": "Open the editor",
       "displayPicker": {
         "label": "Editing profiles for",
         "optionLabel": "{name} ({id})",
@@ -2342,7 +2531,7 @@
       }
     },
     "sharedStatePage": {
-      "heading": "Shared state",
+      "heading": "Live values",
       "description": "Every value this display publishes for conditions, rules, and text placeholders, plus anything referenced that never arrives.",
       "intro": {
         "heading": "How this works",
@@ -2480,6 +2669,7 @@
         "lockedOutHintPart1": "If you do get locked out, edit ",
         "lockedOutHintCode": "data/auth.json",
         "lockedOutHintPart2": " on the device to turn this off.",
+        "lockedOutHintPart2Docker": " on the computer running Docker to turn this off.",
         "ipv4Warning": {
           "strong": "Addresses with colons won't match.",
           "part1": " This list only understands addresses like 192.168.1.20. A device that reports ",
@@ -2491,6 +2681,16 @@
         "trustedNetworksWarning": {
           "strong": "Check \"Your IP\" above.",
           "part1": " Home Screens works out where a request came from using the network connection itself, not anything the caller sends, so a phone cannot talk its way onto this list. Something that relays traffic on the way in, like a router forwarding a port or a proxy, does hide the real device: every request then arrives with that one address, and this list matches everyone or no one. If \"Your IP\" reads the same on your phone as it does here, that is what is happening."
+        },
+        "callersLookAlike": {
+          "title": "Every device looks like the same address",
+          "message": "Docker is passing every visitor on as {address}, so Home Screens cannot tell one device from another. A list here would let everyone in or keep everyone out. To use these limits, run the container on the host's own network or put a proxy in front and name it in HS_TRUSTED_PROXIES."
+        },
+        "dockerCheck": "Check that this really is your device's address. Some Docker setups pass every visitor on as the same address, and then these limits cannot tell one device from another.",
+        "remoteAccessConfirm": {
+          "title": "Turn remote access off?",
+          "body": "“{switchName}” and remote access can't both be on. Saving this closes your family's address until you turn remote access back on. Your link and your subscription are kept.",
+          "confirm": "Save and close the address"
         }
       },
       "modal": {
@@ -2515,7 +2715,13 @@
           "other": "Your displays stay let in."
         },
         "wallsOff": "A display that is switched off right now will ask to be let in when it comes back.",
-        "wallsSeeList": "See the list"
+        "wallsSeeList": "See the list",
+        "remoteAccess": {
+          "short": "Remote access needs a password of {min} characters or more, and this one is shorter. It works at home, but saving it closes your family's address until you pick a longer one and turn remote access back on.",
+          "common": "This password is one that lots of people use, so it isn't safe for remote access. It works at home, but saving it closes your family's address until you pick a different one and turn remote access back on.",
+          "remove": "Remote access can't be on without a password. Removing it closes your family's address until you set a new password and turn remote access back on.",
+          "confirmRemove": "Remove and close the address"
+        }
       },
       "errors": {
         "passwordsDoNotMatch": "Passwords do not match",
@@ -2537,7 +2743,323 @@
         "descriptionNoPassword": "The display key, for Home Assistant, shortcuts and bookmark links."
       },
       "grownUpPointerPrefix": "Want the wall to ask before kids spend tickets? That is the ",
-      "grownUpPointerSuffix": " on the Family page."
+      "grownUpPointerSuffix": " on the Family page.",
+      "forgotPasswordHintDocker": "Forgot the password? On the computer running Docker, in the folder with your compose file, run: {command}"
+    },
+    "remoteAccessPage": {
+      "description": "Open the editor and the family remote when you are away from home.",
+      "loadFailed": "Couldn't check remote access. Reload the page to try again.",
+      "needsAttention": "Remote access needs a look",
+      "homeOnly": "Linking can only be started at home, on your own Wi-Fi.",
+      "actions": {
+        "openSecurity": "Open Security",
+        "openUpdates": "Update Home Screens",
+        "newCode": "Make a new code",
+        "tryAgain": "Try again"
+      },
+      "lead": {
+        "off": {
+          "title": "Remote access is off",
+          "body": "The editor and the family remote open only on your home Wi-Fi.",
+          "paused": "Your address is closed until you turn remote access back on. It is still yours."
+        },
+        "blocked": {
+          "title": "Remote access can't be set up yet",
+          "noPassword": "Home Screens has no password.",
+          "shortPassword": "Your password is too short for it.",
+          "commonPassword": "Your password is one that lots of people use.",
+          "unknownPassword": "Home Screens has not seen your password yet.",
+          "onlyAllowedNetworks": "“{switchName}” is on."
+        },
+        "linking": {
+          "title": "Linking to your account",
+          "body": "Finish on the website. This page moves on by itself when you do."
+        },
+        "linked": {
+          "title": "Linked to your account",
+          "chooseAddress": "One thing is left to do on the website: choosing your family's address.",
+          "ready": "Your account and your family's address are ready."
+        },
+        "unreachable": {
+          "title": "Linked, but the remote access service can't be reached right now",
+          "body": "Home Screens is trying again by itself."
+        },
+        "ended": {
+          "title": "Remote access has stopped",
+          "body": "Your subscription has ended."
+        },
+        "cannotRun": {
+          "title": "Remote access can't run on this computer",
+          "body": "The remote access helper has no version for the computer Home Screens is running on, so there is nothing to set up here."
+        },
+        "settingUp": {
+          "title": "Setting up remote access…",
+          "body": "This takes about a minute. You can leave this page and it carries on."
+        },
+        "failed": {
+          "title": "Remote access isn't on yet",
+          "body": "Setting up stopped part way. Nothing at home has changed, and you are still linked."
+        },
+        "on": {
+          "title": "Remote access is on",
+          "body": "Your family can open the editor and the family remote from anywhere, after signing in.",
+          "notConnectedTitle": "Remote access is on, but your address can't be reached right now",
+          "pausedTitle": "Remote access is on, but signing in from outside is paused",
+          "pausedBody": "It starts again at {time}. Signing in at home still works."
+        },
+        "stopped": {
+          "password": "Home Screens closed your address because its password is no longer strong enough for outside.",
+          "networks": "“{switchName}” was switched on, and the two can't be on together.",
+          "subscription": "Home Screens closed your address when the subscription ended.",
+          "closedByService": "Your address was closed from your account on the website.",
+          "badRouting": "Home Screens closed your address to keep your home safe.",
+          "sorted": "Home Screens closed your address a while ago. What was in the way has been put right."
+        }
+      },
+      "notices": {
+        "noPassword": {
+          "title": "Set a password first",
+          "body": "From outside your home, the password is the only lock on the door. Without one, anybody who found your address could open the editor. It needs {min} characters or more."
+        },
+        "shortPassword": {
+          "title": "Pick a longer password",
+          "body": "From outside your home, the password is the only lock on the door, so it needs {min} characters or more. Three or four words in a row work well and are easy to remember. Your password keeps working at home until you change it."
+        },
+        "commonPassword": {
+          "title": "Pick a password that is yours alone",
+          "body": "Yours is on the list of passwords that lots of people use, and those are the first ones a stranger tries. Pick a different one with {min} characters or more. Your password keeps working at home until you change it."
+        },
+        "unknownPassword": {
+          "title": "Sign out and sign in again once",
+          "body": "Your password was set before remote access came along, and Home Screens never keeps a copy it can read, so it does not know yet whether yours is long enough. It finds out the next time you sign in at home. Sign out, sign back in, and come back to this page."
+        },
+        "onlyAllowedNetworks": {
+          "title": "Turn off “{switchName}” first",
+          "body": "That switch turns away everything that isn't on your list of networks, and somebody away from home is never on it, so the two can't be on together. Turn it off in {place}, then come back."
+        },
+        "expired": {
+          "title": "That code ran out",
+          "body": "Nothing was linked. Make a new code and type the new one on the website; anything you already did there is kept."
+        },
+        "refused": {
+          "title": "Home Screens wasn't linked",
+          "body": "The website did not confirm this code. If that was you, make a new code and try again. If it was not, nothing has changed here."
+        },
+        "unlinkedElsewhere": {
+          "title": "This Home Screens is no longer linked",
+          "body": "It was unlinked from your account on the website, or another Home Screens took its place. Nothing at home has changed. To use remote access here again, link it again."
+        },
+        "serviceUnreachable": {
+          "title": "Can't reach the remote access service",
+          "body": "Home Screens could not reach the remote access service just now. Everything at home keeps working. This is nearly always the home internet: see whether other things in the house are online."
+        },
+        "helperTooOld": {
+          "title": "Update Home Screens to keep remote access",
+          "body": "Remote access needs a newer Home Screens than this one. Yours keeps working until {day}, then your address stops opening. Updating takes a few minutes.",
+          "bodyElsewhere": "Remote access needs a newer Home Screens than this one. Yours keeps working until {day}, then your address stops opening. Get the newest Home Screens on the computer that runs it, the same way it was installed."
+        },
+        "notConnected": {
+          "title": "Your address is not connected right now",
+          "body": "Home Screens tries again every few seconds and your address comes back by itself, with nothing to do here. Everything at home keeps working. This is nearly always the home internet: see whether other things in the house are online."
+        },
+        "signInPaused": {
+          "title": "Too many wrong passwords from outside",
+          "body": "The wrong password was typed {tries} times from outside in {minutes} minutes, so Home Screens has stopped taking passwords from outside until {time}. None of them got in. At home nothing changes: signing in works as usual, and anybody already signed in, at home or away, stays signed in. If you think someone is guessing, a longer password is the best answer."
+        },
+        "failed-unreachable": {
+          "title": "Couldn't reach the remote access service",
+          "body": "Home Screens could not reach it to get your address ready. Check that Home Screens is online, then try again."
+        },
+        "failed-tooMany": {
+          "title": "Too many tries in a row",
+          "body": "The remote access service asks for a rest after this many tries. Wait an hour, then try again."
+        },
+        "failed-download": {
+          "title": "Couldn't fetch the remote access helper",
+          "body": "The download stopped part way. Check that Home Screens is online, then try again."
+        },
+        "failed-notReal": {
+          "title": "The helper that arrived isn't the real one",
+          "body": "Home Screens threw it away without running it. Try again. If it keeps happening, leave remote access off and let us know."
+        },
+        "failed-storage": {
+          "title": "Couldn't keep the remote access helper",
+          "body": "Home Screens could not save a file it needs, most likely because its storage is full. Free some space, then try again."
+        },
+        "failed-doorTaken": {
+          "title": "Another program is in the way",
+          "body": "Something else on this computer is already using what remote access needs to let visitors in. Restarting the computer usually clears it. Then try again."
+        },
+        "failed-wontRun": {
+          "title": "The remote access helper won't start",
+          "body": "It stopped as soon as it started, several times in a row. Try again, and if it keeps happening, restart Home Screens first."
+        },
+        "failed-notConnected": {
+          "title": "The remote access helper couldn't connect",
+          "body": "It started but never got through to the remote access service. See whether other things in the house are online, then try again. Some networks, such as one at a school or a workplace, don't let it through."
+        },
+        "failed-notAnswering": {
+          "title": "Your address isn't answering from outside yet",
+          "body": "Home Screens kept trying for a few minutes. A new address can take a little while to start working everywhere, so wait a few minutes and try again."
+        },
+        "stopped-password": {
+          "title": "Remote access turned itself off",
+          "body": "The password was changed or removed, and from outside it is the only lock on the door. Your address, your link and your subscription are all kept. Turn remote access back on below."
+        },
+        "stopped-networks": {
+          "title": "Remote access was turned off by “{switchName}”",
+          "body": "That switch is off again now, so you can turn remote access back on below. Your address and your link were kept."
+        },
+        "stopped-subscription": {
+          "title": "Remote access stopped when your subscription ended",
+          "body": "You have renewed, so Home Screens is opening your address again by itself. It takes about a minute, and your address is the same as before. If it is still closed after that, turn remote access back on below.",
+          "unknown": "Home Screens can't reach the remote access service right now, so it doesn't know whether your subscription is running again. It checks again by itself."
+        },
+        "stopped-closedByService": {
+          "title": "Your address was closed on the website",
+          "body": "It was closed from your account, not from here, and nothing at home has changed. Turn remote access back on below to open it again."
+        },
+        "stopped-badRouting": {
+          "title": "Remote access was closed to keep your home safe",
+          "body": "The remote access service tried to send visitors somewhere other than this Home Screens' front door for outside, so Home Screens closed your address straight away. Nothing at home has changed. Please let us know before you turn remote access back on."
+        }
+      },
+      "intro": {
+        "title": "Use Home Screens away from home",
+        "body": "Remote access gives your family its own web address that opens the editor and the family remote from anywhere. Home Screens stays at home, and so does everything your family keeps in it.",
+        "get": "Get remote access",
+        "haveAccount": "I already have an account",
+        "paidNote": "Remote access is a paid extra. Your account, the price and paying are all on the Home Screens website, which opens in a new tab. Home Screens at home never sees a card.",
+        "worksHeading": "Works from outside",
+        "works": {
+          "editor": "The editor and Settings",
+          "remote": "The family remote",
+          "remoteDetail": "Chores, lists, calendar, notes, meals, timers and photos",
+          "kids": "Kids' chores, once a grown-up has signed in",
+          "pictures": "Adding pictures up to 50 MB each"
+        },
+        "staysHeading": "Stays at home",
+        "stays": {
+          "walls": "Wall displays",
+          "wallsDetail": "A display can't be shown or added from outside",
+          "kids": "Kids' chores without signing in",
+          "big": "Pictures, videos and backups over 50 MB",
+          "slow": "Anything that takes longer than about two minutes",
+          "slowDetail": "Such as restoring a big backup"
+        },
+        "howLabel": "How it works.",
+        "howBody": "Home Screens keeps one line open to the remote access service, so nothing is opened on your router. What you do from outside passes through Cloudflare, the company that carries it, on its way to your home."
+      },
+      "code": {
+        "title": "Your one-time code",
+        "body": "The website asks for this code, so it knows which Home Screens is yours.",
+        "open": "Open the website",
+        "goodFor": {
+          "one": "Good for {count} more minute, and it works once.",
+          "other": "Good for {count} more minutes, and it works once."
+        },
+        "appearsAs": "This Home Screens will appear on the website as “{name}”.",
+        "waiting": "Waiting for you to finish on the website…",
+        "check": "On the website you sign in, then type this code or find it already filled in. Before you say yes there, check that it shows this same code and the name “{name}”.",
+        "cancelling": "Cancelling…"
+      },
+      "chooseAddress": {
+        "title": "Choose your family's address",
+        "body": "Your family's address is the one thing still to pick. You choose it on the website, and this page moves on by itself when you have.",
+        "button": "Choose your address on the website"
+      },
+      "ready": {
+        "title": "Your family's address",
+        "notOpenYet": "This address does not open yet.",
+        "takes": {
+          "fetched": "Turning remote access on fetches a small helper program, about 40 MB, and takes about a minute.",
+          "provided": "Turning remote access on takes about a minute."
+        },
+        "turnOn": "Turn on remote access"
+      },
+      "ended": {
+        "title": "Nothing at home has changed",
+        "body": "Your displays, your chores, your pictures and everything else your family keeps in Home Screens are exactly as they were. Only the address for getting in from outside is closed.",
+        "addressLabel": "Your address",
+        "closed": "closed",
+        "renewBody": "Renew on the website and the same address opens again within a minute, with nothing to set up here.",
+        "renew": "Renew on the website"
+      },
+      "remove": {
+        "title": "Stop and remove",
+        "body": "Takes remote access off this Home Screens.",
+        "button": "Stop and remove…",
+        "removing": "Removing…",
+        "confirmTitle": "Remove remote access from this Home Screens?",
+        "confirmBody": "Nothing at home changes, and nothing your family keeps in Home Screens is touched.",
+        "does": {
+          "fetched": "It closes your address, removes the remote access helper and unlinks this Home Screens from your account.",
+          "provided": "It closes your address, stops the remote access helper and unlinks this Home Screens from your account."
+        },
+        "keeps": "Your account, your subscription and your address are not touched, so you can link again here or on a new Home Screens.",
+        "confirmDoes": {
+          "fetched": "Your address closes straight away, the remote access helper is removed and this Home Screens is unlinked from your account.",
+          "provided": "Your address closes straight away, the remote access helper is stopped and this Home Screens is unlinked from your account."
+        },
+        "confirmSubscription": "Your subscription is not cancelled. To stop paying, go to your account on the website."
+      },
+      "steps": {
+        "title": "Setting up",
+        "setUp": {
+          "name": "Getting your address ready",
+          "done": "Your address is ready"
+        },
+        "fetch": {
+          "name": "Fetching the remote access helper",
+          "done": "Fetched the remote access helper",
+          "detail": "A small program that keeps the line to your address open. About 40 MB."
+        },
+        "check": {
+          "name": "Checking it is the real one",
+          "done": "Checked it is the real one"
+        },
+        "start": {
+          "name": "Starting the remote access helper",
+          "done": "Started the remote access helper"
+        },
+        "try": {
+          "name": "Trying your address from outside",
+          "done": "Your address answers from outside",
+          "detail": "A new address can take a minute or two to start working."
+        },
+        "retrying": "That didn't work just now. Home Screens keeps trying by itself, so there is nothing to do here."
+      },
+      "address": {
+        "open": "Open",
+        "remoteLabel": "Family remote:",
+        "sameEverywhere": "The same address works at home and away, so it is the one to save on a phone.",
+        "copy": "Copy"
+      },
+      "rows": {
+        "rightNowLabel": "Right now",
+        "connected": "Connected since {when}",
+        "tryingAgain": "Trying again… last connected {when}",
+        "connecting": "Trying to connect…",
+        "lastOpenedLabel": "Last opened from outside",
+        "notOpenedYet": "Not since Home Screens last started",
+        "subscriptionLabel": "Subscription",
+        "subscriptionActive": "Active",
+        "manage": "Manage on the website",
+        "subscriptionUnknown": "Can't check right now",
+        "signInPaused": "Signing in from outside is paused until {time}"
+      },
+      "away": {
+        "switch": "You are away from home right now, so this switch is locked. Remote access can only be turned off or on at home, on your own Wi-Fi, so the address you are using can't be closed from outside.",
+        "turnOn": "You are away from home right now, so this button is locked. Remote access can only be turned on at home, on your own Wi-Fi.",
+        "cancel": "You are away from home right now, so this button is locked. Setting up can only be stopped at home, on your own Wi-Fi.",
+        "remove": "You are away from home right now, so this button is locked. Remote access can only be removed at home, on your own Wi-Fi."
+      },
+      "switch": {
+        "label": "Remote access",
+        "on": "Turn it off to close your address for a while, when nobody needs it or while you look into something. Your address is kept and nothing at home changes.",
+        "off": "{address} opens again a few seconds after you turn this on. A phone that tried it while it was closed may need a minute or two more. Turning it off does not stop your subscription.",
+        "blocked": "This switch works again once the thing above is sorted out."
+      }
     },
     "shared": {
       "secretField": {
@@ -2589,7 +3111,7 @@
       "saveButton": "Save",
       "savedSuccess": "Saved successfully",
       "toggleTitle": "Plugin settings",
-      "toggleAriaLabel": "Plugin settings for {id}"
+      "toggleAriaLabel": "Plugin settings for {name}"
     },
     "pluginAuth": {
       "loading": "Checking connection…",
@@ -2621,6 +3143,10 @@
     },
     "pluginStorePanel": {
       "title": "Plugins",
+      "community": {
+        "label": "Community",
+        "tooltip": "Made by someone in the community. The Home Screens team has not verified it."
+      },
       "dismissErrorAriaLabel": "Dismiss error",
       "tabs": {
         "browse": "Browse",
@@ -2643,20 +3169,27 @@
         "empty": "No plugins installed",
         "externalBadge": "External",
         "checkUpdateTitle": "Check for update",
-        "checkUpdateAriaLabel": "Check for update to {id}",
+        "checkUpdateAriaLabel": "Check for update to {name}",
         "uploadNewerTitle": "Upload a newer file",
-        "uploadNewerAriaLabel": "Upload a newer file for {id}",
+        "uploadNewerAriaLabel": "Upload a newer file for {name}",
         "enableTitle": "Enable",
         "disableTitle": "Disable",
-        "enableAriaLabel": "Enable {id}",
-        "disableAriaLabel": "Disable {id}",
+        "enableAriaLabel": "Enable {name}",
+        "disableAriaLabel": "Disable {name}",
         "uninstallTitle": "Uninstall",
-        "uninstallAriaLabel": "Uninstall {id}",
+        "uninstallAriaLabel": "Uninstall {name}",
+        "wontStartExternal": "This version won't start. Install the version you had before again, or uninstall it.",
+        "wontStartMarketplace": "This version won't start. Look on the Updates tab for a newer one, or uninstall it.",
         "uninstallConfirm": {
           "title": "Uninstall {name}?",
           "message": "It comes off every screen that shows it. Its saved settings and sign-in are deleted too.",
           "confirmLabel": "Uninstall"
         }
+      },
+      "listUnreachable": {
+        "browse": "Couldn't reach the plugin list. Check that Home Screens is connected to the internet, then try again.",
+        "updates": "Couldn't check for updates, because the plugin list couldn't be reached. Check that Home Screens is connected to the internet, then try again.",
+        "retry": "Try again"
       },
       "awaiting": {
         "heading": "Plugins to install again",
@@ -2730,6 +3263,7 @@
       "hardwareTitle": "CPU & thermal",
       "sourceReporter": "Reporter",
       "sourceHub": "Hub (local)",
+      "sourceDockerComputer": "The Docker computer",
       "piModel": "Pi model",
       "unavailable": "Unavailable",
       "unknown": "Unknown",
@@ -2812,7 +3346,7 @@
       "viewport": "Viewport",
       "browser": "Browser",
       "notChromium": "Another browser",
-      "oldBrowserNote": "This screen's browser is old, so some things may look wrong. A TV's own browser can't be updated.",
+      "oldBrowserNote": "This display's browser is old, so some things may look wrong. A TV's own browser can't be updated.",
       "oldBrowserWhatToDo": "What to do",
       "lastSeen": "Last seen",
       "timeAgo": "{age} ago",
@@ -2827,7 +3361,12 @@
       "noBrowserStats": "Browser info comes from the display itself. No display is connected right now.",
       "noBrowserStatsForName": "Browser info comes from the display itself. {name} isn't connected right now.",
       "description": "How your displays and this device are doing right now.",
-      "lastSeenAway": "Last seen {age} ago, on {screen}. Check that the wall is switched on and on the home Wi-Fi."
+      "lastSeenAway": "Last seen {age} ago, on {screen}. Check that the wall is switched on and on the home Wi-Fi.",
+      "helpTitle": "Getting help",
+      "bundleDescription": "If someone helping you asks for a diagnostics bundle, this saves the logs and settings in one file you can send them. Passwords and keys are left out.",
+      "notHeardYet": "This display hasn't checked in yet. Check that the wall is switched on and showing Home Screens.",
+      "lastSeenAwayNoScreen": "Last seen {age} ago. Check that the wall is switched on and on the home Wi-Fi.",
+      "noScreensYet": "None yet"
     },
     "displaysIndex": {
       "breadcrumb": "Displays",
@@ -2836,19 +3375,25 @@
         "one": "{count} display in this home",
         "other": "{count} displays in this home"
       },
-      "emptyDescriptionPrefix": "Drive more than one display from this Pi (a kitchen touchscreen, a bedroom monitor, a living-room TV), each with its own layout, resolution, and rotation. This Pi becomes the hub (the one that runs Home Screens and serves every display); secondary displays can be cheap Pi Zeros running ",
-      "emptyDescriptionSuffix": ".",
+      "emptyLead": "Have another display in a different room? Add it here and give it its own screens. Your wall keeps everything it has now.",
       "populatedDescriptionPrefix": "Click a display to edit its own settings. Everything else uses the shared ",
       "populatedDescriptionSuffix": ".",
       "defaultsLink": "Defaults",
-      "refreshHeartbeatsTitle": "Refresh heartbeats",
+      "refreshHeartbeatsTitle": "Check which displays are on",
       "addDisplay": "Add display",
-      "emptyTitle": "This hub has one display so far",
-      "emptyParagraphPart1": "What you have now counts as one display, but it isn't listed here yet. Nothing changes until you add a display yourself. When you add your first one, what this Pi shows today becomes a display called ",
+      "emptyTitle": "Your home has one display so far",
+      "emptyParagraphPart1": "What you have now counts as one display, but it isn't listed here yet. Nothing changes until you add a display yourself. When you add another one, everything you have set up so far becomes a display called ",
       "emptyParagraphPart2": " and keeps running exactly as it does today.",
       "emptyBullet1Prefix": "Click ",
       "emptyBullet1Suffix": " above to add a new display. Give it a name, resolution, and rotation, then design its own layout in the editor.",
-      "emptyBullet2": "Or flash another Pi with {command}. Once it boots it will appear below as a {label}, and one click adds it.",
+      "otherPiSummary": "Setting up the other Raspberry Pi",
+      "otherPiHub": "The Pi you have now becomes the hub: it runs Home Screens and serves every display. The other Pi only has to show a page, so a small, cheap one is enough.",
+      "emptyBullet2": "Set up the other Pi with {command}. Once it boots it will appear below as a {label}, and one click adds it.",
+      "otherPiSummaryNoHubScreen": "Setting up a Raspberry Pi as a display",
+      "otherPiHubNoHubScreen": "The computer Home Screens runs on is the hub: it serves every display. A Raspberry Pi that shows a display only has to show a page, so a small, cheap one is enough.",
+      "emptyBullet2NoHubScreen": "Set up the Pi with {command}. Once it boots it will appear below as a {label}, and one click adds it.",
+      "emptyBullet2NoAddress": "Set up the other Pi with a command that shows up here once Home Screens knows its own address on your home network. Once the Pi boots it will appear below as a {label}, and one click adds it.",
+      "emptyBullet2NoAddressNoHubScreen": "Set up the Pi with a command that shows up here once Home Screens knows its own address on your home network. Once the Pi boots it will appear below as a {label}, and one click adds it.",
       "unadoptedLabel": "display waiting to be added",
       "unadoptedWaiting": {
         "one": "{count} display waiting to be added",
@@ -2904,7 +3449,21 @@
       "formErrorHeight": "Height must be between {min} and {max}. Check for a missing digit: most displays are 1080 or 1920 tall.",
       "softwareUpdateWaiting": "Update waiting",
       "softwareNeedsSetup": "Needs setup",
-      "mainDisplayName": "Main display"
+      "mainDisplayName": "Main display",
+      "oneWall": {
+        "title": "Only one display now?",
+        "body": "Settings is split into Defaults and Per display for homes with more than one display. With one display you don't need the split. The wall keeps showing what it shows now.",
+        "button": "Go back to one wall",
+        "confirmTitle": "Go back to one wall?",
+        "confirmScreens": {
+          "one": "Your {count} screen stays as it is.",
+          "other": "Your {count} screens stay as they are."
+        },
+        "confirmRest": "The wall keeps its size and rotation. Settings becomes one list again, with no Defaults and Per display.",
+        "confirmOwn": "Where {name} had its own setting, that one is kept.",
+        "confirmLater": "You can add a display again any time.",
+        "done": "This home has one wall again."
+      }
     },
     "header": {
       "backToEditor": "Editor",
@@ -2924,6 +3483,7 @@
     },
     "automationPage": {
       "description": "Profiles, rules, and live values for each display.",
+      "descriptionOneWall": "Profiles, rules and live values for your wall.",
       "displayPicker": {
         "label": "Editing automation for",
         "optionLabel": "{name} ({id})",
@@ -3037,7 +3597,10 @@
       "stateOnDisplay": "All on for this display",
       "stateOffDisplay": "All off for this display",
       "stateNone": "Nothing here takes touch yet",
-      "count": "{on} of {total} touch switches are on.",
+      "count": {
+        "one": "{count} of {total} touch switches is on.",
+        "other": "{count} of {total} touch switches are on."
+      },
       "newCardsOff": "New modules start with touch off.",
       "valueOn": "On",
       "valueOff": "Off",
@@ -3067,7 +3630,7 @@
       "totalOffOther": "{count} switches turn off.",
       "totalOnNone": "Every switch is already on.",
       "totalOffNone": "Every switch is already off.",
-      "onNote": "Adding calendar events from the wall still needs adding set up in {place}.",
+      "onNote": "Adding events from the wall also needs to be turned on in {place}.",
       "offNote": "A touch still wakes a sleeping display and closes an alert or a timer. Open buttons, the screen dots, and the {control}, {timer} and {web} modules keep taking taps.",
       "confirmOn": "Turn all on",
       "confirmOff": "Turn all off",
@@ -3086,9 +3649,18 @@
       "filterAll": "Every screen {count}",
       "noScreens": "No screens here.",
       "rowDisplay": "Whole display: swiping, pausing, adding events",
-      "rowCount": "{on} of {total} on",
-      "displayCountOne": "{on} of {total} on, 1 screen",
-      "displayCountOther": "{on} of {total} on, {screens} screens",
+      "rowCount": {
+        "one": "{count} of {total} on",
+        "other": "{count} of {total} on"
+      },
+      "displayCountOne": {
+        "one": "{count} of {total} on, 1 screen",
+        "other": "{count} of {total} on, 1 screen"
+      },
+      "displayCountOther": {
+        "one": "{count} of {total} on, {screens} screens",
+        "other": "{count} of {total} on, {screens} screens"
+      },
       "pairLabel": "Touch for {name}",
       "needs": "needs {name}",
       "openInEditor": "Open this screen in the editor"
@@ -3135,12 +3707,16 @@
       "unreachableTitle": "Can't reach {name}",
       "unreachableBody": "Check that it is switched on and that its address in {place} is right.",
       "openPlace": "Open {place}"
+    },
+    "hubScreenElsewhere": {
+      "heading": "Rotation and touch",
+      "message": "Turning the picture and lining up touch are set on the device that shows the display, since this hub has no screen plugged in."
     }
   },
   "backgroundPicker": {
     "missing": {
       "label": "Background image",
-      "note": "This picture isn't on this Pi anymore, so the screen shows the solid color instead. Pick another one or remove it.",
+      "note": "Home Screens doesn't have this picture anymore, so the screen shows the solid color instead. Pick another one or remove it.",
       "pickAnother": "Pick a picture",
       "useSolid": "Use the solid color"
     },
@@ -3238,7 +3814,6 @@
     "eveningSunsetHint": "Sunset needs your town in {place}. Without it, evening starts at 8 PM."
   },
   "imageBrowserModal": {
-    "allPhotos": "All pictures",
     "newFolderPlaceholder": "Folder name",
     "newFolderConfirm": "Add",
     "newFolderButton": "New folder",
@@ -3255,7 +3830,6 @@
     "videoCountSingular": "{count} video",
     "videoCountPlural": "{count} videos",
     "uploadVideosButton": "Upload videos",
-    "allVideos": "All videos",
     "titleFolder": "Pick a folder",
     "uploadMediaButton": "Upload"
   },
@@ -4078,12 +4652,7 @@
       "migrate": "Updating your settings",
       "deploy": "Installing",
       "setup-system": "Setting up the device",
-      "restart": "Restarting",
-      "cleanup": "Finishing",
-      "fetch": "Getting the update",
-      "checkout": "Switching versions",
-      "install": "Installing",
-      "build": "Getting it ready"
+      "restart": "Restarting"
     },
     "warning": {
       "installing": "Installing the update. Keep this page open and the device turned on.",
@@ -4120,7 +4689,16 @@
       "noStreamHelp": "Reload this page to see how it's going.",
       "startFailed": "The update didn't start",
       "startFailedHelp": "Try again in a moment. If it keeps happening, restart Home Screens first.",
-      "stoppedAt": "Stopped at “{step}”"
+      "stoppedAt": "Stopped at “{step}”",
+      "nothingChanged": "Nothing changed. Home Screens is still on v{version} and keeps working.",
+      "nothingChangedNoVersion": "Nothing changed. Home Screens keeps working as before.",
+      "lowSpace": "There isn't enough room for the update. It needs {need} MB and there are {free} MB free. Remove some pictures or videos in {place}, then try again.",
+      "offline": "Home Screens couldn't reach the internet to get the update. Check its connection, then try again.",
+      "missing": "The download for {tag} isn't there. Try again later, or pick another version.",
+      "download": "The download didn't finish. Try again in a few minutes.",
+      "checksum": "The download arrived damaged, so it wasn't installed. Try again in a few minutes.",
+      "cancelled": "You stopped the update.",
+      "details": "Details"
     }
   },
   "holidayPickerModal": {
@@ -4210,11 +4788,12 @@
     "settingsKept": "Your settings and saved keys are kept.",
     "sameVersion": "This file is the version you already have (v{version}). Updating swaps in this build.",
     "olderVersion": "This file is older (v{file}) than the one installed (v{installed}).",
-    "installedMessage": "{name} v{version} is installed. Add it to a screen from the module list."
+    "installedMessage": "{name} v{version} is installed. Add it to a screen from the module list.",
+    "backOnScreensMessage": "{name} v{version} is installed. Its cards are back on your screens."
   },
   "externalUpdateModal": {
-    "title": "Update {id}",
-    "dialogAriaLabel": "Update {id}",
+    "title": "Update {name}",
+    "dialogAriaLabel": "Update {name}",
     "currentVersionLabel": "Current version:",
     "tarballUrlLabel": "Download link",
     "tarballUrlHelpPart1": "Change the link to point at the new version, or put ",
@@ -4484,13 +5063,19 @@
       "scalePercent": "Scale ({percent}%)",
       "events": "Events",
       "holidaysButton": "Holidays…",
-      "backgroundImageHelp": "The nearest upcoming event's background image will be used as the page background.",
+      "pictureFullscreen": "Fill the whole screen",
+      "pictureFullscreenHelp": "On, the picture goes behind every module on this screen. Off, it stays behind this countdown only.",
+      "pictureOnEveryScreen": "This countdown shows on every screen, and each screen keeps its own background, so the picture stays behind the countdown.",
+      "pictureFillsAllYear": "This event repeats every year, so its picture can fill the screen all year. Turn on Only near the event so it fills the screen only just before the day.",
+      "pictureOnlyNear": "Only near the event",
+      "pictureOnlyNearHelp": "The picture fills the screen starting this many days before. Until then it stays behind this countdown.",
+      "pictureDaysBefore": "Days before",
+      "pictureDimming": "Picture dimming",
+      "pictureSlidersHelp": "These only apply while the picture is behind the countdown.",
       "holidayBadge": "Holiday",
       "namePlaceholder": "Name",
       "repeatYearly": "Repeat yearly",
       "holidayRecurringInfo": "Recurring yearly · {date}",
-      "clear": "Clear",
-      "setBackground": "Set background…",
       "removeEvent": "Remove this countdown"
     },
     "dad-joke": {
@@ -4656,6 +5241,7 @@
       "viewFamilyGrid": "Family grid (people by week)",
       "viewUpNext": "Up next",
       "viewFreeTime": "Free time",
+      "viewMultiWeek": "Multi-week grid",
       "viewRolling": "Rolling weeks",
       "rollingWeeks": "Weeks to show",
       "hourWindow": "Hours shown",
@@ -4763,7 +5349,7 @@
       "transitionZoom": "Zoom",
       "transitionNone": "None",
       "shuffleOrder": "Shuffle order",
-      "kenBurnsEffect": "Ken Burns Effect",
+      "kenBurnsEffect": "Slow zoom and pan",
       "showClockOverlay": "Show clock overlay",
       "clockBackground": "Clock background",
       "interactiveHint": "On a touch display, a tap shows back, pause and next, and which album the photo is from. A sideways swipe still changes screens.",
@@ -4936,7 +5522,6 @@
       "viewCompact": "Compact (today + tomorrow)",
       "viewList": "Full week list",
       "viewGrocery": "Grocery list",
-      
       "viewBoard": "Meal board (easy and effort)",
       "showEmoji": "Show pictures",
       "showPrepTime": "Show cooking time",
@@ -4964,7 +5549,8 @@
       "wallPlanHelp": "Anyone at the wall can put a recipe on the menu, for this week and next: a \"Put on the menu\" button on every recipe, and a plus on empty meals in the week views. Typed meals and new recipes stay on the phone.",
       "extrasList": "Other things to buy go on",
       "extrasListNone": "None (no add row)",
-      "extrasListHelp": "One of your lists. What is still on it shows at the end of the grocery list here and on the phone. Every grocery card shares it."
+      "extrasListHelp": "One of your lists. What is still on it shows at the end of the grocery list here and on the phone. Every grocery card shares it.",
+      "viewRecipes": "Recipe book"
     },
     "moon-phase": {
       "showIllumination": "Show illumination %",
@@ -5273,6 +5859,9 @@
       "groupingLeague": "Full league",
       "league": "League",
       "grouping": "Grouping",
+      "showOnly": "Show only",
+      "showOnlyHintDivision": "Tick none to show every division, one after another.",
+      "showOnlyHintConference": "Tick none to show every conference, one after another.",
       "favoriteTeamsHelp": "These teams stand out in the table.",
       "playoffCutoffLine": "Playoff cutoff line",
       "teamsToShow": "Teams to show (0 = all)",
@@ -5606,7 +6195,7 @@
       "sections": {
         "source": "Weather data",
         "look": "Look",
-        "show": "What shows",
+        "show": "Also show",
         "map": "Rain map",
         "cards": "Cards",
         "accent": "Accent color"
@@ -5730,10 +6319,20 @@
       "artRemove": "Remove"
     },
     "calendarGroups": {
-      "whatShows": "What shows",
+      "calendars": "Calendars",
       "eventRows": "Event rows",
       "look": "Look",
       "touch": "Touch",
+      "views": "Views",
+      "viewOnWall": "Button on the wall",
+      "viewsHint": "Pick which views get a button on the wall under Touch.",
+      "weeks": "Weeks",
+      "weeksUsedBy": "Used by {views}.",
+      "weeksSummaryNumbers": "week numbers",
+      "summaryOn": "On",
+      "summaryOff": "Off",
+      "viewButtonsOne": "1 view button",
+      "viewButtonsOther": "{count} view buttons",
       "advancedLooks": "Advanced looks",
       "ruleCountNone": "none",
       "ruleCountOne": "1 rule",
@@ -5945,6 +6544,64 @@
       "target-all": "All displays",
       "target-this": "This display",
       "sound": "Sound"
+    },
+    "system-health": {
+      "views": {
+        "gauge": "Gauge",
+        "compact": "Compact",
+        "tiles": "Tiles",
+        "chart": "Chart",
+        "displays": "Every display",
+        "thermometer": "Thermometer",
+        "list": "List",
+        "face": "Face",
+        "hours": "Hour by hour",
+        "number": "Big number"
+      },
+      "displaysHint": "Every display's temperature and how busy it is, the ones that need a look first. A display that can't share its readings, such as a smart TV's browser, is listed last.",
+      "faceHint": "One friendly face sums up every reading, the most serious first.",
+      "numberHint": "For big type on a plain wall, turn the background and border off in Style.",
+      "sections": {
+        "shows": "What it shows",
+        "details": "Details"
+      },
+      "computer": "Computer",
+      "computers": {
+        "self": "This display",
+        "hub": "Home Screens (the hub)"
+      },
+      "computerHintHub": "On {name}, that is the hub itself.",
+      "computerHintOwn": "On {name}, that is its own computer. For a smart TV, which can't share its readings, pick Home Screens.",
+      "reading": "Main reading",
+      "readings": {
+        "temperature": "Temperature",
+        "busy": "How busy",
+        "memory": "Memory",
+        "storage": "Storage",
+        "power": "Power",
+        "uptime": "Time on"
+      },
+      "alsoShow": "Also show",
+      "alsoShowHints": {
+        "gauge": "The gauge raises a notice under it when one of these needs a look.",
+        "compact": "Beside the main reading, as many as fit the card.",
+        "tiles": "A ring for each reading; power and time on go underneath.",
+        "list": "A row for each, in this order."
+      },
+      "temperatureUnit": "Temperature in",
+      "units": {
+        "auto": "Same as the weather ({unit})",
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      },
+      "trend": "Trend",
+      "trends": {
+        "6h": "6 hours",
+        "24h": "24 hours",
+        "off": "Off"
+      },
+      "onlyWhenAttention": "Only when something needs a look",
+      "onlyWhenAttentionHint": "Hidden while all is well. Shows up when the computer runs too hot, its power supply is too weak, or its memory or storage is nearly full."
     }
   },
   "modals": {
@@ -5965,6 +6622,8 @@
       "checkUnavailable": "Couldn't check the link right now",
       "homeNetwork": "Home network",
       "homeNetworkHint": "Lets the display read a calendar from a device on your home network, like a calendar server you run yourself.",
+      "myEmailPlaceholder": "Your email on this calendar (optional)",
+      "myEmailHint": "Used by \"Hide events you declined\": events this address said no to are left out.",
       "removeFeed": "Remove {name}",
       "removeConfirmMessage": "Its events stop showing. You can add the link again any time.",
       "removeConfirmButton": "Remove calendar"
@@ -5975,7 +6634,9 @@
       "scaleToFit": "Scale to fit",
       "scaleToFitDescription": "shrinks all modules proportionally so nothing is cut off.",
       "switchAnyway": "Switch anyway",
-      "switchAnywayDescription": "keeps modules at their current positions. You can reposition them manually."
+      "switchAnywayDescription": "keeps modules at their current positions. You can reposition them manually.",
+      "pickTemplate": "Pick a template for this shape",
+      "pickTemplateDescription": "Would you sooner start over? Switch, then choose a ready-made screen built for the new shape. Your current screens stay until you remove them."
     }
   },
   "viewSelect": {
@@ -5998,6 +6659,10 @@
   "templatePicker": {
     "title": "Templates",
     "loadFailed": "Couldn't load “{name}”. Try again.",
+    "needs": {
+      "traffic": "{module} needs a key from Google or TomTom",
+      "todoist": "{module} needs a key from your Todoist account"
+    },
     "categories": {
       "All": "All",
       "Dashboard": "Dashboard",
@@ -6010,7 +6675,8 @@
     "templates": {
       "family-dashboard": {
         "name": "Family Dashboard",
-        "description": "Clock, calendar, weather, today's chores, countdown, and greeting: a complete family hub."
+        "description": "Clock, calendar, weather, today's chores, countdown, and greeting: a complete family hub.",
+        "greetingName": "Family"
       },
       "weather-station": {
         "name": "Weather Station",
@@ -6034,7 +6700,8 @@
       },
       "productivity": {
         "name": "Productivity",
-        "description": "Todoist tasks, calendar, countdown timer, and year progress."
+        "description": "Todoist tasks, calendar, countdown timer, and year progress.",
+        "tasksTitle": "Tasks"
       },
       "morning-dashboard": {
         "name": "Morning Dashboard",
@@ -6042,7 +6709,8 @@
       },
       "kitchen-display": {
         "name": "Kitchen Display",
-        "description": "Meal planner, clock, calendar, garbage day, and sticky notes for the kitchen."
+        "description": "Meal planner, clock, calendar, garbage day, and sticky notes for the kitchen.",
+        "noteText": "Shopping list\n- Milk\n- Bread\n- Eggs"
       },
       "news-finance": {
         "name": "News & Finance",
@@ -6077,7 +6745,8 @@
   "updateAvailable": {
     "message": "Update available: v{version}",
     "updateButton": "Update now",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "seeHowButton": "See how"
   },
   "statusDot": {
     "configured": "Configured",
@@ -6197,6 +6866,16 @@
       "count": "Notes on the board",
       "important": "Important notes on the board",
       "pinned": "Pinned notes on the board"
+    },
+    "system": {
+      "temperature": "This computer's temperature",
+      "temperatureBand": "How warm this computer is",
+      "busy": "How busy this computer is",
+      "memoryUsed": "Memory used on this computer",
+      "storageFree": "Storage free on this computer",
+      "powerOk": "This computer's power supply is fine",
+      "attention": "This computer needs a look",
+      "uptimeDays": "Days this computer has been on"
     }
   },
   "phoneSurfaces": {
@@ -6240,6 +6919,13 @@
       "lede": "Scan with a phone camera, or type the address in. Works on any phone or tablet on your home Wi-Fi.",
       "passwordHint": "You can ask for a password in {place}.",
       "copyLink": "Copy link"
+    },
+    "addressUnknown": {
+      "title": "Phones can't open these links yet",
+      "body": "The editor is open at {address}, an address only this computer can use, and Home Screens can't tell which address your phone would use instead. Open the editor at that address, or set HS_PUBLIC_URL in your compose file to it (for example http://192.168.1.20:3000).",
+      "codes": "The codes to scan show up here once Home Screens knows that address.",
+      "displayTitle": "The display can't use this address",
+      "displayBody": "The editor is open at {address}, an address only this computer can use, and Home Screens can't tell which address the display would use instead. Open the editor at that address, or set HS_PUBLIC_URL in your compose file to it (for example http://192.168.1.20:3000), and the command to run shows up here."
     }
   },
   "firstRun": {
@@ -6352,7 +7038,8 @@
     },
     "icloud": {
       "albumLink": "Album link",
-      "albumHelp": "On your iPhone, open the album, turn on Public Website, then paste the link here.",
+      "albumHelp": "On your iPhone, open the album, turn on Public Website, then paste the link here. If the album was upgraded on iOS 27, its old link stops getting new photos, so paste the new one.",
+      "nothingNewSince": "Nothing has been added to this album since {date}. If it was upgraded on iOS 27, paste its new link.",
       "noItemsFound": "Nothing found yet. Check the link and make sure the album's Public Website is turned on.",
       "photoLinkDetected": "This is a photo link, not a Shared Album link. Photo links stop working after about a month, so we save copies into your library and show those instead.",
       "photoLinkAction": "Save to library",
@@ -6415,6 +7102,7 @@
         "other": "{count} photos"
       },
       "empty": "No photos in this folder yet",
+      "addPhotos": "Add photos",
       "onlyVideos": "This folder only has videos. A background needs a still picture."
     },
     "unsplash": {

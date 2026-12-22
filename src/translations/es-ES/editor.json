@@ -5534,7 +5534,6 @@
       "viewCompact": "Compacto (hoy + mañana)",
       "viewList": "Lista semanal completa",
       "viewGrocery": "Lista de la compra",
-      
       "viewBoard": "Tablero de comidas (Fácil y Con esfuerzo)",
       "showEmoji": "Mostrar imágenes",
       "showPrepTime": "Mostrar tiempo total",
@@ -5562,7 +5561,8 @@
       "wallPlanHelp": "Cualquiera puede poner una receta en el menú desde el monitor, para esta semana y la que viene: un botón «Poner en el menú» en cada receta y un signo más en las comidas vacías de las vistas de la semana. Escribir una comida o crear una receta nueva se sigue haciendo desde el móvil.",
       "extrasList": "Las demás compras van a",
       "extrasListNone": "Ninguna (sin fila «Añadir»)",
-      "extrasListHelp": "Una de vuestras listas. Lo que queda en ella sale al final de la lista de la compra, aquí y en el móvil. Todas las tarjetas de compra la comparten."
+      "extrasListHelp": "Una de vuestras listas. Lo que queda en ella sale al final de la lista de la compra, aquí y en el móvil. Todas las tarjetas de compra la comparten.",
+      "viewRecipes": "Recetario"
     },
     "moon-phase": {
       "showIllumination": "Mostrar % de iluminación",

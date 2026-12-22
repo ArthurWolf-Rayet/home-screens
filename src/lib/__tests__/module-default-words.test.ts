@@ -27,7 +27,7 @@ describe('a module added in the household language', () => {
   it('starts with German words on a German hub', () => {
     const de = translator('de-DE');
     expect(add('greeting', de).name).toBe('Freund');
-    expect(add('garbage-day', de).customLabel).toBe('Gartenabfall');
+    expect((add('garbage-day', de).bins as Array<{ name: string }>)[0].name).toBe('Abfuhrtag');
     expect(add('sticky-note', de).content).toBe('Schreib hier etwas');
     expect(add('text', de).content).toBe('Hallo, Welt!');
   });
@@ -67,6 +67,7 @@ const NOT_WORDS: Record<string, string> = {
   'qr-code.authType': 'the Wi-Fi security type a phone reads from the code',
   'iframe.sandbox': 'browser sandbox flags',
   'todoist.title': 'the product name, Todoist',
+  'garbage-day.bins': 'each new bin is named from configSections.garbage-day.defaultBinName',
 };
 
 function wordsIn(value: unknown, path: string, out: string[]): void {

@@ -6,7 +6,10 @@
     "description": "Kitchen command center with clock, calendar, weekly meal planner, garbage schedule, and shopping list",
     "exportedAt": "2026-01-01T00:00:00.000Z",
     "configVersion": 17,
-    "sourceDisplay": { "width": 1080, "height": 1920 },
+    "sourceDisplay": {
+      "width": 1080,
+      "height": 1920
+    },
     "screenCount": 1,
     "moduleCount": 5
   },
@@ -24,8 +27,14 @@
         {
           "id": "tpl-kitchen-m1",
           "type": "clock",
-          "position": { "x": 20, "y": 20 },
-          "size": { "w": 510, "h": 280 },
+          "position": {
+            "x": 20,
+            "y": 20
+          },
+          "size": {
+            "w": 510,
+            "h": 280
+          },
           "zIndex": 1,
           "config": {
             "view": "digital",
@@ -57,8 +66,14 @@
         {
           "id": "tpl-kitchen-m2",
           "type": "calendar",
-          "position": { "x": 550, "y": 20 },
-          "size": { "w": 510, "h": 280 },
+          "position": {
+            "x": 550,
+            "y": 20
+          },
+          "size": {
+            "w": 510,
+            "h": 280
+          },
           "zIndex": 1,
           "config": {
             "viewMode": "month",
@@ -82,8 +97,14 @@
         {
           "id": "tpl-kitchen-m3",
           "type": "meal-planner",
-          "position": { "x": 20, "y": 320 },
-          "size": { "w": 1040, "h": 880 },
+          "position": {
+            "x": 20,
+            "y": 320
+          },
+          "size": {
+            "w": 1040,
+            "h": 880
+          },
           "zIndex": 1,
           "config": {
             "view": "week",
@@ -106,23 +127,37 @@
         {
           "id": "tpl-kitchen-m4",
           "type": "garbage-day",
-          "position": { "x": 20, "y": 1220 },
-          "size": { "w": 510, "h": 680 },
+          "position": {
+            "x": 20,
+            "y": 1220
+          },
+          "size": {
+            "w": 510,
+            "h": 680
+          },
           "zIndex": 1,
           "config": {
-            "trashDay": 2,
-            "trashFrequency": "weekly",
-            "trashStartDate": "2026-01-06",
-            "trashColor": "#6b7280",
-            "recyclingDay": 2,
-            "recyclingFrequency": "biweekly",
-            "recyclingStartDate": "2026-01-06",
-            "recyclingColor": "#22c55e",
-            "customDay": -1,
-            "customFrequency": "weekly",
-            "customStartDate": "2026-01-06",
-            "customColor": "#3b82f6",
-            "customLabel": "Yard Waste",
+            "bins": [
+              {
+                "id": "bin-1",
+                "name": "Trash",
+                "day": 2,
+                "frequency": "weekly",
+                "startDate": "2026-01-06",
+                "color": "#6b7280",
+                "icon": "bin"
+              },
+              {
+                "id": "bin-2",
+                "name": "Recycling",
+                "day": 2,
+                "frequency": "biweekly",
+                "startDate": "2026-01-06",
+                "color": "#22c55e",
+                "icon": "recycle"
+              }
+            ],
+            "hideWhenNotDue": false,
             "highlightMode": "day-before"
           },
           "style": {
@@ -139,8 +174,14 @@
         {
           "id": "tpl-kitchen-m5",
           "type": "sticky-note",
-          "position": { "x": 550, "y": 1220 },
-          "size": { "w": 510, "h": 680 },
+          "position": {
+            "x": 550,
+            "y": 1220
+          },
+          "size": {
+            "w": 510,
+            "h": 680
+          },
           "zIndex": 1,
           "config": {
             "content": "Shopping List\n- Milk\n- Bread\n- Eggs",

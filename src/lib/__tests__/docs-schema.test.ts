@@ -92,7 +92,7 @@ describe('docs schema', () => {
     // The page's one whole-config example is hand-written, so a retired
     // field stays in it until someone notices.
     const page = fs.readFileSync(CONFIGURATION_PAGE, 'utf8');
-    const block = [...page.matchAll(/```json\n([\s\S]*?)\n```/g)]
+    const block = [...page.matchAll(/```json\r?\n([\s\S]*?)\r?\n```/g)]
       .map((match) => match[1])
       .find((text) => text.includes('"screens"'));
     expect(block, 'the full example config').toBeDefined();

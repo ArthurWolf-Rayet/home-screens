@@ -288,7 +288,8 @@
       "week": "Settimana",
       "plan": "Piano",
       "library": "Libreria",
-      "grocery": "Spesa"
+      "grocery": "Spesa",
+      "board": "Bacheca dell'impegno"
     },
     "weekNav": {
       "prevAriaLabel": "Settimana precedente",
@@ -431,7 +432,9 @@
     "notesLabel": "Note",
     "notesPlaceholder": "Qualche nota su questo pasto…",
     "favoriteOn": "Tra i preferiti",
-    "favoriteOff": "Aggiungi ai preferiti"
+    "favoriteOff": "Aggiungi ai preferiti",
+    "descriptionLabel": "Cosa contiene",
+    "descriptionPlaceholder": "es. Pollo, riso, piselli"
   },
   "mealsPlan": {
     "actions": {
@@ -1709,5 +1712,20 @@
         "other": "{count} disegni non sono stati trovati e sono rimasti fuori."
       }
     }
+  },
+  "mealsBoard": {
+    "chosenHeading": "Pasti di oggi",
+    "choosingFor": "Scelta per {slot}",
+    "takenOut": "Tirato fuori",
+    "useBy": "Da usare entro",
+    "useByAria": "Da usare entro per {meal}",
+    "mealieUnavailable": "La bacheca dei pasti funziona con il piano di Home Screens. Torna dal piano Mealie nelle impostazioni dei pasti per usarla.",
+    "pickTimePrompt": "A che ora mangerete {meal} ({slot})?",
+    "pickTimeAria": "Orario del pasto",
+    "pickTimeButton": "Scegli per le {time}",
+    "cancel": "Annulla",
+    "listHeading": "Il piano della settimana per impegno",
+    "aimsHeading": "Obiettivi settimanali",
+    "aimAria": "Obiettivo per {list}"
   }
 }

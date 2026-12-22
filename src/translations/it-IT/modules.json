@@ -130,7 +130,8 @@
     "frequency": {
       "weekly": "{day}",
       "biweekly": "{day}, ogni due settimane"
-    }
+    },
+    "defaultBinName": "Giorno del ritiro"
   },
   "calendar": {
     "allDay": "Tutto il giorno",
@@ -900,6 +901,62 @@
         "planAria": "Pianifica: {when}",
         "noneTitle": "Ancora nessuna ricetta da pianificare",
         "noneHint": "Aggiungi dal telefono un pasto con ingredienti o note, e compare qui."
+      }
+    },
+    "board": {
+      "fixed": "Nel piano",
+      "nothingChosen": "Ancora nulla scelto",
+      "choose": "Scegli",
+      "chooseMealAria": "Scegli {meal} per {slot}",
+      "change": "Cambia",
+      "cooked": "Manda un ringraziamento allo chef",
+      "thanksTitle": "Chi ringrazia lo chef?",
+      "thanksFor": "Grazie per {meal}",
+      "thanked": "{member} ha ringraziato per {meal}",
+      "thanksLoading": "Caricamento della famiglia…",
+      "thanksFailed": "Impossibile caricare la famiglia. Riprova.",
+      "thanksNoMembers": "Aggiungi la famiglia in {place} per dire grazie.",
+      "confirm": "Conferma",
+      "confirmed": "Confermato",
+      "planned": "{count} in programma",
+      "setTime": "Imposta un orario",
+      "useFirst": "Usa prima",
+      "useBy": "Da usare entro {day}",
+      "effort": {
+        "easy": "Facile",
+        "effort": "Impegnativo"
+      },
+      "count": "{count} rimasti",
+      "countOfAim": "{count} di {aim} rimasti",
+      "listEmpty": "Nessun pasto in questa lista",
+      "noMeals": "Ancora nessun pasto salvato. Aggiungi pasti in Pasti sul telefono.",
+      "suggested": "Suggerito",
+      "suggest": {
+        "useFirst": "Usa oggi: scegli prima un pasto segnato Usa prima.",
+        "aim": "Scegli da {list} oggi: ha più pasti rimasti per il suo obiettivo.",
+        "turn": "Scegli da {list} oggi: l'ultima volta hai scelto dall'altra lista."
+      },
+      "chooser": {
+        "title": "Cosa mangiamo?",
+        "timeTitle": "Orario per {slot}",
+        "askTime": "A che ora mangiate {slot}? Lo scongelamento richiede l'orario.",
+        "timeLabel": "Orario del pasto",
+        "useTime": "Scegli per le {time}",
+        "late": "Lo scongelamento richiede troppo tempo per questo pasto. Puoi comunque sceglierlo.",
+        "lateWithTime": "Troppo tardi per scongelare per le {time}. Puoi comunque sceglierlo.",
+        "chooseAnyway": "Scegli comunque",
+        "saveTime": "Salva orario"
+      },
+      "problem": {
+        "failed": "Salvataggio non riuscito. Riprova."
+      },
+      "thaw": {
+        "done": "{name} tirato fuori",
+        "noTime": "Imposta un orario per sapere quando tirare fuori {name}",
+        "late": "Troppo tardi per scongelare {name} per le {time}",
+        "dayBefore": "Tira fuori {name} il giorno prima, entro le {time}",
+        "takeOut": "Tira fuori {name} entro le {time}",
+        "tick": "Tirato fuori: {name}"
       }
     }
   },

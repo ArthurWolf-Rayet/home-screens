@@ -205,12 +205,14 @@
       "lookNone": "Ingen utseender passer",
       "lookWaiting": "Utseender venter på {key}",
       "lookWaitingNoKey": "Utseender venter på en verdi",
-      "lookUnnamed": "Utseende {n}"
+      "lookUnnamed": "Utseende {n}",
+      "notDue": "Skjult til tømmedagen"
     },
     "lookShowingTitle": "Utseendet «{name}» endrer denne modulen akkurat nå.",
     "looksShowingTitle": "Utseendene {name} endrer denne modulen akkurat nå.",
     "lookNoneTitle": "Denne modulen har utseender, men ingen av dem passer akkurat nå.",
-    "lookWaitingTitle": "Et utseende venter på en verdi som ikke er sendt ut ennå."
+    "lookWaitingTitle": "Et utseende venter på en verdi som ikke er sendt ut ennå.",
+    "notDueTitle": "Dette kortet er skjult på skjermen fordi ingen søppeldunk tømmes i dag eller i morgen."
   },
   "displaySwitcher": {
     "title": "Hvilket display redigerer du? (Overstyringer av innstillinger ligger under {place}.)",
@@ -5369,7 +5371,22 @@
       "iconColor": "Ikonfarge",
       "customCategoryName": "Navn på egen kategori",
       "defaultCustomLabel": "Hageavfall",
-      "highlightWhen": "Uthev når"
+      "highlightWhen": "Uthev når",
+      "binHeading": "Dunk {n}",
+      "binName": "Navn på dunk",
+      "defaultBinName": "Tømmedag",
+      "addBin": "Legg til tømmedag",
+      "removeBin": "Fjern dunk",
+      "maxBins": "Du kan legge til opptil {max} tømmedager.",
+      "maxBinsReached": "Du har {max} tømmedager, det meste som er tillatt.",
+      "collectionDay": "Tømmedag",
+      "dayNotSet": "Ikke satt",
+      "icon": "Ikon",
+      "iconBin": "Søppeldunk",
+      "iconRecycle": "Gjenvinning",
+      "iconLeaf": "Blad",
+      "hideWhenNotDue": "Vis bare når en dunk skal tømmes",
+      "hideWhenNotDueHelp": "Skjul dette kortet på skjermen med mindre en dunk tømmes i dag eller i morgen."
     },
     "greeting": {
       "name": "Navn",
@@ -5532,7 +5549,8 @@
       "wallPlanHelp": "Alle som står ved veggen, kan sette en oppskrift på menyen, for denne uken og den neste: en knapp med «Sett på menyen» på hver oppskrift og et pluss på tomme måltider i ukevisningene. Måltider som skrives inn, og nye oppskrifter hører fortsatt til på telefonen.",
       "extrasList": "Andre ting å kjøpe havner på",
       "extrasListNone": "Ingen (ingen rad for å legge til)",
-      "extrasListHelp": "En av listene dine. Det som fortsatt står på den, vises nederst på handlelisten her og på telefonen. Alle handlelistekort deler den."
+      "extrasListHelp": "En av listene dine. Det som fortsatt står på den, vises nederst på handlelisten her og på telefonen. Alle handlelistekort deler den.",
+      "viewBoard": "Måltidstavle (enkel og krevende)"
     },
     "moon-phase": {
       "showIllumination": "Vis belysning i %",

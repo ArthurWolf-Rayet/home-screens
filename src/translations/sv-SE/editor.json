@@ -205,12 +205,14 @@
       "lookNone": "Inget utseende passar",
       "lookWaiting": "Utseenden väntar på {key}",
       "lookWaitingNoKey": "Utseenden väntar på ett livevärde",
-      "lookUnnamed": "Utseende {n}"
+      "lookUnnamed": "Utseende {n}",
+      "notDue": "Dold till hämtningsdagen"
     },
     "lookShowingTitle": "Utseendet ”{name}” ändrar den här modulen just nu.",
     "looksShowingTitle": "Utseendena {name} ändrar den här modulen just nu.",
     "lookNoneTitle": "Den här modulen har utseenden, men inget av dem passar just nu.",
-    "lookWaitingTitle": "Ett utseende väntar på ett värde som inte har kommit än."
+    "lookWaitingTitle": "Ett utseende väntar på ett värde som inte har kommit än.",
+    "notDueTitle": "Det här kortet är dolt på skärmen eftersom ingen soptunna hämtas i dag eller i morgon."
   },
   "displaySwitcher": {
     "title": "Vilken display redigerar du? (Egna inställningar per display finns i {place}.)",
@@ -5369,7 +5371,22 @@
       "iconColor": "Ikonfärg",
       "customCategoryName": "Namn på egen kategori",
       "defaultCustomLabel": "Trädgårdsavfall",
-      "highlightWhen": "Framhäv"
+      "highlightWhen": "Framhäv",
+      "binHeading": "Kärl {n}",
+      "binName": "Kärlets namn",
+      "defaultBinName": "Hämtningsdag",
+      "addBin": "Lägg till hämtningsdag",
+      "removeBin": "Ta bort kärl",
+      "maxBins": "Du kan lägga till upp till {max} hämtningsdagar.",
+      "maxBinsReached": "Du har {max} hämtningsdagar, det högsta tillåtna.",
+      "collectionDay": "Hämtningsdag",
+      "dayNotSet": "Inte inställd",
+      "icon": "Ikon",
+      "iconBin": "Soptunna",
+      "iconRecycle": "Återvinning",
+      "iconLeaf": "Löv",
+      "hideWhenNotDue": "Visa bara när en tunna ska hämtas",
+      "hideWhenNotDueHelp": "Dölj det här kortet på skärmen om ingen tunna hämtas i dag eller i morgon."
     },
     "greeting": {
       "name": "Namn",
@@ -5532,7 +5549,8 @@
       "wallPlanHelp": "Vem som helst vid väggen kan lägga ett recept på matsedeln, för den här veckan och nästa: en knapp ”Lägg till på matsedeln” på varje recept, och ett plus på tomma måltider i veckovyerna. Inskrivna måltider och nya recept görs fortfarande på mobilen.",
       "extrasList": "Annat att köpa hamnar på",
       "extrasListNone": "Ingen (ingen rad för att lägga till)",
-      "extrasListHelp": "En av dina listor. Det som står kvar på den visas sist i inköpslistan här och på mobilen. Alla kort med inköpslistan använder den."
+      "extrasListHelp": "En av dina listor. Det som står kvar på den visas sist i inköpslistan här och på mobilen. Alla kort med inköpslistan använder den.",
+      "viewBoard": "Måltidstavla (lätt och krävande)"
     },
     "moon-phase": {
       "showIllumination": "Visa belysning i %",

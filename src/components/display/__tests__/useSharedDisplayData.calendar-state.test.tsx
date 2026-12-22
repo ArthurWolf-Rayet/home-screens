@@ -65,7 +65,7 @@ describe('useSharedDisplayData calendar shared state', () => {
 
     expect(value(K.nextEventTitle)).toBe('Pickup');
     expect(value(K.nextEventStart)).toBe('2026-08-20T15:30:00Z');
-    expect(value(K.nextEventTime)).toBe('3:30 PM');
+    expect(value(K.nextEventTime)).toBe('15:30');
     expect(value(K.nextEventInMinutes)).toBe('30');
     expect(value(K.eventsToday)).toBe('2');
     expect(value(K.busyNow)).toBe('false');

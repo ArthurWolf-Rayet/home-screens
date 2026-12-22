@@ -130,7 +130,8 @@
     "frequency": {
       "weekly": "{day}",
       "biweekly": "Varannan {day}"
-    }
+    },
+    "defaultBinName": "Hämtningsdag"
   },
   "calendar": {
     "allDay": "Heldag",
@@ -900,6 +901,62 @@
         "planAria": "Planera {when}",
         "noneTitle": "Inga recept att planera än",
         "noneHint": "Lägg till en måltid med ingredienser eller anteckningar på mobilen, så dyker den upp här."
+      }
+    },
+    "board": {
+      "fixed": "I planen",
+      "nothingChosen": "Inget valt än",
+      "choose": "Välj",
+      "chooseMealAria": "Välj {meal} till {slot}",
+      "change": "Byt",
+      "cooked": "Skicka tack till kocken",
+      "thanksTitle": "Vem tackar kocken?",
+      "thanksFor": "Tack för {meal}",
+      "thanked": "{member} tackade för {meal}",
+      "thanksLoading": "Läser in din familj…",
+      "thanksFailed": "Din familj kunde inte läsas in. Försök igen.",
+      "thanksNoMembers": "Lägg till din familj i {place} för att säga tack.",
+      "confirm": "Bekräfta",
+      "confirmed": "Bekräftad",
+      "planned": "{count} planerade",
+      "setTime": "Välj en tid",
+      "useFirst": "Använd först",
+      "useBy": "Använd senast {day}",
+      "effort": {
+        "easy": "Lätt",
+        "effort": "Krävande"
+      },
+      "count": "{count} kvar",
+      "countOfAim": "{count} av {aim} kvar",
+      "listEmpty": "Inga måltider i den här listan",
+      "noMeals": "Inga sparade måltider än. Lägg till måltider i Måltider på din telefon.",
+      "suggested": "Föreslagen",
+      "suggest": {
+        "useFirst": "Använd i dag: välj en måltid märkt Använd först först.",
+        "aim": "Välj från {list} i dag: den har fler måltider kvar till sitt mål.",
+        "turn": "Välj från {list} i dag: du valde från den andra listan förra gången."
+      },
+      "chooser": {
+        "title": "Vad ska vi äta?",
+        "timeTitle": "Tid för {slot}",
+        "askTime": "När äter ni {slot}? Upptining behöver tiden.",
+        "timeLabel": "Serveringstid",
+        "useTime": "Välj för {time}",
+        "late": "Upptining tar för lång tid för den här måltiden. Du kan ändå välja den.",
+        "lateWithTime": "För sent att tina till {time}. Du kan ändå välja den.",
+        "chooseAnyway": "Välj ändå",
+        "saveTime": "Spara tid"
+      },
+      "problem": {
+        "failed": "Det sparades inte. Försök igen."
+      },
+      "thaw": {
+        "done": "{name} uttagen",
+        "noTime": "Välj en tid så du vet när du ska ta ut {name}",
+        "late": "För sent att tina {name} till {time}",
+        "dayBefore": "Ta ut {name} dagen före, senast {time}",
+        "takeOut": "Ta ut {name} senast {time}",
+        "tick": "Uttagen: {name}"
       }
     }
   },

@@ -143,7 +143,7 @@ describe('the meal planner window with the plan in Mealie', () => {
     expect(popover.textContent).toContain('Air Fryer Egg Rolls');
     expect(popover.textContent).toContain('Ice cream');
     expect(popover.textContent).toContain('usually 6:00 PM');
-    expect(within(popover).getByRole('button', { name: 'Clear this tea' })).toBeTruthy();
+    expect(within(popover).getByRole('button', { name: 'Clear this dinner' })).toBeTruthy();
   });
 
   it('adds a dessert picked from a Mealie search as a course of that meal', async () => {
@@ -153,7 +153,7 @@ describe('the meal planner window with the plan in Mealie', () => {
     fireEvent.click(within(screen.getByTestId('meal-popover')).getByRole('button', { name: 'Dessert' }));
     const picker = screen.getByRole('dialog', { name: 'Add a dessert' });
     // The day and the meal, with a middle dot rather than a long dash.
-    expect(picker.textContent).toContain('Monday · Tea');
+    expect(picker.textContent).toContain('Monday · Dinner');
     fireEvent.click(await within(picker).findByText('Apple Pie'));
     expect(edits).toHaveLength(1);
     const { plan } = edits[0]({ savedMeals: MEALIE_MEALS, plan: [MONDAY_DINNER] });
@@ -367,7 +367,7 @@ describe('courses without Mealie', () => {
     expect(edits[1]({ savedMeals: library, plan: pizzaNight }).plan).toEqual(PLAN);
     expect(screen.getByDisplayValue('Tacos')).toBeTruthy();
 
-    fireEvent.click(within(screen.getByTestId('meal-popover')).getByRole('button', { name: 'Clear this tea' }));
+    fireEvent.click(within(screen.getByTestId('meal-popover')).getByRole('button', { name: 'Clear this dinner' }));
     const cleared = screen.getByRole('status');
     expect(cleared.textContent).toContain('Took Tacos off, and the dish with it');
     fireEvent.click(within(cleared).getByRole('button', { name: 'Undo' }));

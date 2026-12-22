@@ -207,12 +207,14 @@
       "lookNone": "Żaden wygląd nie pasuje",
       "lookWaiting": "Wyglądy czekają na: {key}",
       "lookWaitingNoKey": "Wyglądy czekają na wartość na żywo",
-      "lookUnnamed": "Wygląd {n}"
+      "lookUnnamed": "Wygląd {n}",
+      "notDue": "Ukryte do dnia wywozu"
     },
     "lookShowingTitle": "Wygląd „{name}” zmienia teraz ten moduł.",
     "looksShowingTitle": "Te wyglądy zmieniają teraz ten moduł: {name}.",
     "lookNoneTitle": "Ten moduł ma wyglądy, ale żaden z nich teraz nie pasuje.",
-    "lookWaitingTitle": "Jeden z wyglądów czeka na wartość, której jeszcze nie opublikowano."
+    "lookWaitingTitle": "Jeden z wyglądów czeka na wartość, której jeszcze nie opublikowano.",
+    "notDueTitle": "Ta karta jest ukryta na ekranie, bo dziś ani jutro nie ma wywozu pojemnika."
   },
   "displaySwitcher": {
     "title": "Który wyświetlacz edytujesz? (Nadpisania ustawień wyświetlaczy są w sekcji {place}.)",
@@ -5523,7 +5525,22 @@
       "iconColor": "Kolor ikony",
       "customCategoryName": "Nazwa własnej kategorii",
       "defaultCustomLabel": "Odpady zielone",
-      "highlightWhen": "Kiedy wyróżnić"
+      "highlightWhen": "Kiedy wyróżnić",
+      "binHeading": "Pojemnik {n}",
+      "binName": "Nazwa pojemnika",
+      "defaultBinName": "Dzień wywozu",
+      "addBin": "Dodaj dzień wywozu",
+      "removeBin": "Usuń pojemnik",
+      "maxBins": "Możesz dodać maksymalnie {max} dni wywozu.",
+      "maxBinsReached": "Masz {max} dni wywozu, to najwięcej, ile można.",
+      "collectionDay": "Dzień odbioru",
+      "dayNotSet": "Nie ustawiono",
+      "icon": "Ikona",
+      "iconBin": "Pojemnik",
+      "iconRecycle": "Recykling",
+      "iconLeaf": "Liść",
+      "hideWhenNotDue": "Pokaż tylko, gdy jest wywóz",
+      "hideWhenNotDueHelp": "Ukryj tę kartę na ekranie, jeśli dziś ani jutro nie ma wywozu pojemnika."
     },
     "greeting": {
       "name": "Imię",
@@ -5690,7 +5707,8 @@
       "wallPlanHelp": "Każdy, kto stoi przy ścianie, może dodać przepis do jadłospisu na ten i następny tydzień: służy do tego przycisk „Dodaj do jadłospisu” przy każdym przepisie i plus przy pustych posiłkach w widokach tygodnia. Posiłki wpisywane ręcznie i nowe przepisy zostają w telefonie.",
       "extrasList": "Inne zakupy trafiają na listę",
       "extrasListNone": "Brak (bez wiersza dodawania)",
-      "extrasListHelp": "Jedna z twoich list. To, co jeszcze na niej zostało, pokazuje się na końcu listy zakupów tutaj i w telefonie. Korzysta z niej każda karta zakupów."
+      "extrasListHelp": "Jedna z twoich list. To, co jeszcze na niej zostało, pokazuje się na końcu listy zakupów tutaj i w telefonie. Korzysta z niej każda karta zakupów.",
+      "viewBoard": "Tablica posiłków (łatwe i wymagające)"
     },
     "moon-phase": {
       "showIllumination": "Pokaż oświetlenie w %",

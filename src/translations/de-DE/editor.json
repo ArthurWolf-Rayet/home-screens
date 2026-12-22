@@ -5522,7 +5522,6 @@
       "viewCompact": "Kompakt (heute + morgen)",
       "viewList": "Vollständige Wochenliste",
       "viewGrocery": "Einkaufsliste",
-      
       "viewBoard": "Essensboard (Einfach und Aufwendig)",
       "showEmoji": "Bilder anzeigen",
       "showPrepTime": "Gesamtzeit anzeigen",
@@ -5550,7 +5549,8 @@
       "wallPlanHelp": "Alle an der Wand können ein Rezept auf den Essensplan setzen, für diese und nächste Woche: mit dem Knopf „Auf den Essensplan“ bei jedem Rezept und einem Plus bei leeren Mahlzeiten in den Wochenansichten. Mahlzeiten eintippen und neue Rezepte anlegen geht weiterhin nur am Handy.",
       "extrasList": "Andere Einkäufe kommen auf",
       "extrasListNone": "Keine (keine Zeile zum Hinzufügen)",
-      "extrasListHelp": "Eine eurer Listen. Was noch darauf steht, erscheint am Ende der Einkaufsliste, hier und auf dem Handy. Alle Einkaufskarten teilen sie."
+      "extrasListHelp": "Eine eurer Listen. Was noch darauf steht, erscheint am Ende der Einkaufsliste, hier und auf dem Handy. Alle Einkaufskarten teilen sie.",
+      "viewRecipes": "Rezeptbuch"
     },
     "moon-phase": {
       "showIllumination": "Beleuchtung in % anzeigen",

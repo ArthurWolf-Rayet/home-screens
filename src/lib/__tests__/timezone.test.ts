@@ -291,8 +291,8 @@ describe('formatTimeOfDay', () => {
     expect(formatTimeOfDay(local, { timeFormat: '24h', locale: 'da-DK', timezone: 'Not/A_Zone' })).toBe('20.05');
   });
 
-  it('writes a tag Intl cannot read in US English rather than throwing', () => {
-    expect(formatTimeOfDay(morning, { timeFormat: '12h', locale: 'not a tag', timezone: 'UTC' })).toBe('7:05 AM');
+  it('writes a tag Intl cannot read in the default locale rather than throwing', () => {
+    expect(formatTimeOfDay(morning, { timeFormat: '12h', locale: 'not a tag', timezone: 'UTC' })).toBe('7:05 am');
     expect(formatTimeOfDay(morning, { timeFormat: '24h', locale: '', timezone: 'UTC' })).toBe('07:05');
   });
 
@@ -340,7 +340,7 @@ describe('formatDateInTZ', () => {
     // 2024-07-15T23:30:00Z is already July 16 in Tokyo (UTC+9).
     const date = new Date('2024-07-15T23:30:00Z');
     const result = formatDateInTZ(date, 'Asia/Tokyo', { year: 'numeric', month: '2-digit', day: '2-digit' });
-    expect(result).toMatch(/07\/16\/2024|2024-07-16/);
+    expect(result).toMatch(/07\/16\/2024|16\/07\/2024|2024-07-16/);
   });
 
   it('falls back gracefully when the timezone is invalid (does NOT throw)', () => {

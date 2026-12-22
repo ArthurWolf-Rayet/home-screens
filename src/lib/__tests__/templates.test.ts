@@ -337,6 +337,11 @@ describe('template words', () => {
     expect(offenders).toEqual([]);
   });
 
+  const atPath = (value: unknown, path: string): unknown => path.split('.').reduce<unknown>(
+    (cur, key) => (cur && typeof cur === 'object' ? (cur as Record<string, unknown>)[key] : undefined),
+    value,
+  );
+
   it('names only settings each template really has', async () => {
     // A word listed for a module the template no longer carries is a stale entry.
     for (const { template, filename } of variants) {
@@ -345,7 +350,7 @@ describe('template words', () => {
       for (const word of template.words ?? []) {
         const owner = modules.find((m) => m.type === word.module);
         expect(owner, `${filename}: no ${word.module} module`).toBeTruthy();
-        expect(typeof owner!.config[word.field], `${filename}: ${word.module}.${word.field}`).toBe('string');
+        expect(typeof atPath(owner!.config, word.field), `${filename}: ${word.module}.${word.field}`).toBe('string');
       }
     }
   });
@@ -373,7 +378,7 @@ describe('template words', () => {
         expect(screen.name, filename).toBe(say(`${base}.name`));
         for (const word of template.words ?? []) {
           for (const m of screen.modules.filter((mod) => mod.type === word.module)) {
-            expect(m.config[word.field], `${filename} ${word.module}.${word.field}`).toBe(say(word.key));
+            expect(atPath(m.config, word.field), `${filename} ${word.module}.${word.field}`).toBe(say(word.key));
           }
         }
       }

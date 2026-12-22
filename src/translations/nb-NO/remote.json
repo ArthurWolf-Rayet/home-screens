@@ -288,7 +288,8 @@
       "week": "Uke",
       "plan": "Plan",
       "library": "Bibliotek",
-      "grocery": "Handleliste"
+      "grocery": "Handleliste",
+      "board": "Innsatstavle"
     },
     "weekNav": {
       "prevAriaLabel": "Forrige uke",
@@ -431,7 +432,9 @@
     "notesLabel": "Notater",
     "notesPlaceholder": "Notater om dette måltidet…",
     "favoriteOn": "Favoritt",
-    "favoriteOff": "Legg til i favoritter"
+    "favoriteOff": "Legg til i favoritter",
+    "descriptionLabel": "Hva som er i det",
+    "descriptionPlaceholder": "f.eks. kylling, ris, erter"
   },
   "mealsPlan": {
     "actions": {
@@ -1709,5 +1712,20 @@
         "other": "{count} tegninger ble ikke funnet og er utelatt."
       }
     }
+  },
+  "mealsBoard": {
+    "chosenHeading": "Dagens måltider",
+    "choosingFor": "Velger for {slot}",
+    "takenOut": "Tatt ut",
+    "useBy": "Bruk innen",
+    "useByAria": "Bruk innen for {meal}",
+    "mealieUnavailable": "Måltidstavlen fungerer med Home Screens-planen. Bytt tilbake fra måltidsinnstillingene for å bruke den.",
+    "pickTimePrompt": "Når spiser dere {meal} ({slot})?",
+    "pickTimeAria": "Serveringstid",
+    "pickTimeButton": "Velg til {time}",
+    "cancel": "Avbryt",
+    "listHeading": "Ukens plan etter innsats",
+    "aimsHeading": "Ukemål",
+    "aimAria": "Mål for {list}"
   }
 }

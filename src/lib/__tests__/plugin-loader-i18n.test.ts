@@ -199,17 +199,17 @@ describe('loadPluginTranslations', () => {
   it('uses DEFAULT_LOCALE when /api/config has no settings.locale', async () => {
     mockFetchRoutes({
       '/api/config': CONFIG_RESPONSE_NONE,
-      '/api/plugins/asset/my-plugin/translations/en-US.json': () =>
+      '/api/plugins/asset/my-plugin/translations/en-UK.json': () =>
         new Response(JSON.stringify({ greeting: 'Hello' }), { status: 200 }),
     });
 
     const manifest = stubManifest({
-      translations: { 'en-US': 'translations/en-US.json' },
+      translations: { 'en-UK': 'translations/en-UK.json' },
     });
 
     await loadPluginTranslations(manifest);
 
-    expect(getCachedNamespace('en-US', 'plugin:my-plugin')).toEqual({ greeting: 'Hello' });
+    expect(getCachedNamespace('en-UK', 'plugin:my-plugin')).toEqual({ greeting: 'Hello' });
   });
 
   describe('path-traversal hardening in buildTranslationUrl', () => {
@@ -422,7 +422,7 @@ describe('getActiveLocale failure-path behaviour', () => {
     const { getActiveLocale } = await import('@/lib/plugin-loader');
 
     const first = await getActiveLocale();
-    expect(first).toBe('en-US'); // fallback on failure
+    expect(first).toBe('en-UK'); // fallback on failure
     const second = await getActiveLocale();
     expect(second).toBe('de-DE'); // retry succeeded; not pinned to fallback
     expect(callCount).toBe(2);
@@ -443,7 +443,7 @@ describe('getActiveLocale failure-path behaviour', () => {
     const { getActiveLocale } = await import('@/lib/plugin-loader');
 
     const first = await getActiveLocale();
-    expect(first).toBe('en-US');
+    expect(first).toBe('en-UK');
     const second = await getActiveLocale();
     expect(second).toBe('fr-FR');
   });

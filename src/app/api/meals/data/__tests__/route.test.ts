@@ -115,7 +115,7 @@ describe('GET /api/meals/data', () => {
     expect(res.headers.get('X-Meals-Revision')).toMatch(/^"[0-9a-f]+"$/);
     // The vitest sandbox's data/ has no config.json, so the global falls
     // through to the default rather than a configured preference.
-    expect(json.globalTimeFormat).toBe('12h');
+    expect(json.globalTimeFormat).toBe('24h');
   });
 
   it('reports the household global timeFormat from config.json', async () => {

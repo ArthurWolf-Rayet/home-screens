@@ -5522,7 +5522,6 @@
       "viewCompact": "Compact (today + tomorrow)",
       "viewList": "Full week list",
       "viewGrocery": "Grocery list",
-      
       "viewBoard": "Meal board (easy and effort)",
       "showEmoji": "Show pictures",
       "showPrepTime": "Show cooking time",
@@ -5550,7 +5549,8 @@
       "wallPlanHelp": "Anyone at the wall can put a recipe on the menu, for this week and next: a \"Put on the menu\" button on every recipe, and a plus on empty meals in the week views. Typed meals and new recipes stay on the phone.",
       "extrasList": "Other things to buy go on",
       "extrasListNone": "None (no add row)",
-      "extrasListHelp": "One of your lists. What is still on it shows at the end of the grocery list here and on the phone. Every grocery card shares it."
+      "extrasListHelp": "One of your lists. What is still on it shows at the end of the grocery list here and on the phone. Every grocery card shares it.",
+      "viewRecipes": "Recipe book"
     },
     "moon-phase": {
       "showIllumination": "Show illumination %",

@@ -288,7 +288,8 @@
       "week": "Vecka",
       "plan": "Planera",
       "library": "Bibliotek",
-      "grocery": "Inköp"
+      "grocery": "Inköp",
+      "board": "Insatsstavla"
     },
     "weekNav": {
       "prevAriaLabel": "Föregående vecka",
@@ -431,7 +432,9 @@
     "notesLabel": "Anteckningar",
     "notesPlaceholder": "Anteckningar om måltiden…",
     "favoriteOn": "Favorit",
-    "favoriteOff": "Lägg till i favoriter"
+    "favoriteOff": "Lägg till i favoriter",
+    "descriptionLabel": "Vad som ingår",
+    "descriptionPlaceholder": "t.ex. kyckling, ris, ärtor"
   },
   "mealsPlan": {
     "actions": {
@@ -1709,5 +1712,20 @@
         "other": "{count} teckningar gick inte att hitta och kom inte med."
       }
     }
+  },
+  "mealsBoard": {
+    "chosenHeading": "Dagens måltider",
+    "choosingFor": "Väljer åt {slot}",
+    "takenOut": "Uttagen",
+    "useBy": "Använd senast",
+    "useByAria": "Använd senast för {meal}",
+    "mealieUnavailable": "Måltidstavlan fungerar med Home Screens-planen. Byt tillbaka från måltidsinställningarna för att använda den.",
+    "pickTimePrompt": "När äter ni {meal} ({slot})?",
+    "pickTimeAria": "Serveringstid",
+    "pickTimeButton": "Välj för {time}",
+    "cancel": "Avbryt",
+    "listHeading": "Veckans plan efter insats",
+    "aimsHeading": "Veckomål",
+    "aimAria": "Mål för {list}"
   }
 }

@@ -42,7 +42,7 @@ describe('addMealThankToTodos', () => {
       memberName: 'Ava', mealName: 'Tacos', date: '2026-12-21', locale: 'en-US',
     }, NOW);
     expect(result.list.id).toBe('l2');
-    expect(result.data.lists.find((l) => l.id === 'shopping')?.items).toHaveLength(0);
+    expect(result.data.lists.find((l) => l.id === 'l1')?.items).toHaveLength(0);
     expect(result.data.lists.find((l) => l.id === 'l2')?.items.map((i) => i.text))
       .toEqual(['Ava was thankful for Tacos on December 21, 2026.']);
   });

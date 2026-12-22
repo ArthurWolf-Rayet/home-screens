@@ -130,7 +130,8 @@
     "frequency": {
       "weekly": "{day}",
       "biweekly": "{day}, co dwa tygodnie"
-    }
+    },
+    "defaultBinName": "Dzień wywozu"
   },
   "calendar": {
     "allDay": "Cały dzień",
@@ -962,6 +963,62 @@
         "planAria": "Zaplanuj: {when}",
         "noneTitle": "Nie ma jeszcze przepisów do zaplanowania",
         "noneHint": "Dodaj na telefonie posiłek ze składnikami lub notatkami, a pojawi się tutaj."
+      }
+    },
+    "board": {
+      "fixed": "W planie",
+      "nothingChosen": "Jeszcze nic nie wybrano",
+      "choose": "Wybierz",
+      "chooseMealAria": "Wybierz {meal} na {slot}",
+      "change": "Zmień",
+      "cooked": "Podziękuj kucharzowi",
+      "thanksTitle": "Kto dziękuje kucharzowi?",
+      "thanksFor": "Dziękuję za {meal}",
+      "thanked": "{member} podziękował(a) za {meal}",
+      "thanksLoading": "Ładowanie rodziny…",
+      "thanksFailed": "Nie udało się wczytać rodziny. Spróbuj ponownie.",
+      "thanksNoMembers": "Dodaj rodzinę w {place}, aby podziękować.",
+      "confirm": "Potwierdź",
+      "confirmed": "Potwierdzono",
+      "planned": "{count} zaplanowano",
+      "setTime": "Ustaw godzinę",
+      "useFirst": "Użyj najpierw",
+      "useBy": "Użyj do {day}",
+      "effort": {
+        "easy": "Łatwe",
+        "effort": "Wymagające"
+      },
+      "count": "Zostało {count}",
+      "countOfAim": "Zostało {count} z {aim}",
+      "listEmpty": "Brak posiłków na tej liście",
+      "noMeals": "Brak zapisanych posiłków. Dodaj posiłki w Posiłki w telefonie.",
+      "suggested": "Sugerowane",
+      "suggest": {
+        "useFirst": "Użyj dziś: najpierw wybierz posiłek oznaczony Użyj najpierw.",
+        "aim": "Wybierz dziś z {list}: ma więcej posiłków do swojego celu.",
+        "turn": "Wybierz dziś z {list}: ostatnio wybrałeś z drugiej listy."
+      },
+      "chooser": {
+        "title": "Co zjemy?",
+        "timeTitle": "Godzina: {slot}",
+        "askTime": "O której jesz {slot}? Rozmrażanie wymaga godziny.",
+        "timeLabel": "Godzina podania",
+        "useTime": "Wybierz na {time}",
+        "late": "Rozmrażanie trwa za długo na ten posiłek. Nadal możesz go wybrać.",
+        "lateWithTime": "Za późno na rozmrożenie na {time}. Nadal możesz go wybrać.",
+        "chooseAnyway": "Wybierz mimo to",
+        "saveTime": "Zapisz godzinę"
+      },
+      "problem": {
+        "failed": "Nie zapisano. Spróbuj ponownie."
+      },
+      "thaw": {
+        "done": "Wyjęto {name}",
+        "noTime": "Ustaw godzinę, aby wiedzieć, kiedy wyjąć {name}",
+        "late": "Za późno na rozmrożenie {name} na {time}",
+        "dayBefore": "Wyjmij {name} dzień wcześniej, do {time}",
+        "takeOut": "Wyjmij {name} do {time}",
+        "tick": "Wyjęto: {name}"
       }
     }
   },

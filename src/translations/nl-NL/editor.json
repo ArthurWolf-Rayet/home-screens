@@ -5522,7 +5522,6 @@
       "viewCompact": "Compact (vandaag + morgen)",
       "viewList": "Volledige weeklijst",
       "viewGrocery": "Boodschappenlijst",
-      
       "viewBoard": "Maaltijdbord (Makkelijk en Meer moeite)",
       "showEmoji": "Afbeeldingen tonen",
       "showPrepTime": "Totale tijd tonen",
@@ -5550,7 +5549,8 @@
       "wallPlanHelp": "Iedereen bij de muur kan een recept op het menu zetten, voor deze en volgende week: met de knop ‘Op het menu zetten’ bij elk recept, en met een plusje bij lege maaltijden in de weekoverzichten. Zelf getypte maaltijden en nieuwe recepten blijven op de telefoon.",
       "extrasList": "Andere boodschappen gaan op",
       "extrasListNone": "Geen (geen regel Toevoegen)",
-      "extrasListHelp": "Een van jullie lijsten. Wat er nog op staat, komt onderaan de boodschappenlijst, hier en op de telefoon. Alle boodschappenkaarten delen hem."
+      "extrasListHelp": "Een van jullie lijsten. Wat er nog op staat, komt onderaan de boodschappenlijst, hier en op de telefoon. Alle boodschappenkaarten delen hem.",
+      "viewRecipes": "Receptenboek"
     },
     "moon-phase": {
       "showIllumination": "Verlichtingspercentage tonen",

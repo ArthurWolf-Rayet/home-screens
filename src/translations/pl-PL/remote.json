@@ -292,7 +292,8 @@
       "week": "Tydzień",
       "plan": "Plan",
       "library": "Biblioteka",
-      "grocery": "Zakupy"
+      "grocery": "Zakupy",
+      "board": "Tablica wysiłku"
     },
     "weekNav": {
       "prevAriaLabel": "Poprzedni tydzień",
@@ -439,7 +440,9 @@
     "notesLabel": "Notatki",
     "notesPlaceholder": "Uwagi do tego posiłku…",
     "favoriteOn": "W ulubionych",
-    "favoriteOff": "Dodaj do ulubionych"
+    "favoriteOff": "Dodaj do ulubionych",
+    "descriptionLabel": "Co w nim jest",
+    "descriptionPlaceholder": "np. kurczak, ryż, groszek"
   },
   "mealsPlan": {
     "actions": {
@@ -1819,5 +1822,20 @@
         "other": "Nie udało się znaleźć {count} rysunku, więc został pominięty."
       }
     }
+  },
+  "mealsBoard": {
+    "chosenHeading": "Dzisiejsze posiłki",
+    "choosingFor": "Wybór dla: {slot}",
+    "takenOut": "Wyjęto",
+    "useBy": "Użyj do",
+    "useByAria": "Użyj do dla {meal}",
+    "mealieUnavailable": "Tablica posiłków działa z planem Home Screens. Wróć z ustawień posiłków, aby jej używać.",
+    "pickTimePrompt": "O której zjesz {meal} ({slot})?",
+    "pickTimeAria": "Godzina podania",
+    "pickTimeButton": "Wybierz na {time}",
+    "cancel": "Anuluj",
+    "listHeading": "Plan tygodnia według wysiłku",
+    "aimsHeading": "Cele tygodnia",
+    "aimAria": "Cel dla {list}"
   }
 }

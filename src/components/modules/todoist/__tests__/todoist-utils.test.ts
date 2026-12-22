@@ -283,13 +283,13 @@ describe('formatDueDate', () => {
     expect(result.color).toBe('#6b7280');
   });
 
-  it('returns "Mon DD" for more than 7 days out', () => {
+  it('returns day and month for more than 7 days out', () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date('2025-06-15T12:00:00'));
 
     const due = { date: '2025-07-04', datetime: null, isRecurring: false };
     const result = formatDueDate(due, new Date(), identityT);
-    expect(result.text).toBe('Jul 4');
+    expect(result.text).toBe('4 Jul');
     expect(result.color).toBe('#6b7280');
   });
 

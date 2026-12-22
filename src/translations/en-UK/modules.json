@@ -66,6 +66,17 @@
         "8": "eight",
         "9": "nine"
       },
+      "minuteOnes": {
+        "1": "one",
+        "2": "two",
+        "3": "three",
+        "4": "four",
+        "5": "five",
+        "6": "six",
+        "7": "seven",
+        "8": "eight",
+        "9": "nine"
+      },
       "minutes": {
         "0": "zero",
         "10": "ten",
@@ -242,7 +253,8 @@
       "agenda": "Agenda",
       "familyGrid": "Family",
       "freeTime": "Free time",
-      "rolling": "Rolling"
+      "rolling": "Rolling",
+      "multiWeek": "Weeks"
     },
     "zones": {
       "morning": "Morning",
@@ -429,6 +441,206 @@
     "riseShort": "↑ rise",
     "setShort": "set ↓"
   },
+  "system-health": {
+    "loading": "Checking on Home Screens…",
+    "homeScreens": "Home Screens",
+    "readings": {
+      "temperature": "Temperature",
+      "busy": "How busy",
+      "memory": "Memory",
+      "storage": "Storage",
+      "power": "Power",
+      "uptime": "Time on"
+    },
+    "temperature": {
+      "cool": "Cool",
+      "normal": "Normal",
+      "warm": "Warm",
+      "hot": "Too hot"
+    },
+    "busy": {
+      "resting": "Resting",
+      "working": "Working",
+      "veryBusy": "Very busy"
+    },
+    "memory": {
+      "plenty": "Plenty free",
+      "gettingFull": "Getting full",
+      "almostFull": "Almost full"
+    },
+    "storage": {
+      "plenty": "Plenty of room",
+      "gettingFull": "Getting full",
+      "almostFull": "Almost full"
+    },
+    "free": "free",
+    "storageFree": "{size} free",
+    "usedOf": "{used} of {total} used",
+    "amountOf": "{used} of {total}",
+    "percentUsed": "% used",
+    "power": {
+      "ok": "Power OK",
+      "okShort": "OK",
+      "weakShort": "Too weak",
+      "steady": "Steady"
+    },
+    "onFor": {
+      "days": {
+        "one": "On for {count} day",
+        "other": "On for {count} days"
+      },
+      "hours": {
+        "one": "On for {count} hour",
+        "other": "On for {count} hours"
+      },
+      "minutes": {
+        "one": "On for {count} minute",
+        "other": "On for {count} minutes"
+      }
+    },
+    "uptimeUnit": {
+      "days": {
+        "one": "day",
+        "other": "days"
+      },
+      "hours": {
+        "one": "hour",
+        "other": "hours"
+      },
+      "minutes": {
+        "one": "minute",
+        "other": "minutes"
+      }
+    },
+    "since": "Since {date}",
+    "notices": {
+      "slowedForHeat": "Slowing down to cool off. Give it some air, or a fan.",
+      "hot": "Running too hot. Give it some air, or a fan.",
+      "powerWeak": "Power supply too weak. Use the one made for this Pi.",
+      "storageAlmostFull": "Almost out of storage space.",
+      "storageGettingFull": "Storage is getting full.",
+      "memoryAlmostFull": "Almost out of memory.",
+      "memoryGettingFull": "Memory is getting full."
+    },
+    "lastHeard": "Last heard {ago}",
+    "noReadingsSelf": "This wall can't share its readings, but Home Screens can. Choose it in the editor.",
+    "noReadingsSelfShort": "Choose Home Screens in the editor to see readings",
+    "noReadingsTiny": "No readings",
+    "noReadingsNamed": "{name} doesn't share its readings.",
+    "noTemperature": "This computer has no temperature reading. Pick another reading in the editor.",
+    "noTemperatureView": "This computer has no temperature reading. Pick another view in the editor.",
+    "trend": {
+      "hours": {
+        "one": "Last hour",
+        "other": "Last {count} hours"
+      },
+      "since": "Since {time}",
+      "range": "{low} to {high}",
+      "filling": "The history fills in over the next few minutes"
+    },
+    "chart": {
+      "high": "High",
+      "low": "Low",
+      "at": "at {time}",
+      "atYesterday": "yesterday at {time}",
+      "atDay": "{day} at {time}",
+      "warmAbove": "Warm above {temp}",
+      "hotAt": "Too hot at {temp}",
+      "now": "Now"
+    },
+    "displays": {
+      "title": "Every wall",
+      "allFine": {
+        "one": "All fine",
+        "other": "All {count} are fine"
+      },
+      "noReadings": "No readings yet",
+      "oneNeedsLook": "{name} needs a look",
+      "nameConcern": "{name}: {concern}",
+      "needLook": {
+        "one": "{count} needs a look",
+        "other": "{count} need a look"
+      },
+      "moreNeedLook": {
+        "one": "{count} more needs a look",
+        "other": "{count} more need a look"
+      },
+      "othersFine": {
+        "one": "The other one is fine",
+        "other": "The other {count} are fine"
+      },
+      "fine": {
+        "one": "{count} is fine",
+        "other": "{count} are fine"
+      },
+      "quiet": {
+        "one": "{count} doesn't share readings",
+        "other": "{count} don't share readings"
+      },
+      "doesntShare": "Doesn't share its readings",
+      "columns": {
+        "temperature": "Temperature",
+        "busy": "Busy"
+      },
+      "more": {
+        "one": "and {count} more",
+        "other": "and {count} more"
+      }
+    },
+    "concerns": {
+      "notAnswering": "Not answering",
+      "hot": "Too hot",
+      "slowedForHeat": "Slowing down",
+      "powerWeak": "Power too weak",
+      "storageAlmostFull": "Storage almost full",
+      "memoryAlmostFull": "Memory almost full",
+      "storageGettingFull": "Storage getting full",
+      "memoryGettingFull": "Memory getting full",
+      "warm": "Running warm",
+      "veryBusy": "Very busy"
+    },
+    "face": {
+      "says": {
+        "ok": "Feeling great",
+        "cool": "Feeling great",
+        "warm": "A little warm",
+        "hot": "Too hot!",
+        "power": "Feeling weak",
+        "full": "Running out of room",
+        "sleep": "Not answering",
+        "quiet": "No readings"
+      },
+      "subs": {
+        "ok": "All good",
+        "cool": "Cool and quiet",
+        "warm": "Still fine",
+        "hot": "Slowing down to cool off",
+        "power": "Its power supply is too weak",
+        "fullStorage": "{size} of storage left",
+        "fullMemory": "Almost out of memory",
+        "quiet": "It can't share its readings"
+      }
+    },
+    "hours": {
+      "title": "Temperature, hour by hour",
+      "allCool": "Cool all day",
+      "allNormal": "Normal all day",
+      "warmFor": {
+        "one": "Warm for {count} hour in the last day",
+        "other": "Warm for {count} hours in the last day"
+      },
+      "hotFor": {
+        "one": "Too hot for {count} hour in the last day",
+        "other": "Too hot for {count} hours in the last day"
+      }
+    },
+    "thermometer": {
+      "warmFrom": "Warm from {temp}",
+      "hotFrom": "Too hot from {temp}",
+      "high": "High today {temp}"
+    },
+    "hiddenWhileWell": "Hidden on the wall while all is well"
+  },
   "rain-map": {
     "loading": "Loading rain map…",
     "noRadarData": "No radar data available",
@@ -582,6 +794,8 @@
     "noMealPlanned": "No meal planned",
     "nothingPlannedThisWeek": "Nothing planned this week",
     "nothingPlannedThatWeek": "Nothing planned for that week yet",
+    "anyDayThisWeek": "Any day this week",
+    "anyDayThatWeek": "Any day that week",
     "todaysMeals": "Today's meals",
     "tomorrowsMeals": "Tomorrow's meals",
     "now": "Now",
@@ -901,7 +1115,7 @@
       "other": "{count} days"
     },
     "totalTickets": "Total tickets",
-    "bestStreak": "Best streak",
+    "bestStreak": "Most days in a row",
     "bestStreakValue": {
       "one": "{name} ({count} day)",
       "other": "{name} ({count} days)"
@@ -909,8 +1123,8 @@
     "todaysCompletion": "Today's completion",
     "rewardBalances": "Reward balances",
     "overspent": {
-      "one": "{name} already spent those tickets, so the balance is now {balance}. 1 more ticket to earn.",
-      "other": "{name} already spent those tickets, so the balance is now {balance}. {count} more tickets to earn."
+      "one": "{name} already spent those tickets and now has {balance} ticket. 1 more ticket to earn.",
+      "other": "{name} already spent those tickets and now has {balance} tickets. {count} more tickets to earn."
     },
     "overspentSomeone": "Someone",
     "ticketsCount": {
@@ -1149,7 +1363,6 @@
       "tapWhenDone": "Tap when done",
       "eachTickets": "{n} each",
       "whoGrabbing": "Who's grabbing it?",
-      "hasOne": "Has one",
       "letGo": "Let it go",
       "notToday": "Not today",
       "cancel": "Cancel",
@@ -1228,25 +1441,23 @@
   },
   "fullscreen-chore-chart": {
     "rewardsButton": "Rewards",
-    "complete": "Complete",
+    "complete": "Done",
     "noChoresToday": "No chores today",
     "weeklyTicketsValue": {
       "one": "{count} ticket this week",
       "other": "{count} tickets this week"
     },
-    "bestStreakLabel": "Best streak:",
+    "bestStreakLabel": "Most days in a row:",
     "bestStreakValue": {
       "one": "{name}, {count} day",
       "other": "{name}, {count} days"
     },
     "bestStreakNone": "none yet",
-    "tickets": "tickets",
     "ticketCount": "{count} ticket",
     "ticketsCount": "{count} tickets",
-    "verbs": {
-      "completed": "completed",
-      "uncompleted": "uncompleted",
-      "redeemed": "redeemed"
+    "toast": {
+      "did": "{member} did {chore}!",
+      "got": "{member} got {reward}"
     },
     "ariaLabels": {
       "completeChore": "Complete {chore} for {member}",
@@ -1276,7 +1487,7 @@
         "one": "{count} ticket",
         "other": "{count} tickets"
       },
-      "redeem": "Redeem",
+      "redeem": "Get it",
       "confirmTitle": "Spend your tickets?",
       "confirmBody": {
         "one": "{member} will spend 1 ticket on {reward}.",
@@ -1363,7 +1574,7 @@
       "everyChore": "Every chore for {day} is finished",
       "choresDone": "chores done",
       "ticketsToday": "tickets today",
-      "dayStreak": "day streak",
+      "dayStreak": "days in a row",
       "summaryChores": {
         "one": "{done} of {count} chore",
         "other": "{done} of {count} chores"
@@ -1433,7 +1644,6 @@
   },
   "todo": {
     "name": "To-Do List",
-    "defaultTitle": "To do",
     "noTasksYet": "Add things on your phone and they show up here",
     "noListsYet": "No lists yet. Make one on your phone.",
     "pickAList": "Pick a list in the editor and it shows here",
@@ -1723,9 +1933,13 @@
   },
   "common": {
     "locationNotSet": "Location not set",
-    "pluginNeeded": "This card needs its plugin again. Open the editor to put it back.",
-    "pluginNeededNamed": "This card needs its plugin again: {name}. Open the editor to put it back.",
+    "pluginNeeded": "This card needs its plugin again. Ask a grown-up to put it back in the editor.",
+    "pluginNeededNamed": "This card needs its plugin again: {name}. Ask a grown-up to put it back in the editor.",
+    "pluginSwitchedOff": "This card's plugin is turned off. Ask a grown-up to turn it on in the editor.",
+    "pluginNotWorking": "This card's plugin isn't working. Ask a grown-up to check it in the editor.",
     "moduleFailed": "This item could not be shown.",
+    "pluginFailed": "{name} isn't working right now.",
+    "pluginFailedEditor": "{name} stopped working. Look for an update to it under Plugins, or remove it. If it keeps happening, tell the plugin's author.",
     "setLocationLink": "Set your location",
     "setLocationInEditor": "Set your location in the editor",
     "notUpdating": "Not updating right now",
@@ -1774,7 +1988,13 @@
     "removeTitle": "Remove {title}?",
     "removeBody": "It comes off the {calendar} calendar for everyone: on the wall, on phones and in the calendar app.",
     "justThisDay": "Just this day",
-    "everyTime": "Every time"
+    "everyTime": "Every time",
+    "hide": "Hide",
+    "hideAsk": "This event repeats. Hide which?",
+    "hideEveryTimeDetail": "All of its days",
+    "hidden": "{title} is hidden.",
+    "undo": "Undo",
+    "cancel": "Cancel"
   },
   "fullscreen-weather": {
     "loading": "Getting the forecast…",
@@ -1976,7 +2196,6 @@
       "askThrow": "Throw it away",
       "whoTitle": "Who drew it?",
       "from": "From",
-      "nobody": "Nobody",
       "staysFor": "Stays up for",
       "lives": {
         "12h": "12 hours",
@@ -2030,8 +2249,7 @@
     "next": "Next",
     "pause": "Pause",
     "play": "Play",
-    "position": "{at} of {count}",
-    "allPictures": "All pictures"
+    "position": "{at} of {count}"
   },
   "quick-timer": {
     "title": "Quick Timer",
