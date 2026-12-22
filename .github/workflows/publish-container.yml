@@ -43,9 +43,6 @@ permissions:
   contents: read
   packages: write
 
-env:
-  IMAGE: ghcr.io/${{ github.repository }}
-
 jobs:
   build:
     name: Build (${{ matrix.arch }})
@@ -62,6 +59,11 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
     steps:
+      # Container registries reject upper-case repository names, and a fork's
+      # owner can have capitals. Lower-case the name once for every step.
+      - name: Lower-case the image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.version }}
@@ -124,6 +126,9 @@ jobs:
     if: ${{ inputs.push }}
     runs-on: ubuntu-24.04
     steps:
+      - name: Lower-case the image name
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+
       # Only a release tag may be published: a branch has no version to name
       # the image after, and `latest` must never point at one.
       - name: Work out the tags
