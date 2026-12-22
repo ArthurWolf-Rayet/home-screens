@@ -1,0 +1,8 @@
+# Scripts must keep LF line endings even on Windows checkouts. bash on the
+# Pi stops with a syntax error at the first do/case/fi if a script carries
+# CRLF, and scripts/deploy.sh (and plain scp/rsync of the working tree) copies
+# the bytes on disk straight to the Pi.
+*.sh text eol=lf
+*.py text eol=lf
+*.mjs text eol=lf
+scripts/system-files/* text eol=lf

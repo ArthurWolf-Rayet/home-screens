@@ -1,0 +1,16 @@
+root = true
+
+# Scripts are copied to Linux machines and run by bash/python. Keep them with
+# LF line endings and a final newline so editors on Windows cannot reintroduce
+# CRLF.
+[*.sh]
+end_of_line = lf
+insert_final_newline = true
+
+[*.py]
+end_of_line = lf
+insert_final_newline = true
+
+[scripts/system-files/*]
+end_of_line = lf
+insert_final_newline = true
