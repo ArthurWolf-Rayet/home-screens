@@ -37,6 +37,7 @@ export { STARTER_CHORE_SECTIONS };
 
 export const STARTER_CHORE_NAMES_BY_LOCALE: Record<string, Record<StarterChoreId, string>> = {
   'en-US': EN_US_STARTER_CHORE_NAMES,
+  'en-UK': EN_US_STARTER_CHORE_NAMES,
   'de-DE': DE_DE_STARTER_CHORE_NAMES,
   'fr-FR': FR_FR_STARTER_CHORE_NAMES,
   'es-ES': ES_ES_STARTER_CHORE_NAMES,

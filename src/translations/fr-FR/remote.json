@@ -287,6 +287,7 @@
     "subNav": {
       "week": "Semaine",
       "plan": "Plan",
+      "board": "Tableau d'effort",
       "library": "Bibliothèque",
       "grocery": "Courses"
     },
@@ -529,10 +530,6 @@
       "heading": "Créneaux de repas",
       "description": "Quels repas planifies-tu ? Cela change ce qu'affichent le mur et l'éditeur.",
       "toggleAriaLabelEnabled": "{label}, activé",
-      "namesHint": "Tu peux donner ton propre nom à un repas, comme Dîner pour le déjeuner ou Thé pour le dîner. Laisse vide pour garder le nom habituel.",
-      "shownAs": "affiché comme {name}",
-      "namePlaceholder": "Ton nom pour {label}",
-      "nameAriaLabel": "Nom pour {label}",
       "toggleAriaLabelDisabled": "{label}, désactivé"
     },
     "weekStart": {

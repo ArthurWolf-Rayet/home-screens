@@ -287,6 +287,7 @@
     "subNav": {
       "week": "Semana",
       "plan": "Planificar",
+      "board": "Tablero de esfuerzo",
       "library": "Biblioteca",
       "grocery": "Compra"
     },
@@ -529,10 +530,6 @@
       "heading": "Comidas del día",
       "description": "¿Qué comidas planificas? Esto cambia lo que muestran el monitor y el editor.",
       "toggleAriaLabelEnabled": "{label}, activado",
-      "namesHint": "Puedes darle tu propio nombre a cada comida, como Cena para la comida o Merienda para la cena. Déjalo en blanco para usar el nombre de siempre.",
-      "shownAs": "se muestra como {name}",
-      "namePlaceholder": "Tu nombre para {label}",
-      "nameAriaLabel": "Nombre para {label}",
       "toggleAriaLabelDisabled": "{label}, desactivado"
     },
     "weekStart": {

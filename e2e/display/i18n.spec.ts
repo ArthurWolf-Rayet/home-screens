@@ -25,6 +25,7 @@ import { buildModuleInstance, matrixSettings } from '../helpers/module-fixtures'
  */
 const LOCALE_CONDITION: Record<string, string> = {
   'en-US': 'Sunny',
+  'en-UK': 'Sunny',
   'de-DE': 'Sonnig',
   'fr-FR': 'Ensoleillé',
   'es-ES': 'Soleado',
@@ -68,7 +69,7 @@ for (const locale of Object.keys(LOCALES)) {
     // (a) Dictionary string: the weather icon's localized condition label.
     const weather = page.locator('[data-module-id="weather-1"]');
     await expect(weather.locator(`[aria-label="${condition}"]`)).toBeAttached();
-    if (locale !== 'en-US') {
+    if (locale !== 'en-US' && locale !== 'en-UK') {
       await expect(weather.locator(`[aria-label="${LOCALE_CONDITION['en-US']}"]`)).toHaveCount(0);
     }
 

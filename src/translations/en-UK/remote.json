@@ -1,0 +1,1599 @@
+{
+  "loadFailed": {
+    "retry": "Try again"
+  },
+  "refusals": {
+    "dayNotes": {
+      "textRequired": "A day note needs some words.",
+      "textTooLong": "Keep it to {max} letters or fewer.",
+      "badDate": "That is not a day on the calendar.",
+      "dayOver": "That day is over. Pick today or a day after it.",
+      "dayTooFar": "That day is too far away. Pick a day within a year.",
+      "duplicate": "That note is already there.",
+      "dayFull": "A day holds {max} notes. Change or remove one first.",
+      "tooMany": "There are too many day notes. Remove some first.",
+      "noteGone": "That note is not there any more."
+    },
+    "timers": {
+      "notRunning": "No timer is running.",
+      "routineGone": "That routine is gone. Pick another one.",
+      "badRequest": "That didn't work. Reload the page and try again.",
+      "invalid": "That routine can't be saved as it is. Check its name and steps.",
+      "reload": "Reload the page and try again.",
+      "revision": "Someone else changed the routines. Your last change wasn't saved. Please try it again."
+    }
+  },
+  "tabs": {
+    "control": "Control",
+    "chores": "Chores",
+    "lists": "Lists",
+    "calendar": "Calendar",
+    "meals": "Meals",
+    "photos": "Photos",
+    "timers": "Timers",
+    "notes": "Notes"
+  },
+  "statusBar": {
+    "title": "Remote",
+    "settingsAriaLabel": "Settings",
+    "hubConnected": "Connected to Home Screens",
+    "hubDisconnected": "Can't reach Home Screens"
+  },
+  "connectionBanner": {
+    "unreachable": "Can't reach Home Screens. Check that this phone is on the home Wi-Fi and Home Screens is turned on.",
+    "restarting": "Home Screens is restarting. Reconnecting in about 20 seconds…",
+    "rebooting": "Home Screens is restarting. Reconnecting in about a minute…"
+  },
+  "backupReminder": {
+    "daysAgoSingular": "You haven't backed up in {n} day.",
+    "daysAgoPlural": "You haven't backed up in {n} days.",
+    "backupButton": "Back up now",
+    "dismissAriaLabel": "Dismiss",
+    "autoFailed": "The automatic backup did not work. Open Settings on a computer to see why.",
+    "autoNotSent": "Your backup was saved but could not be sent to your storage folder. Open Settings on a computer to see why."
+  },
+  "updateAvailable": {
+    "message": "Update available: v{version}",
+    "dismissAriaLabel": "Dismiss",
+    "hint": "Install it from the editor on a computer, under Maintenance > System & updates.",
+    "openEditor": "Open the editor"
+  },
+  "displayHero": {
+    "stateActive": "Active",
+    "stateDimmed": "Dimmed",
+    "stateAsleep": "Asleep",
+    "stateOffline": "Offline",
+    "updatedTimeAgo": "Updated {ago}",
+    "lastSeenTimeAgo": "Last seen {ago}",
+    "screenIndex": "Screen {current} of {total}",
+    "waiting": "Waiting for the wall…",
+    "unreachable": "Can't reach the wall",
+    "notConnectedTitle": "This wall hasn't connected yet",
+    "notConnectedHint": "Make sure it's turned on, or open Home Screens on a computer to finish setting it up.",
+    "theDisplay": "The wall",
+    "allHeading": "Every wall",
+    "rowNotConnected": "Hasn't connected yet",
+    "pickOneHint": "Pick one wall to change its screen or profile.",
+    "controlsPaused": "Controls are paused until it reconnects."
+  },
+  "screenControls": {
+    "prevAriaLabel": "Previous screen",
+    "nextAriaLabel": "Next screen"
+  },
+  "quickActions": {
+    "wakeDisplay": "Wake the wall",
+    "sleepDisplay": "Put the wall to sleep",
+    "wakeAll": "Wake every wall",
+    "sleepAll": "Put every wall to sleep",
+    "sendAlert": "Send alert",
+    "waitingFor": "Waiting for {name}…",
+    "waitingForAll": "Waiting for the walls…",
+    "waitingForUnnamed": "Waiting for the wall…"
+  },
+  "brightnessCard": {
+    "label": "Brightness",
+    "valueAriaLabel": "Brightness {percent}%",
+    "unknownAriaLabel": "Brightness, not reported yet"
+  },
+  "profileSwitcher": {
+    "heading": "Profiles",
+    "noProfile": "All screens",
+    "scheduledNote": "{profile} is on a schedule right now. What you pick here starts when it ends."
+  },
+  "displayPicker": {
+    "targeting": "Send to",
+    "allLabel": "Every wall"
+  },
+  "mobileColorPicker": {
+    "colorLabel": "Color",
+    "customColorTitle": "Custom color"
+  },
+  "choresTab": {
+    "header": "Chores",
+    "headerFor": "{name}'s chores",
+    "switchHint": "Not {name}? Tap your name to switch.",
+    "subNav": {
+      "today": "Today",
+      "manage": "Manage",
+      "rewards": "Rewards"
+    },
+    "empty": {
+      "title": "No chores set up yet",
+      "description": "Switch to Manage to add family members and chores.",
+      "kidTitle": "No chores yet",
+      "kidDescription": "Ask a grown-up to add chores from their phone.",
+      "setUpButton": "Set up chores"
+    },
+    "warningDismissAriaLabel": "Dismiss warning",
+    "overspentOne": "{name} already spent those tickets, so the balance is now {balance}. 1 more ticket has to be earned before the next reward.",
+    "overspentMany": "{name} already spent those tickets, so the balance is now {balance}. {owed} more tickets have to be earned before the next reward.",
+    "overspentSomeone": "Someone",
+    "memberAriaLabel": "{name}",
+    "memberAriaLabelAllDone": "{name} (all done)",
+    "history": {
+      "editingPrefix": "You're checking off ",
+      "editingNote": "This shows today's chore list, so chores you added recently can look missed.",
+      "lockedMessage": "Ask a grown-up to add chores you missed.",
+      "editingSuffix": ". Tickets still count toward today."
+    },
+    "progress": {
+      "completion": "{done}/{total} complete",
+      "allDone": "All done!"
+    },
+    "noChoresToday": "No chores today!",
+    "ticketCountSingular": "{n} ticket",
+    "ticketCountPlural": "{n} tickets",
+    "choreAriaLabelMarkComplete": "Mark complete: {chore}",
+    "choreAriaLabelCompleted": "Completed: {chore}",
+    "dayToggle": {
+      "ariaLabel": "Which day to show",
+      "yesterday": "Yesterday",
+      "today": "Today"
+    },
+    "notToday": {
+      "chip": "Not today",
+      "ariaLabel": "{chore}, not today"
+    },
+    "bonus": {
+      "sectionHint": "Extra tickets. Grab a job to keep it, or do one everyone can.",
+      "grab": "Grab it",
+      "grabAriaLabel": "Grab {chore} for {tickets}",
+      "letGo": "Let it go",
+      "onIt": "{name}'s on it",
+      "didIt": "{name} did it",
+      "youGrabbedIt": "You grabbed it. Tick it when you're done.",
+      "youGotIt": "You got it! +{n}",
+      "refused": {
+        "grabbed": "{name} is already on that one.",
+        "taken": "{name} already did that one.",
+        "limit": "{name} needs to finish or let go of their other bonus chore first.",
+        "notYours": "That bonus chore isn't for {name}.",
+        "notToday": "That bonus chore isn't on today.",
+        "limitMany": "{name} needs to finish or let go of another bonus chore first."
+      },
+      "limitLine": "Finish your grab first, or tick this if it's done.",
+      "youDidItOn": "You did it {day}",
+      "youDidItOnDate": "You did it on {day}",
+      "didItOn": "{name} did it {day}",
+      "didItOnDate": "{name} did it on {day}",
+      "limitLineMany": "Finish one of your grabs first, or tick this if it's done.",
+      "yours": "Yours",
+      "didItToday": "{name} did it today",
+      "youDidItToday": "You did it today",
+      "youreOnIt": "You're on it"
+    },
+    "dayMenu": {
+      "didIt": "{name} did it",
+      "notDone": "{name} didn't do it after all",
+      "notTodayFor": "Not today for {name}",
+      "notTodayHint": "No tickets, and it won't count against {name}",
+      "notTodayEveryone": "Not today for everyone",
+      "notTodayEveryoneHint": "Everyone who hasn't done it yet",
+      "undoNotToday": "It's on today for {name} after all",
+      "letGoOf": "Let go of {name}'s grab",
+      "putBack": "Put it back",
+      "putBackHint": "Open it up for grabs again",
+      "open": "More for {chore}",
+      "onTodayEveryone": "It's on today for everyone after all"
+    },
+    "putBackConfirm": {
+      "title": "Put it back?",
+      "description": "{chore} opens up again. Tickets already earned for it stay earned."
+    },
+    "loadError": "Couldn't load your chores. Check that Home Screens is on and try again.",
+    "goalLine": {
+      "moreToGoSingular": "{n} ticket to go",
+      "moreToGoPlural": "{n} tickets to go",
+      "ready": "Enough saved!",
+      "ariaLabel": "Saving for {name}. Open Rewards",
+      "label": "Saving for {name}"
+    },
+    "steps": {
+      "show": "How to do {chore}",
+      "hide": "Hide the steps for {chore}"
+    },
+    "dayComplete": {
+      "title": "All done, {name}!",
+      "close": "Nice!",
+      "summaryChores": {
+        "one": "{done} of {count} chore",
+        "other": "{done} of {count} chores"
+      },
+      "summaryTickets": {
+        "one": "earned 1 ticket today",
+        "other": "earned {count} tickets today"
+      }
+    }
+  },
+  "choreHistoryNav": {
+    "jumpToTodayAriaLabel": "Jump to today",
+    "todayButton": "Back to today",
+    "tileAriaLabel": "View {date}, {earned} of {total} kids earned all their chores",
+    "tileAriaLabelEmpty": "View {date}, no chores",
+    "earlierButton": "Earlier",
+    "captionToday": "So far today: {earned} of {total} finished all their chores",
+    "captionPast": "{date}: {earned} of {total} finished all their chores",
+    "captionPastNone": "{date}: nothing was checked off"
+  },
+  "choresManage": {
+    "tabs": {
+      "chores": "Chores",
+      "members": "Family"
+    },
+    "chores": {
+      "editAriaLabel": "Edit {name}",
+      "addButton": "Add chore"
+    },
+    "choreForm": {
+      "titleNew": "New chore",
+      "titleEdit": "Edit chore",
+      "nameLabel": "Name",
+      "namePlaceholder": "Chore name…",
+      "iconLabel": "Icon",
+      "ticketsLabel": "Tickets",
+      "ticketsHint": "How many tickets a kid earns for doing this chore. Tickets buy rewards.",
+      "frequencyLabel": "Frequency",
+      "timeOfDayLabel": "Time of day",
+      "dateLabel": "Date",
+      "daysLabel": "Days",
+      "assignToLabel": "Assign to",
+      "weeklyScheduleLabel": "Weekly schedule",
+      "rotationLabel": "Rotation",
+      "addSubmit": "Add chore",
+      "deleteButton": "Delete chore",
+      "grabRulesNote": "How many one person can grab, and when a grab ends, are set for the whole household, under Bonus in Manage."
+    },
+    "starter": {
+      "cardTitle": "Start with ready-made chores",
+      "cardDescription": "{count} everyday chores, sorted by time of day. Pick the ones your house does and change anything later.",
+      "cardButton": "Pick from the list",
+      "cardNoMembers": "Add the people in your house first, then pick chores for them.",
+      "cardNoMembersButton": "Add family members",
+      "writeYourOwn": "Write your own",
+      "link": "Add from the starter list"
+    }
+  },
+  "mealsTab": {
+    "header": "Meals",
+    "loading": "Loading meals…",
+    "settingsButtonAriaLabel": "Open meal settings",
+    "settingsButtonTitle": "Settings",
+    "weekLabel": {
+      "thisWeek": "This week"
+    },
+    "subNav": {
+      "week": "Week",
+      "plan": "Plan",
+      "board": "Effort Board",
+      "library": "Library",
+      "grocery": "Grocery"
+    },
+    "weekNav": {
+      "prevAriaLabel": "Previous week",
+      "nextAriaLabel": "Next week",
+      "todayButton": "Today"
+    },
+    "confirm": {
+      "clearWeek": {
+        "title": "Clear plan?",
+        "description": "This will remove all planned meals for this week.",
+        "descriptionMealie": "This will remove all planned meals for this week, in Mealie too.",
+        "descriptionDates": "This will remove all planned meals for {range}.",
+        "descriptionMealieDates": "This will remove all planned meals for {range}, in Mealie too.",
+        "confirmLabel": "Clear week"
+      },
+      "deleteMeal": {
+        "description": "This will also remove it from any planned slots.",
+        "descriptionPlanned": "It's planned for {days}. Deleting it takes it off the plan too.",
+        "moreDays": {
+          "one": "{count} more day",
+          "other": "{count} more days"
+        }
+      },
+      "suggestWeek": {
+        "title": "Replace this week's meals?",
+        "description": "Suggest picks new meals for the whole week. The meals already planned for this week will be replaced.",
+        "titleDates": "Replace the meals for {range}?",
+        "descriptionDates": "Suggest picks new meals for the whole week. The meals already planned for {range} will be replaced.",
+        "confirmLabel": "Replace meals"
+      },
+      "copyWeek": {
+        "title": "Replace this week with last week's meals?",
+        "description": "The meals already planned for this week will be replaced by last week's.",
+        "descriptionMealie": "The meals already planned for this week will be replaced by last week's, in Mealie too.",
+        "titleDates": "Replace {range} with the meals from {from}?",
+        "descriptionDates": "The meals already planned for {range} will be replaced by the ones from {from}.",
+        "descriptionMealieDates": "The meals already planned for {range} will be replaced by the ones from {from}, in Mealie too.",
+        "confirmLabel": "Replace meals"
+      }
+    },
+    "weekView": {
+      "todayBadge": "Today",
+      "notPlanned": "{slot} - Not planned",
+      "activeNowSuffix": " • Now",
+      "empty": {
+        "title": "No meals planned this week",
+        "titleDates": "No meals planned for {range}",
+        "description": "Switch to Plan to start adding meals.",
+        "planButton": "Plan meals"
+      }
+    },
+    "library": {
+      "searchPlaceholder": "Search meals…",
+      "hint": "Tap a meal to change it, or the screen button to show it on the wall.",
+      "filterByAriaLabel": "Filter by {label}",
+      "empty": {
+        "titleNoMeals": "No meals yet",
+        "titleNoMatches": "No matches",
+        "hintNoMeals": "Tap the + button to add your first meal.",
+        "hintNoMatches": "Try a different search or filter."
+      },
+      "favoriteAddAriaLabel": "Add to favorites",
+      "favoriteRemoveAriaLabel": "Remove from favorites",
+      "fabAriaLabel": "Add new meal",
+      "filters": {
+        "all": "All",
+        "favorites": "Favorites",
+        "side": "Sides",
+        "dessert": "Desserts",
+        "drink": "Drinks",
+        "quick": "Quick",
+        "healthy": "Healthy",
+        "comfort": "Comfort",
+        "kid-friendly": "Kid-friendly"
+      }
+    },
+    "loadError": "Couldn't load your meals. Check that Home Screens is on and try again.",
+    "duration": {
+      "minutes": "{minutes}m",
+      "hours": "{hours}h",
+      "hoursMinutes": "{hours}h {minutes}m"
+    },
+    "notice": {
+      "copied": "Copied last week's meals.",
+      "cleared": "Cleared this week's meals.",
+      "removed": "Took {name} off.",
+      "clearedDates": "Cleared the meals for {range}.",
+      "copiedDates": "Copied the meals from {from}.",
+      "suggested": "Suggested meals for this week.",
+      "suggestedDates": "Suggested meals for {range}.",
+      "changed": "Changed to {name}.",
+      "clearedMeal": {
+        "one": "Took {name} off, and the dish with it.",
+        "other": "Took {name} off, and the {count} dishes with it."
+      },
+      "deleted": "Deleted {name}.",
+      "undo": "Undo"
+    },
+    "showOnWall": {
+      "button": "Show on the wall",
+      "ariaLabel": "Show {meal} on the wall",
+      "sent": "Showing {meal} on {where}.",
+      "takeDown": "Take it down",
+      "takenDown": "Took {meal} off {where}.",
+      "pickTitle": "Which wall?",
+      "pickHint": "This phone will remember your pick for recipes. To send one somewhere else, pick that wall on the Control tab.",
+      "everyWall": "every wall",
+      "theWall": "the wall",
+      "failed": "Couldn't reach the wall. Try again.",
+      "mealieFailed": "Couldn't get that recipe from Mealie. Try again.",
+      "gone": "That recipe isn't here anymore."
+    }
+  },
+  "mealForm": {
+    "descriptionLabel": "What's in it",
+    "descriptionPlaceholder": "e.g. Chicken, rice, peas",
+    "titleNew": "New meal",
+    "titleEdit": "Edit meal",
+    "addSubmit": "Add meal",
+    "deleteButton": "Delete meal",
+    "nameLabel": "Meal name",
+    "namePlaceholder": "e.g. Chicken stir fry",
+    "prepTimeLabel": "Prep time",
+    "cookTimeLabel": "Cook time",
+    "minPlaceholder": "min",
+    "servingsLabel": "Servings",
+    "servingsPlaceholder": "4",
+    "difficultyLabel": "Difficulty",
+    "kindLabel": "Kind of dish",
+    "tagsLabel": "Tags",
+    "ingredientsLabel": "Ingredients",
+    "ingredientNamePlaceholder": "Name",
+    "ingredientAmountPlaceholder": "Amount",
+    "removeIngredientAriaLabel": "Remove ingredient",
+    "addIngredientButton": "Add ingredient",
+    "recipeUrlLabel": "Recipe link",
+    "recipeUrlPlaceholder": "https://...",
+    "notesLabel": "Notes",
+    "notesPlaceholder": "Any notes about this meal…",
+    "favoriteOn": "Favorited",
+    "favoriteOff": "Add to favorites"
+  },
+  "mealsPlan": {
+    "actions": {
+      "suggest": "Suggest",
+      "suggestAriaLabel": "Suggest random meals",
+      "suggestMealieAriaLabel": "Fill the empty teas with recipes from Mealie",
+      "copyLastWeek": "Copy last week",
+      "copyLastWeekAriaLabel": "Copy last week's plan",
+      "clear": "Clear",
+      "clearAriaLabel": "Clear all planned meals"
+    },
+    "empty": {
+      "title": "No meals in your library",
+      "description": "Add meals to your library first, then plan your week.",
+      "addMealsButton": "Add meals"
+    },
+    "slot": {
+      "addMeal": "Add meal",
+      "planSlotAriaLabel": "Plan {slot} for {day}",
+      "mealFallback": "meal",
+      "changeMealAriaLabel": "Change {meal} for {slot}",
+      "moreCoursesAriaLabel": {
+        "one": "and 1 more dish",
+        "other": "and {count} more dishes"
+      }
+    },
+    "picker": {
+      "title": "Choose a meal",
+      "emptyLibraryTitle": "No saved meals yet",
+      "emptyLibrary": "Type one above for tonight, or save the meals you cook often.",
+      "typePlaceholder": "Find a meal or type one in",
+      "searchLabel": "Search your meals or type one in",
+      "subtitle": "{slot} · {day}"
+    }
+  },
+  "mealsBoard": {
+    "chosenHeading": "Today's meals",
+    "choosingFor": "Choosing for {slot}",
+    "takenOut": "Taken out",
+    "useBy": "Use by",
+    "useByAria": "Use by for {meal}",
+    "mealieUnavailable": "The meal board works with the Home Screens plan. Switch back from meal settings to use it.",
+    "pickTimePrompt": "When will you eat {meal} ({slot})?",
+    "pickTimeAria": "Serving time",
+    "pickTimeButton": "Choose for {time}",
+    "cancel": "Cancel",
+    "listHeading": "This week's plan by effort",
+    "aimsHeading": "Weekly aims",
+    "aimAria": "Aim for {list}"
+  },
+  "mealsGrocery": {
+    "itemsCountSingular": "{checked} of {total} item",
+    "itemsCountPlural": "{checked} of {total} items",
+    "shareButton": "Share",
+    "autoGeneratedHint": "Auto-generated from this week's meals",
+    "autoGeneratedHintDates": "Auto-generated from the meals for {range}",
+    "shareHeading": "Grocery list",
+    "shareCompleteMessage": "Grocery list is complete!",
+    "withoutIngredients": {
+      "one": "{count} planned meal has no ingredients yet: {names}",
+      "other": "{count} planned meals have no ingredients yet: {names}"
+    },
+    "moreMeals": {
+      "one": "{count} more",
+      "other": "{count} more"
+    },
+    "empty": {
+      "title": "No grocery items",
+      "description": "Plan meals with ingredients to see your shopping list."
+    },
+    "alsoOn": "Also on {list}",
+    "openInLists": "Open in Lists"
+  },
+  "mealsSettings": {
+    "ariaLabel": "Meal settings",
+    "title": "Meal settings",
+    "slots": {
+      "heading": "Meal slots",
+      "description": "Which meals do you plan? This changes what the wall and the editor show.",
+      "toggleAriaLabelEnabled": "{label}, enabled",
+      "toggleAriaLabelDisabled": "{label}, disabled"
+    },
+    "weekStart": {
+      "heading": "Week starts on",
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "hint": "Only for the meal plan. Calendars on the wall have their own setting for the first day."
+    },
+    "timeFormat": {
+      "heading": "Time format",
+      "description": "Used everywhere meals are shown.",
+      "twelveHourLabel": "12-hour",
+      "twentyFourHourLabel": "24-hour",
+      "followLabel": "Same as the clock"
+    },
+    "defaultTimes": {
+      "heading": "Default serving times",
+      "description": "Used when a planned meal doesn't have its own time. Leave blank for slots that vary.",
+      "clear": "Clear",
+      "clearAriaLabel": "Clear default time for {name}",
+      "timeInputAriaLabel": "Default time for {name}"
+    },
+    "planSource": {
+      "heading": "Your meal plan lives in",
+      "homeScreens": "Home Screens",
+      "mealie": "Mealie",
+      "notConnectedNote": "Mealie is a separate recipe app some families use. If yours does, connect it in Settings on the computer. If not, there's nothing to do here.",
+      "connectedNote": "Mealie is connected to the {household} household. Choose it to plan with the recipes and plan you keep there.",
+      "connectedNoteNoName": "Mealie is connected. Choose it to plan with the recipes and plan you keep there.",
+      "onNote": "With Mealie, meals come from Mealie here and on the wall, and what you plan here saves to Mealie. Your Home Screens plan is kept, and comes back if you switch back.",
+      "switchingToMealieNote": "After you save, meals come from Mealie here and on the wall, and what you plan here saves to Mealie. Your Home Screens plan is kept, and comes back if you switch back.",
+      "switchingToHomeNote": "After you save, the phone and the wall go back to the Home Screens plan you had before. Nothing in Mealie changes."
+    }
+  },
+  "rewardForm": {
+    "titleNew": "New reward",
+    "titleEdit": "Edit reward",
+    "addSubmit": "Add reward",
+    "deleteButton": "Delete reward",
+    "iconLabel": "Icon",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Extra screen time",
+    "ticketCostLabel": "Ticket cost",
+    "ticketCostPlaceholder": "10",
+    "enabledLabel": "Enabled",
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "descriptionLabel": "Description (optional)",
+    "descriptionPlaceholder": "Short description…",
+    "availableToLabel": "Available to",
+    "everyone": "Everyone",
+    "deleteConfirm": {
+      "description": "Rewards already given stay in the history.",
+      "goalClears": {
+        "one": "That goal will be cleared.",
+        "other": "Their goals will be cleared."
+      }
+    },
+    "saverOne": "{names} is saving for this.",
+    "saverMany": "{names} are saving for this.",
+    "hiddenWithSavers": {
+      "one": "{names} won't see their goal while this is hidden.",
+      "other": "{names} won't see their goals while this is hidden."
+    },
+    "whyNoSave": "Give the reward a name to save."
+  },
+  "alertSender": {
+    "title": "Send alert",
+    "closeAriaLabel": "Close alert sender",
+    "typeInfo": "Info",
+    "typeWarning": "Warning",
+    "typeUrgent": "Urgent",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Optional",
+    "messageLabel": "Message",
+    "messagePlaceholder": "What should the wall show?",
+    "durationLabel": "Duration",
+    "duration10s": "10 sec",
+    "duration30s": "30 sec",
+    "duration1Min": "1 min",
+    "duration5Min": "5 min",
+    "durationPersistent": "Persistent",
+    "sendButton": "Send alert",
+    "sendingButton": "Sending…",
+    "sentButton": "Sent!",
+    "failedButton": "Didn't send, try again",
+    "clearOnDisplay": "Clear alerts on {name}",
+    "clearOnAll": "Clear alerts on every wall",
+    "clearingButton": "Clearing…",
+    "showingNow": "({count} showing now)",
+    "clearOnUnnamed": "Clear alerts on the wall"
+  },
+  "rewardsView": {
+    "changedElsewhere": "Someone else changed the rewards. Your last change wasn't saved. Please try it again.",
+    "nav": {
+      "redeem": "Redeem",
+      "rewards": "Edit list",
+      "balances": "Balances",
+      "history": "History"
+    },
+    "ticketCountSingular": "{n} ticket",
+    "ticketCountPlural": "{n} tickets",
+    "redeem": {
+      "balanceLabel": "tickets available",
+      "availableHeading": "Available rewards",
+      "empty": "No rewards set up yet",
+      "memberFallback": "this person",
+      "confirmTitle": "Redeem {name}?",
+      "confirmDescriptionSingular": "This will use {cost} ticket from {memberName}'s balance. Remaining: {remaining}",
+      "confirmDescriptionPlural": "This will use {cost} tickets from {memberName}'s balance. Remaining: {remaining}",
+      "confirmLabelSingular": "Redeem for {cost} ticket",
+      "confirmLabelPlural": "Redeem for {cost} tickets",
+      "emptyKid": "No rewards yet. A grown-up can add some from their phone.",
+      "balanceLabelNamed": {
+        "one": "ticket for {name}",
+        "other": "tickets for {name}"
+      },
+      "switchHint": "Not {name}? Pick your name on the Today tab.",
+      "refused": "That didn't go through. There aren't enough tickets for it any more.",
+      "failed": "That didn't go through. Try again.",
+      "goalClears": "This is what {name} is saving for. The goal is cleared once it's redeemed.",
+      "goalFurther": "{goal} will be {n} tickets away after this.",
+      "gotIt": "{name} got {reward}.",
+      "gotItKid": "You got {reward}! Show a grown-up.",
+      "noTicketsHint": "Do your chores on the Today tab to earn tickets.",
+      "alreadyGot": "{name} already got {reward} a moment ago.",
+      "alreadyGotKid": "You already got {reward} a moment ago!",
+      "changed": "{name}'s tickets changed just now. Have another look."
+    },
+    "manage": {
+      "heading": "Rewards",
+      "countSingular": "{n} reward",
+      "countPlural": "{n} rewards",
+      "everyone": "Everyone",
+      "disabled": "Disabled",
+      "memberCountSingular": "{n} person",
+      "memberCountPlural": "{n} people",
+      "addButton": "Add reward"
+    },
+    "balances": {
+      "heading": "Ticket balances",
+      "adjustDownAriaLabel": "Subtract a ticket from {name}",
+      "adjustUpAriaLabel": "Add a ticket to {name}"
+    },
+    "goal": {
+      "heading": "Saving for",
+      "pick": "Pick something to save for",
+      "progressSingular": "{have} of {cost} tickets · {n} more to go",
+      "progressPlural": "{have} of {cost} tickets · {n} more to go",
+      "reached": "Enough tickets! Tap to redeem.",
+      "change": "Change",
+      "changeAriaLabel": "Saving for {name}. Change what to save for",
+      "savingChip": "Saving",
+      "sheetTitle": "Save for…",
+      "sheetHint": "{name}'s tickets count towards this. After {name} gets it, pick something new.",
+      "sheetEmpty": "No rewards to save for yet.",
+      "stop": "Stop saving",
+      "headingFor": "{name} is saving for",
+      "pickFor": "Pick something for {name} to save for",
+      "sheetTitleFor": "A goal for {name}",
+      "stopFor": "Stop {name}'s goal",
+      "redeemAriaLabel": "Enough saved for {name}. Redeem it",
+      "reachedFor": "{name} has enough. Tap to give it."
+    },
+    "adjust": {
+      "button": "Give or take tickets…",
+      "title": "Give or take tickets",
+      "hint": "Pick who, how many, and say why.",
+      "less": "One fewer",
+      "more": "One more",
+      "ticketsLabel": {
+        "one": "ticket",
+        "other": "tickets"
+      },
+      "eachLabel": {
+        "one": "ticket each",
+        "other": "tickets each"
+      },
+      "reasonPlaceholder": "Why? (optional)",
+      "reasonHint": "Shows up in their ticket history.",
+      "pickSomeone": "Pick someone",
+      "chooseHowMany": "Choose how many",
+      "manyPeople": "{count} people",
+      "give": "Give {amount} to {names}",
+      "take": "Take {amount} from {names}",
+      "shortOne": "{name} only has {n}, so that's all that comes off.",
+      "shortMany": "{names} don't have that many; they'll go down to 0.",
+      "nothingToTake": "{names} has no tickets to take",
+      "reasonTrimmed": "Only the first {max} letters fit."
+    },
+    "tickets": {
+      "earned": "earned",
+      "spent": "spent",
+      "adjusted": "from grown-ups",
+      "window": "Last 30 days",
+      "empty": "No tickets have moved yet.",
+      "failed": "Couldn't load the ticket history. Check that Home Screens is on and try again.",
+      "removedChore": "A chore that was removed",
+      "tookOne": "A grown-up took some",
+      "gaveSome": "A grown-up gave some",
+      "rewardLine": "Reward",
+      "bonusLine": "Bonus",
+      "grownUpLine": "Grown-up",
+      "bucket": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "thisWeek": "This week",
+        "earlier": "Earlier"
+      },
+      "gaveAdmin": "Given by a grown-up",
+      "tookAdmin": "Taken by a grown-up"
+    }
+  },
+  "settingsSheet": {
+    "title": "Settings",
+    "closeAriaLabel": "Close settings",
+    "system": {
+      "heading": "System",
+      "errorFailedToLoad": "Couldn't load this. Check that Home Screens is on and try again.",
+      "hostLabel": "Name on the network",
+      "uptimeLabel": "Uptime",
+      "memoryLabel": "Memory",
+      "diskLabel": "Disk"
+    },
+    "theme": {
+      "heading": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "data": {
+      "heading": "Data",
+      "backup": {
+        "label": "Back up everything",
+        "savedLabel": "Backup saved",
+        "busyLabel": "Downloading…",
+        "description": "Download your family's chores, meals, rewards and pictures"
+      },
+      "restore": {
+        "label": "Restore a backup",
+        "busyLabel": "Restoring…",
+        "doneLabel": "Restored",
+        "failedLabel": "Couldn't restore that backup. Try again.",
+        "idleDescription": "Upload a backup file from this phone",
+        "confirmingDescription": "Everything on Home Screens now is replaced with what is in the backup.",
+        "doneWithoutKeysLabel": "Restored, keys not included",
+        "doneWithoutKeysDescription": "Your keys and accounts stayed as they are. Add them back in the editor.",
+        "confirmTitle": "Restore this backup?",
+        "confirmButton": "Restore"
+      }
+    },
+    "power": {
+      "heading": "Power",
+      "restartService": {
+        "label": "Restart Home Screens",
+        "description": "Fixes most glitches. Nothing you set up is lost.",
+        "confirmTitle": "Restart Home Screens?",
+        "confirmBody": "The wall goes blank for a moment and this remote reconnects in about 20 seconds.",
+        "confirmButton": "Restart"
+      },
+      "reboot": {
+        "label": "Restart everything",
+        "description": "Turns the whole thing off and on. Takes about a minute.",
+        "confirmTitle": "Restart everything?",
+        "confirmBody": "Everything stops while it restarts. This remote reconnects in about a minute.",
+        "confirmButton": "Restart everything"
+      },
+      "restartNeeded": {
+        "title": "Restart to finish the update",
+        "description": "Part of the last update only starts working after everything restarts.",
+        "button": "Restart now"
+      }
+    },
+    "family": {
+      "description": "Manage the people in your household."
+    },
+    "grownUpLock": {
+      "body": {
+        "one": "The walls and the chores page won't take the grown-up code for {count} more minute.",
+        "other": "The walls and the chores page won't take the grown-up code for {count} more minutes."
+      }
+    },
+    "grownUpCode": {
+      "on": "On. The wall asks for it before tickets are spent.",
+      "off": "Off. Set one so the wall asks before tickets are spent."
+    }
+  },
+  "photosTab": {
+    "header": "Photos",
+    "select": "Select",
+    "selectedCount": {
+      "one": "{count} selected",
+      "other": "{count} selected"
+    },
+    "selectAll": "Select all",
+    "selectNone": "Select none",
+    "foldersLabel": "Folders",
+    "mainFolderTab": "Main folder",
+    "onWall": "On the wall",
+    "newFolder": "New folder",
+    "showingOn": "Showing on {walls}",
+    "notOnWall": "Not on the wall",
+    "notOnWallHint": "{contents}. To show them, choose this folder for a slideshow from a computer.",
+    "notOnWallShort": "Not on the wall · {contents}",
+    "unnamedWall": "Untitled screen",
+    "unnamedScreen": "untitled",
+    "empty": "Empty",
+    "what": {
+      "photos": {
+        "one": "1 photo",
+        "other": "{count} photos"
+      },
+      "videos": {
+        "one": "1 video",
+        "other": "{count} videos"
+      },
+      "mixed": {
+        "one": "1 photo or video",
+        "other": "{count} photos and videos"
+      }
+    },
+    "photosAndVideos": "{photos} and {videos}",
+    "photoLabel": "Photo {n}",
+    "videoLabel": "Video {n}",
+    "addButton": "Add photos and videos",
+    "addFromGoogle": "Google Photos",
+    "addFromICloud": "iCloud link",
+    "space": "Photos and videos use {size}. {free} free on Home Screens.",
+    "spaceNoFree": "Photos and videos use {size}.",
+    "spaceLow": "Almost full: {free} left on Home Screens. Delete photos you don't need to make room.",
+    "emptyTitle": "Nothing in {folder} yet",
+    "emptyHint": "Add photos or videos from this phone.",
+    "loadFailed": "Couldn't load your photos. Check that Home Screens is on and try again.",
+    "showsOn": {
+      "one": "It'll show on {walls}.",
+      "other": "They'll show on {walls}."
+    },
+    "folderNotOnWall": "This folder isn't on the wall yet.",
+    "slideshowPhotosOnly": "The slideshow for {folder} only plays photos.",
+    "slideshowVideosOnly": "The slideshow for {folder} only plays videos.",
+    "upload": {
+      "progress": "Adding {current} of {total}",
+      "left": "{size} to go",
+      "shrinking": "Big photos are made smaller first, so they send faster.",
+      "added": {
+        "one": "1 added.",
+        "other": "{count} added."
+      },
+      "failedHeading": {
+        "one": "1 couldn't be added",
+        "other": "{count} couldn't be added"
+      },
+      "tooBig": "{name} is bigger than {size}.",
+      "notMedia": "{name} isn't a photo or video the wall can show.",
+      "wontPlay": "{name} is a kind of video the wall can't play. If it came from an iPhone, choose Most Compatible in Settings > Camera > Formats.",
+      "failed": "{name} couldn't be sent. Try again.",
+      "close": "Close",
+      "showNow": "Show it on the wall now"
+    },
+    "showOnWall": "Show on the wall",
+    "show": {
+      "sent": "Showing on {where} for a minute.",
+      "everyWall": "every wall",
+      "theWall": "the wall",
+      "failed": "Couldn't reach the wall. Try again.",
+      "gonePhoto": "That photo isn't here anymore.",
+      "goneVideo": "That video isn't here anymore."
+    },
+    "viewer": {
+      "label": "Photo",
+      "count": "{n} of {total}",
+      "added": "Added {date}",
+      "videoDetails": "Video · {size}",
+      "alone": {
+        "screen": "Background of the {screen} screen",
+        "dayRule": "Used by a day rule on the {screen} screen",
+        "module": "Shown on its own on the {screen} screen",
+        "other": "Used in the settings"
+      },
+      "aloneNote": {
+        "screen": "It can't be deleted while it's a background. Change the background from a computer first.",
+        "dayRule": "It can't be deleted while a day rule uses it. Change the rule from a computer first.",
+        "module": "It can't be deleted while a screen shows it. Change that screen from a computer first.",
+        "other": "It can't be deleted while something uses it. Change that from a computer first."
+      },
+      "onlyPhoto": "This is the only photo in the {walls} slideshow. Add another one before you delete or move it.",
+      "onlyVideo": "This is the only video in the {walls} slideshow. Add another one before you delete or move it.",
+      "onlyPhotoAnywhere": "This is the only photo a slideshow has left. Add another one before you delete or move it.",
+      "onlyVideoAnywhere": "This is the only video a slideshow has left. Add another one before you delete or move it."
+    },
+    "move": "Move",
+    "moveSheet": {
+      "title": "Move {what} to",
+      "here": "You're here",
+      "newFolder": "New folder"
+    },
+    "movedTo": {
+      "one": "Moved to {folder}.",
+      "other": "{count} moved to {folder}."
+    },
+    "moveFailed": "The move didn't work. Try again.",
+    "deletePhotoTitle": "Delete this photo?",
+    "deleteVideoTitle": "Delete this video?",
+    "deleteManyTitle": "Delete {what}?",
+    "deleteManyButton": "Delete {what}",
+    "deletePhotoOnWall": "It comes off the {walls} slideshow and out of the photo library for good.",
+    "deleteVideoOnWall": "It comes off the {walls} slideshow and out of the photo library for good.",
+    "deletePhotoOffWall": "It comes out of the photo library for good.",
+    "deleteVideoOffWall": "It comes out of the photo library for good.",
+    "deleteManyOnWall": "They come off the {walls} slideshow and out of the photo library for good.",
+    "deleteManyOffWall": "They come out of the photo library for good.",
+    "photoDeleted": "Photo deleted",
+    "videoDeleted": "Video deleted",
+    "deleteFailed": "Couldn't delete it. Try again.",
+    "deleteRefused": "It's still needed on the wall, so it stayed.",
+    "deleted": {
+      "one": "1 deleted.",
+      "other": "{count} deleted."
+    },
+    "keptLast": {
+      "one": "1 stayed so the {walls} slideshow isn't empty.",
+      "other": "{count} stayed so no slideshow is left empty."
+    },
+    "keptLastAnywhere": {
+      "one": "1 stayed so a slideshow isn't empty.",
+      "other": "{count} stayed so no slideshow is left empty."
+    },
+    "keptAlone": {
+      "one": "1 is used on a screen and stayed.",
+      "other": "{count} are used on a screen and stayed."
+    },
+    "staysLast": {
+      "one": "1 stays so the {walls} slideshow isn't empty.",
+      "other": "{count} stay so no slideshow is left empty."
+    },
+    "staysLastAnywhere": {
+      "one": "1 stays so a slideshow isn't empty.",
+      "other": "{count} stay so no slideshow is left empty."
+    },
+    "staysAlone": {
+      "one": "1 is used on a screen and stays.",
+      "other": "{count} are used on a screen and stay."
+    },
+    "deleteFailedCount": {
+      "one": "1 couldn't be deleted. Try again.",
+      "other": "{count} couldn't be deleted. Try again."
+    },
+    "folderMenu": {
+      "label": "Folder options",
+      "rename": "Rename",
+      "newInside": "New folder inside {folder}",
+      "delete": "Delete folder",
+      "hasFiles": "Move or delete its {what} first.",
+      "hasFolders": "Delete the folders inside it first.",
+      "onWall": "This folder shows on {walls}. Choose another folder for it from a computer first."
+    },
+    "nameSheet": {
+      "newTitle": "New folder",
+      "renameTitle": "Rename {folder}",
+      "newName": "New name",
+      "create": "Create",
+      "startsOffWall": "It won't be on the wall until a slideshow uses it.",
+      "wallFollows": "It keeps showing on {walls} under its new name."
+    },
+    "savedAsHint": "Saved as {name}",
+    "folderCreated": "Folder created",
+    "failedCreateFolder": "Couldn't create the folder. Try again.",
+    "renamed": "Renamed to {name}",
+    "renameFailed": "Couldn't rename the folder. Try again.",
+    "deleteFolderTitle": "Delete the folder {folder}?",
+    "deleteFolderBody": "It's empty, so nothing on the wall changes.",
+    "deleteFolderButton": "Delete folder",
+    "folderDeleted": "Folder deleted",
+    "deleteFolderFailed": "Couldn't delete the folder. Try again.",
+    "imports": {
+      "googleTitle": "Add from Google Photos",
+      "googleIntro": "Pick photos in Google Photos, then come back here. They'll be added to {folder}.",
+      "googleOpen": "Open Google Photos",
+      "googlePreparing": "Getting Google Photos ready…",
+      "googleExpired": "Google Photos stopped waiting. Try again.",
+      "googleFailed": "Couldn't reach Google Photos. Try again.",
+      "icloudIntro": "Paste a Shared Album link, or a link from Copy iCloud Link in the Photos app. Everything in it is added to {folder}.",
+      "icloudPlaceholder": "Paste the link here",
+      "icloudAdd": "Add",
+      "icloudErrors": {
+        "invalid": "That doesn't look like an iCloud photo link.",
+        "expired": "That link has run out. Make a new one in the Photos app.",
+        "gone": "That album isn't shared anymore. Share it again in the Photos app and paste the new link.",
+        "busy": "Photos are still being added. Try again in a minute.",
+        "tooMany": "That's too many at once. Share fewer and try again.",
+        "lost": "Home Screens restarted while adding. Try again.",
+        "unreachable": "Couldn't reach iCloud. Try again."
+      },
+      "progress": "Adding {done} of {total}",
+      "nothingPicked": "Nothing was picked.",
+      "busy": "Photos are still being added. Try again in a minute.",
+      "tooMany": "That's too many at once. Pick fewer and try again.",
+      "lost": "Home Screens restarted while adding. Try again.",
+      "tryAgain": "Try again",
+      "couldNotAdd": {
+        "one": "1 couldn't be added.",
+        "other": "{count} couldn't be added."
+      }
+    },
+    "art": {
+      "onWall": "On the wall now",
+      "onWallAt": "On the wall now · {wall}",
+      "next": "Next painting",
+      "hide": "Don't show again",
+      "about": "About this painting",
+      "nextSent": "A new painting is on its way.",
+      "hidden": "You won't see {title} again.",
+      "undo": "Undo",
+      "failed": "That didn't work. Try again."
+    }
+  },
+  "slideshowControls": {
+    "title": "Slideshow",
+    "back": "Previous photo",
+    "next": "Next photo",
+    "pause": "Pause the slideshow",
+    "play": "Play the slideshow"
+  },
+  "choresKidView": {
+    "notConfigured": "No chores yet. Ask a grown-up to add a chore chart to the wall.",
+    "grownUpsLink": "Grown-ups: open the family remote"
+  },
+  "timers": {
+    "title": "Timers",
+    "quickTimer": "Quick timer",
+    "quickName": {
+      "one": "{minutes} minute timer",
+      "other": "{minutes} minute timer"
+    },
+    "start": "Start",
+    "sound": "Sound",
+    "routines": "Routines",
+    "newRoutine": "New routine",
+    "editRoutine": "Edit routine",
+    "emptyTitle": "No routines yet",
+    "emptyHint": "A routine is a step-by-step timer, like a morning routine: get dressed, brush teeth, make your bed. Make one and start it on the wall.",
+    "stepCount": "Step {current} of {total}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "skip": "Skip",
+    "stop": "Stop",
+    "addMinute": "+1 min",
+    "done": "Done!",
+    "deleteRoutine": "Delete",
+    "routineName": "Name",
+    "routineNamePlaceholder": "Morning routine",
+    "routineIcon": "Icon",
+    "viewLabel": "Timer look",
+    "viewRing": "Glow ring",
+    "viewFace": "Timer face",
+    "viewCascade": "Color fall",
+    "viewPath": "Star path",
+    "steps": "Steps",
+    "stepIcon": "Step icon",
+    "stepNamePlaceholder": "What to do",
+    "stepMinutes": "Minutes",
+    "waitForTap": "Wait for a Done tap",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeStep": "Remove step",
+    "addStep": "Add step",
+    "minutesShort": "{minutes} min",
+    "onAllDisplays": "On every wall",
+    "onDisplay": "On {name}",
+    "showOn": "Send to",
+    "allDisplays": "Every wall",
+    "showOnNext": "Next timer shows on",
+    "onDisplays": "On {count} walls",
+    "minUnit": "min",
+    "secUnit": "sec",
+    "stepSeconds": "Seconds",
+    "quickNameSeconds": {
+      "one": "{seconds} second timer",
+      "other": "{seconds} second timer"
+    },
+    "quickNameClock": "{time} timer",
+    "secondsShort": "{seconds} sec",
+    "showingOn": "Showing on {names}",
+    "showingOnDisplay": "Showing on the wall",
+    "waitingForDisplay": "Waiting for a wall to pick it up…",
+    "notShowing": "No wall is showing this yet. Check that the wall is on.",
+    "whyNoSave": {
+      "name": "Give the routine a name to save.",
+      "stepName": "Give every step a name to save.",
+      "stepLength": "Every step needs to last at least {seconds} seconds."
+    },
+    "quickTooShort": "A timer needs to last at least {seconds} seconds.",
+    "stepLimit": "A routine can have up to {count} steps.",
+    "deleteConfirm": {
+      "description": "The routine and its steps are gone for good. This cannot be undone."
+    }
+  },
+  "lists": {
+    "title": "Lists",
+    "chipsLabel": "Your lists",
+    "settingsButton": "List settings",
+    "summary": {
+      "progress": "{done} of {total} done",
+      "empty": "Nothing yet"
+    },
+    "doneGroup": "Done ({count})",
+    "due": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "overdue": "Overdue"
+    },
+    "item": {
+      "edit": "Edit {text}",
+      "move": "Move {text}"
+    },
+    "addBar": {
+      "placeholder": "Add to {list}",
+      "submit": "Add"
+    },
+    "empty": {
+      "title": "Nothing on this list yet",
+      "body": "Type the first thing below. Each one you add shows up on the wall a few seconds later."
+    },
+    "allDone": {
+      "title": "All done",
+      "daily": "Starts fresh every day",
+      "weekly": "Starts fresh every {day}"
+    },
+    "firstList": {
+      "title": "Make your first list",
+      "placeholder": "Name your first list",
+      "body": "Groceries, a packing list, things to do before school. Once it exists, open Home Screens on a computer to choose it for the to-do list on your wall."
+    },
+    "newList": {
+      "title": "New list",
+      "placeholder": "List name",
+      "submit": "Make list"
+    },
+    "colourSwatch": "Color {number}",
+    "itemSheet": {
+      "title": "Edit item",
+      "textLabel": "Item",
+      "dueLabel": "Due",
+      "dueNone": "None",
+      "duePick": "Pick a day",
+      "dayLabel": "Day",
+      "whoLabel": "Who",
+      "whoAdd": "Add someone",
+      "save": "Save",
+      "delete": "Delete item"
+    },
+    "listSheet": {
+      "nameLabel": "List name",
+      "colourLabel": "Color",
+      "repeatLabel": "Start fresh",
+      "repeatNever": "Never",
+      "repeatDaily": "Every day",
+      "repeatWeekly": "Every week",
+      "repeatDayLabel": "Which day",
+      "repeatHelp": "Unchecks everything on a schedule. Good for a packing list or a before-school list; leave it off for groceries.",
+      "tidyLabel": "Tidy up",
+      "uncheckAll": "Uncheck all",
+      "removeDone": "Remove done items",
+      "save": "Save",
+      "delete": "Delete list",
+      "confirmDelete": {
+        "description": "Everything on this list goes with it. This cannot be undone."
+      }
+    },
+    "share": {
+      "button": "Share",
+      "nothingOpen": "All done!"
+    },
+    "loadError": "Couldn't load your lists. Check that Home Screens is on and try again."
+  },
+  "formOverlay": {
+    "discard": {
+      "title": "Discard changes?",
+      "description": "Your edits haven't been saved.",
+      "confirmLabel": "Discard",
+      "keepEditing": "Keep editing"
+    }
+  },
+  "feedback": {
+    "alertSent": "Alert sent to {name}",
+    "alertSentAll": "Alert sent to every wall",
+    "alertsCleared": "Alerts cleared on {name}",
+    "alertsClearedAll": "Alerts cleared on every wall",
+    "noConfirm": "{name} didn't respond. It may be off or offline.",
+    "profileSwitched": "{name} switched to {profile}",
+    "profileCleared": "{name} is showing all screens",
+    "profileAfterSchedule": "{name} will switch to {profile} when {scheduled} ends",
+    "profileClearedAfterSchedule": "{name} will show all screens when {scheduled} ends",
+    "profileKeptAfterSchedule": "{name} will keep showing {profile} after its schedule ends",
+    "profileFailed": "Couldn't switch the profile on {name}",
+    "hubBack": "Home Screens is back",
+    "alertSentUnnamed": "Alert sent to the wall",
+    "alertsClearedUnnamed": "Alerts cleared on the wall"
+  },
+  "tabNotSetUp": {
+    "chores": {
+      "title": "No chore chart yet",
+      "body": "Chores show up here once a chore chart is on one of your screens."
+    },
+    "lists": {
+      "title": "No to-do list yet",
+      "body": "Lists show up here once a to-do list is on one of your screens."
+    },
+    "meals": {
+      "title": "No meal planner yet",
+      "body": "Meal plans show up here once a meal planner is on one of your screens."
+    },
+    "photos": {
+      "title": "No photo slideshow yet",
+      "body": "Photos show up here once a photo slideshow is on one of your screens."
+    },
+    "howTo": "Add one from a computer: open {url} and put it on a screen.",
+    "notes": {
+      "title": "No notes board yet",
+      "body": "Notes show up here once a Notes board is on one of your screens."
+    },
+    "dayNotes": {
+      "title": "No calendar shows day notes yet",
+      "body": "Day notes show up on a calendar. Put a calendar on one of your screens, or turn on Day notes in its settings."
+    }
+  },
+  "choreSettings": {
+    "title": "Chore settings",
+    "grabbingHeading": "Grabbing bonus chores",
+    "letGoHint": "A grown-up can always let go of someone's grab: tap the ••• next to the chore on the Today tab.",
+    "changeAriaLabel": "Change how bonus chores are grabbed"
+  },
+  "atHome": {
+    "pill": "It's {day}, {time} at home"
+  },
+  "notes": {
+    "title": "Notes",
+    "pages": {
+      "board": "Board",
+      "calendar": "Calendar"
+    },
+    "boardToCalendar": "Something for a day? Put it on the calendar.",
+    "onWall": {
+      "zero": "Nothing on the wall",
+      "one": "{count} on the wall",
+      "other": "{count} on the wall"
+    },
+    "writeNote": "Write a note",
+    "post": "Put it on the wall",
+    "newNote": "New note",
+    "editNote": "Edit note",
+    "noteLabel": "Note",
+    "counter": "{used} / {max}",
+    "fromLabel": "From",
+    "nobody": "Nobody",
+    "someone": "Someone",
+    "lifeLabel": "Show for",
+    "life": {
+      "12h": "12 hours",
+      "1d": "1 day",
+      "3d": "3 days",
+      "7d": "1 week",
+      "keep": "Keep"
+    },
+    "lifeHelp": "Counted from when the note was posted. Pick again to start over from now.",
+    "pin": "Pin to top",
+    "pinned": "Pinned",
+    "important": "Important",
+    "save": "Save",
+    "takeDown": "Take it down now",
+    "gone": "Gone ({count})",
+    "goneIn": "Gone in {time}",
+    "postAgain": "Post again",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this note for good?",
+    "keeps": "Keeps",
+    "timeLeft": {
+      "minute": {
+        "one": "{count} min left",
+        "other": "{count} min left"
+      },
+      "hour": {
+        "one": "{count} h left",
+        "other": "{count} h left"
+      },
+      "day": {
+        "one": "{count} day left",
+        "other": "{count} days left"
+      }
+    },
+    "justNow": "Just now",
+    "empty": {
+      "title": "Nothing on the board yet",
+      "body": "Write a note below and it shows up on the wall a few seconds later. Notes come down on their own after the time you pick."
+    },
+    "loadError": "Couldn't load the notes. Check that Home Screens is on and try again.",
+    "editAria": "Edit note from {name}",
+    "dayNotes": {
+      "sub": "Day notes go on the calendars on the wall",
+      "nextDays": "Next 7 days",
+      "addForDay": "Add a note for this day",
+      "addAnother": "Add another note",
+      "addAria": "Add a note for {day}",
+      "editAria": "Change the note for {day}",
+      "sheetHint": "Goes on this day in the calendars on the wall.",
+      "placeholder": "Picture day, no school…",
+      "put": "Put it on the calendar",
+      "remove": "Remove",
+      "loadError": "Couldn't load the day notes. Check that Home Screens is on and try again.",
+      "saved": "Saved for {day}. It shows on the wall when that day is on a calendar.",
+      "removed": "Note removed",
+      "undo": "Undo",
+      "atLimit": "That's as long as a day note can be."
+    },
+    "drawing": "Drawing",
+    "drawingHelp": "Drawn on the wall. You can change who it is from and how long it stays."
+  },
+  "mealSheet": {
+    "ariaLabel": "{slot}, {date}",
+    "savesToMealie": "Saves to Mealie",
+    "mainDish": "Main dish",
+    "change": "Change",
+    "changeAriaLabel": "Change {meal}",
+    "chooseMain": "Choose a main dish",
+    "withThisMeal": "With this meal",
+    "swapAriaLabel": "Change {meal} ({kind})",
+    "moveUp": "Move {meal} up",
+    "moveDown": "Move {meal} down",
+    "remove": "Remove {meal}",
+    "add": {
+      "side": "Add a side",
+      "dessert": "Add a dessert",
+      "drink": "Add a drink",
+      "main": "Add another main"
+    },
+    "servingTime": "Serving time",
+    "usualTime": "Usually {time}",
+    "timeThisMeal": "Just for this meal",
+    "timePick": "Pick a time for this meal",
+    "timeKeptHere": "Home Screens keeps this time. Mealie doesn't have one, so it won't show there.",
+    "clear": {
+      "breakfast": "Clear this breakfast",
+      "lunch": "Clear this dinner",
+      "snack": "Clear this snack",
+      "dinner": "Clear this tea"
+    },
+    "clearConfirm": {
+      "title": {
+        "breakfast": "Clear {day}'s breakfast?",
+        "lunch": "Clear {day}'s dinner?",
+        "snack": "Clear {day}'s snack?",
+        "dinner": "Clear {day}'s tea?"
+      },
+      "confirm": {
+        "breakfast": "Clear breakfast",
+        "lunch": "Clear dinner",
+        "snack": "Clear snack",
+        "dinner": "Clear tea"
+      },
+      "description": {
+        "one": "This takes {dish} off the plan, along with the dish served with it.",
+        "other": "This takes {dish} off the plan, along with the {count} dishes served with it."
+      },
+      "descriptionMealie": {
+        "one": "This takes {dish} off the plan, in Mealie too, along with the dish served with it.",
+        "other": "This takes {dish} off the plan, in Mealie too, along with the {count} dishes served with it."
+      }
+    },
+    "timeAndOrderKeptHere": "Home Screens keeps this time and the order of the dishes. Mealie has no place for either, so they won't show there."
+  },
+  "mealPicker": {
+    "swap": {
+      "side": "Change the side",
+      "dessert": "Change the dessert",
+      "drink": "Change the drink",
+      "main": "Change the other main"
+    },
+    "savedAs": {
+      "side": "Sides",
+      "dessert": "Desserts",
+      "drink": "Drinks",
+      "main": "Mains"
+    },
+    "everythingElse": "Everything else",
+    "typePlaceholder": {
+      "side": "Find a side or type one in",
+      "dessert": "Find a dessert or type one in",
+      "drink": "Find a drink or type one in",
+      "main": "Find a meal or type one in"
+    },
+    "typeInstead": "Type “{query}” instead",
+    "typeInsteadNote": "Goes on the plan as typed, not saved to your meals.",
+    "noneTitle": "No meals match “{query}”",
+    "noneDescription": "Check the spelling, or type it in below."
+  },
+  "mealie": {
+    "pill": {
+      "updated": "· Last updated {time}"
+    },
+    "notConnected": {
+      "description": "The meal plan is set to come from Mealie, but Mealie's address or token isn't saved. Add them on the computer in {place}, or set the meal plan back to Home Screens in the meal settings."
+    },
+    "tokenRefused": {
+      "description": "Mealie doesn't accept the token saved for it any more. It may have been deleted in Mealie. Make a new one there and save it on the computer in {place}."
+    },
+    "setup": {
+      "description": "Check Mealie's address on the computer in {place}. If it's right, Mealie may need an update."
+    },
+    "connection": {
+      "description": "Check that this phone is connected, then try again."
+    },
+    "paused": {
+      "tokenDescription": "Make a new token in Mealie and save it on the computer in {place}. Until then, planning is paused.",
+      "tokenDescriptionWithTime": "Make a new token in Mealie and save it on the computer in {place}. Until then, planning is paused. This is the plan from {time}.",
+      "setupDescription": "Check Mealie's address on the computer in {place}. If it's right, Mealie may need an update. Until then, planning is paused.",
+      "setupDescriptionWithTime": "Check Mealie's address on the computer in {place}. If it's right, Mealie may need an update. Until then, planning is paused. This is the plan from {time}."
+    },
+    "saveFailed": {
+      "token": "Mealie isn't letting Home Screens in, so that wasn't saved.",
+      "setup": "Home Screens can't use this Mealie, so that wasn't saved.",
+      "notConnected": "Mealie isn't connected, so that wasn't saved.",
+      "unreachable": "Mealie isn't answering, so that wasn't saved. Try again in a moment."
+    },
+    "search": {
+      "placeholderCount": {
+        "one": "Search 1 recipe in Mealie",
+        "other": "Search {count} recipes in Mealie"
+      },
+      "ariaLabel": "Search Mealie's recipes",
+      "clear": "Clear the search",
+      "recipeCount": {
+        "one": "1 recipe",
+        "other": "{count} recipes"
+      },
+      "favoritesCount": {
+        "one": "1 favorite",
+        "other": "{count} favorites, A to Z"
+      },
+      "recentHeading": "Most recently made first",
+      "noneTitle": "No recipes called “{query}” in Mealie",
+      "noFavoritesTitle": "No favorites yet",
+      "noFavoritesDescription": "Tap the heart on a recipe in Mealie and it shows up here.",
+      "noRecentTitle": "Nothing made yet",
+      "noRecentDescription": "Recipes you mark as made in Mealie show up here, newest first.",
+      "errorDescription": "Mealie didn't answer. Check that it is running, then try again.",
+      "typeInstead": "Type “{query}” instead",
+      "noneInCategoryTitle": "No recipes in {category} yet",
+      "noneInCategoryDescription": "Search for a recipe by name, or pick Favorites."
+    },
+    "library": {
+      "info": "Recipes live in Mealie. Tap one to open it there, or the screen button to show it on the wall.",
+      "placeholder": "Search recipes…",
+      "placeholderCount": {
+        "one": "Search 1 recipe…",
+        "other": "Search {count} recipes…"
+      },
+      "noneDescription": "Check the spelling, or try a shorter word.",
+      "moreFailed": "Couldn't get more recipes.",
+      "emptyTitle": "No recipes in Mealie yet",
+      "emptyDescription": "Recipes you add in Mealie show up here.",
+      "openRecipeAriaLabel": "Open {meal} in Mealie",
+      "noFavoritesDescription": "Tap the heart on any recipe and it shows up here."
+    },
+    "grocery": {
+      "lists": "Shopping lists",
+      "listLeft": {
+        "one": "{list}, 1 thing to get",
+        "other": "{list}, {count} things to get"
+      },
+      "hint": "Your Mealie list. What you check off here is checked off in Mealie too.",
+      "connectionDescription": "Check that this phone is connected, then try again."
+    },
+    "suggest": {
+      "failed": "Mealie couldn't suggest meals right now. Try again in a moment.",
+      "confirmTitle": {
+        "one": "Fill the empty tea?",
+        "other": "Fill the empty teas?"
+      },
+      "confirmDescription": {
+        "one": "Home Screens picks a tea from your Mealie recipes for the empty night this week and saves it in Mealie. A night with a meal plan rule in Mealie follows the rule.",
+        "other": "Home Screens picks teas from your Mealie recipes for the {count} empty nights this week and saves them in Mealie. Nights with a meal plan rule in Mealie follow the rule."
+      },
+      "confirmDescriptionDates": {
+        "one": "Home Screens picks a tea from your Mealie recipes for the empty night of {range} and saves it in Mealie. A night with a meal plan rule in Mealie follows the rule.",
+        "other": "Home Screens picks teas from your Mealie recipes for the {count} empty nights of {range} and saves them in Mealie. Nights with a meal plan rule in Mealie follow the rule."
+      },
+      "confirmLabel": "Fill teas"
+    }
+  },
+  "calendarTab": {
+    "title": "Calendar",
+    "sub": "What's on each day, and notes for the wall",
+    "addEvent": "Add event",
+    "addNote": "Add note",
+    "addEventAria": "Add an event on {day}",
+    "allDay": "All day",
+    "repeats": "Repeats",
+    "changeAria": "Change {title}",
+    "googleCalendar": "Google Calendar",
+    "appleCalendar": "Apple Calendar",
+    "unreachable": "Couldn't reach Home Screens, so nothing changed yet. Everything you typed is still here.",
+    "loadError": "Couldn't load the events, so some days may look empty. Try again in a minute.",
+    "added": "Added to {calendar}. It shows on the wall in a few seconds.",
+    "changed": "Changed. The wall shows it in a few seconds.",
+    "removed": "Removed from {calendar}.",
+    "offTitle": "Adding events is turned off",
+    "offBody": "It can be turned on in {place}. Day notes work as always.",
+    "signInTitle": "Adding events needs one more step",
+    "signInBody": "Adding events needs one more Google sign-in. It's in {place}.",
+    "pickTitle": "No calendar is picked for new events",
+    "pickBody": "Pick the calendars new events can go on in {place}. Day notes work as always.",
+    "unreachableTitle": "Google Calendar isn't answering",
+    "unreachableBody": "Adding events comes back once it does. Day notes work as always.",
+    "justThisDay": "Just this day",
+    "everyTime": "Every time",
+    "keepIt": "Keep it",
+    "backToForm": "Back to the form",
+    "saveAsk": {
+      "title": "Change {title}"
+    },
+    "removeAsk": {
+      "body": "It comes off the {calendar} calendar for everyone: here, on the wall and in {app}."
+    },
+    "form": {
+      "newTitle": "New event",
+      "changeTitle": "Change event",
+      "what": "What is it?",
+      "whatPlaceholder": "Soccer practice, dentist…",
+      "day": "Day",
+      "firstDay": "First day",
+      "lastDay": "Last day",
+      "allDay": "All day",
+      "allDayLocked": "It runs over more than one day, so it stays all day.",
+      "starts": "Starts",
+      "ends": "Ends",
+      "endsOn": "Ends {day} at {time} · {length}",
+      "hours": {
+        "one": "{count} hour",
+        "other": "{count} hours"
+      },
+      "minutes": "{count} min",
+      "hoursMinutes": "{hours} h {minutes} min",
+      "repeats": "Repeats",
+      "stops": "Stops",
+      "stopsNever": "Never",
+      "stopsOnDate": "On a date",
+      "done": "Done",
+      "calendar": "Calendar",
+      "staysOnGoogle": "An event stays on its calendar. To move it, change it in Google Calendar.",
+      "staysOnICloud": "An event stays on its calendar. To move it, change it in Apple Calendar.",
+      "place": "Place",
+      "placeOptional": "(if you like)",
+      "placePlaceholder": "Add a place",
+      "add": "Add to calendar",
+      "remove": "Remove",
+      "fromWall": "Started on the {wall} wall for {day}.",
+      "changedElsewhere": "Someone changed this event a moment ago, so this is the newest version. Make your change again, then save.",
+      "repeatsNote": "{title} repeats. When you save, you choose this day or every time.",
+      "noCalendars": "No calendar takes new events yet. Pick some in {place}."
+    },
+    "troubleSignInTitle": "Google Calendar needs a new sign-in",
+    "troubleSignInBody": "Its events have stopped updating here and on the wall. Sign in again in {place} on a computer. Day notes work as always.",
+    "troubleOneTitle": "{name} isn't updating",
+    "troubleSomeTitle": "Some calendars aren't updating",
+    "troubleFailingBody": "Some events may be missing here and on the wall. Home Screens keeps trying."
+  },
+  "wallWaiting": {
+    "title": {
+      "one": "A wall is waiting to be let in.",
+      "other": "{count} walls are waiting to be let in."
+    },
+    "openEditor": "Open the editor to let them in"
+  },
+  "grownUpCode": {
+    "setTitle": "Set a grown-up code",
+    "changeTitle": "Change the grown-up code",
+    "explain": "Four numbers the wall asks for before tickets are spent, so a child can't spend them alone. What else it guards can be picked on a computer.",
+    "codeLabel": "Four numbers",
+    "againLabel": "The same again",
+    "save": "Save code",
+    "problem": {
+      "format": "Use four numbers.",
+      "mismatch": "The codes don't match."
+    },
+    "saved": "Grown-up code saved",
+    "nudge": "Kids can spend tickets on the wall without asking. A grown-up code stops that.",
+    "dismiss": "Don't show this again"
+  }
+}

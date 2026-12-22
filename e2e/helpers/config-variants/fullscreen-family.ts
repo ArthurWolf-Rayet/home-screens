@@ -249,7 +249,7 @@ export const FULLSCREEN_FAMILY_VARIANTS: ConfigVariant[] = [
       config: { view: 'today', showFamilyRatings },
       expect: async (mod) => {
         await has('Tagged Feast')(mod);
-        await expect(mod.getByRole('button', { name: 'Rate dinner', exact: true })).toHaveCount(showFamilyRatings ? 1 : 0);
+        await expect(mod.getByRole('button', { name: 'Rate tea', exact: true })).toHaveCount(showFamilyRatings ? 1 : 0);
       },
     }))),
 ];

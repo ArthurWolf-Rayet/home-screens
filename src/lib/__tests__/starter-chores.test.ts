@@ -78,7 +78,7 @@ describe('starter chore names', () => {
         }
       });
 
-      if (tag !== 'en-US') {
+      if (tag !== 'en-US' && tag !== 'en-UK') {
         it('is not the English list copied over', () => {
           const english = STARTER_CHORE_NAMES_BY_LOCALE['en-US'];
           const identical = STARTER_CHORE_IDS.filter((id) => names[id] === english[id]);

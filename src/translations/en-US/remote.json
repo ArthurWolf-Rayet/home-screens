@@ -287,6 +287,7 @@
     "subNav": {
       "week": "Week",
       "plan": "Plan",
+      "board": "Effort Board",
       "library": "Library",
       "grocery": "Grocery"
     },
@@ -529,10 +530,6 @@
       "heading": "Meal slots",
       "description": "Which meals do you plan? This changes what the wall and the editor show.",
       "toggleAriaLabelEnabled": "{label}, enabled",
-      "namesHint": "You can give a meal time your own name, like Dinner for lunch or Tea for dinner. Leave it blank to use the usual name.",
-      "shownAs": "shown as {name}",
-      "namePlaceholder": "Your name for {label}",
-      "nameAriaLabel": "Name for {label}",
       "toggleAriaLabelDisabled": "{label}, disabled"
     },
     "weekStart": {

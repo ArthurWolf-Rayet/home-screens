@@ -75,7 +75,7 @@ test('recipe card: Put on the menu plans a free day, and Undo frees it again', a
   await day(page, TODAY).click();
   expect((await put).ok()).toBe(true);
   await expect(day(page, TODAY)).toHaveAttribute('data-state', 'mine');
-  await expect(sheet.getByTestId('wall-menu-status')).toContainText('dinner is Chicken curry');
+  await expect(sheet.getByTestId('wall-menu-status')).toContainText('tea is Chicken curry');
   await expect(sheet.getByTestId('wall-menu-status')).toContainText("this week's grocery list");
   expect((await dinnerOn(request, TODAY))?.mealId).toBe('meal-curry');
   expect(await day(page, TOMORROW).boundingBox()).toEqual(tuesdayBefore);
@@ -119,7 +119,7 @@ test('a day with another main dish asks first: swap keeps its serving time, and 
   await settle(page);
   await day(page, TOMORROW).click();
   await settle(page);
-  await expect(sheet.getByTestId('wall-menu-ask')).toContainText('dinner has Chicken curry');
+  await expect(sheet.getByTestId('wall-menu-ask')).toContainText('tea has Chicken curry');
   const off = changed(page);
   await sheet.getByTestId('wall-menu-ask').locator('[data-choice="off"]').click();
   expect((await off).ok()).toBe(true);
@@ -133,7 +133,7 @@ test('a dessert joins the meal that is already there without asking', async ({ p
   await day(page, TOMORROW).click();
   expect((await joined).ok()).toBe(true);
   await expect(sheet.getByTestId('wall-menu-ask')).toHaveCount(0);
-  await expect(sheet.getByTestId('wall-menu-status')).toContainText('dinner has Brownies too');
+  await expect(sheet.getByTestId('wall-menu-status')).toContainText('tea has Brownies too');
   await expect(day(page, TOMORROW)).toContainText('Chicken tacos');
   await expect(day(page, TOMORROW)).toContainText('Brownies');
   expect(await dinnerOn(request, TOMORROW)).toMatchObject({ mealId: 'meal-tacos', courses: [{ kind: 'dessert', mealId: 'meal-brownies' }] });
@@ -145,14 +145,14 @@ test('full-screen Week: the plus on an empty meal opens the recipe book for it, 
   const display = await renderOnDisplay(page, request, baseConfig({ screens: [makeScreen('s1', 'S1', [week])] }));
   const mod = display.module('fullscreen-meal-planner');
   // Only dinner is planned this week, yet every meal the household plans has a plus: a lunch can start here too.
-  await expect(mod.getByRole('button', { name: /^Plan .* lunch$/ }).first()).toBeVisible();
-  const plus = mod.getByRole('button', { name: /^Plan .* dinner$/ });
+  await expect(mod.getByRole('button', { name: /^Plan .* dinner$/ }).first()).toBeVisible();
+  const plus = mod.getByRole('button', { name: /^Plan .* tea$/ });
   await expect(plus.first()).toBeVisible();
   await plus.first().click();
   const book = page.getByTestId('meal-pick-sheet');
   await expect(book).toBeVisible();
   await settle(page);
-  await expect(book.getByTestId('recipe-book-title')).toContainText(/dinner/i);
+  await expect(book.getByTestId('recipe-book-title')).toContainText(/tea/i);
   // A recipe already on the menu says so; no hearts here.
   await expect(book.getByTestId('recipe-book-tile-badge')).toHaveCount(1);
   await expect(book.getByTestId('recipe-book-heart')).toHaveCount(0);
@@ -161,7 +161,7 @@ test('full-screen Week: the plus on an empty meal opens the recipe book for it, 
   await book.getByTestId('recipe-book-tile').filter({ hasText: 'Chicken curry' }).click();
   const body = (await (await put).json()) as { wall: { outcome: string; changed: boolean } };
   expect(body.wall).toMatchObject({ outcome: 'planned', changed: true });
-  await expect(book.getByTestId('wall-menu-status')).toContainText('dinner is Chicken curry');
+  await expect(book.getByTestId('wall-menu-status')).toContainText('tea is Chicken curry');
   // The week behind the sheet draws it at once, from the same answer.
   await expect(mod.getByTestId('fmp-week-name').filter({ hasText: 'Chicken curry' })).toHaveCount(1);
   await book.getByTestId('meal-pick-close').click();
@@ -180,7 +180,7 @@ test('small List card: "Plan a meal" on a day with nothing asks which meal, then
   const book = page.getByTestId('meal-pick-sheet');
   await settle(page);
   await book.locator('[data-testid="meal-pick-slots"] [data-choice="lunch"]').click();
-  await expect(book.getByTestId('recipe-book-title')).toContainText(/lunch/i);
+  await expect(book.getByTestId('recipe-book-title')).toContainText(/dinner/i);
   const put = changed(page);
   await book.getByTestId('recipe-book-tile').filter({ hasText: 'Chicken tacos' }).click();
   expect((await put).ok()).toBe(true);
@@ -245,7 +245,7 @@ test('a double tap on a recipe never undoes its own pick, wherever the line with
   await seedMeals(request, MEALS);
   const week = buildModuleInstance('fullscreen-meal-planner', { view: 'week', interactive: true, wallPlan: true });
   const display = await renderOnDisplay(page, request, baseConfig({ screens: [makeScreen('s1', 'S1', [week])] }));
-  await display.module('fullscreen-meal-planner').getByRole('button', { name: /^Plan .* dinner$/ }).first().click();
+  await display.module('fullscreen-meal-planner').getByRole('button', { name: /^Plan .* tea$/ }).first().click();
   const book = page.getByTestId('meal-pick-sheet');
   await settle(page);
   const put = changed(page);
@@ -267,7 +267,7 @@ test('a dessert planned on a free day stays a dessert: the main dish picked afte
   await seedMeals(request, MEALS);
   const week = buildModuleInstance('fullscreen-meal-planner', { view: 'week', interactive: true, wallPlan: true });
   const display = await renderOnDisplay(page, request, baseConfig({ screens: [makeScreen('s1', 'S1', [week])] }));
-  await display.module('fullscreen-meal-planner').getByRole('button', { name: /^Plan .* dinner$/ }).first().click();
+  await display.module('fullscreen-meal-planner').getByRole('button', { name: /^Plan .* tea$/ }).first().click();
   const book = page.getByTestId('meal-pick-sheet');
   await settle(page);
   const tile = (name: string) => book.getByTestId('recipe-book-tile').filter({ hasText: name });

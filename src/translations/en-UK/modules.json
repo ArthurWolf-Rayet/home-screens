@@ -1,0 +1,2045 @@
+{
+  "clock": {
+    "name": "Clock",
+    "am": "AM",
+    "pm": "PM",
+    "weekShort": "Week",
+    "dayShort": "Day",
+    "binaryHoursLabel": "H",
+    "binaryMinutesLabel": "M",
+    "binarySecondsLabel": "S",
+    "barHoursLabel": "H",
+    "barMinutesLabel": "M",
+    "barSecondsLabel": "S",
+    "arc": {
+      "morningLabel": "6 AM",
+      "eveningLabel": "6 PM",
+      "beforeDawn": "before dawn",
+      "afterDusk": "after dusk"
+    },
+    "elapsed": {
+      "setReferenceTime": "Pick a start time in the editor and the counter starts here",
+      "since": "since {label}",
+      "until": "until {label}",
+      "notYet": "not yet",
+      "elapsed": "elapsed"
+    },
+    "fuzzy": {
+      "oclock": "{hour} o'clock",
+      "justPast": "just past {hour}",
+      "tenPast": "ten past {hour}",
+      "quarterPast": "quarter past {hour}",
+      "twentyPast": "twenty past {hour}",
+      "twentyFivePast": "twenty-five past {hour}",
+      "halfPast": "half past {hour}",
+      "twentyFiveTo": "twenty-five to {next}",
+      "twentyTo": "twenty to {next}",
+      "quarterTo": "quarter to {next}",
+      "tenTo": "ten to {next}",
+      "almost": "almost {next}"
+    },
+    "word": {
+      "oclock": "It is {hour} o'clock",
+      "atMinute": "It is {hour} {minute}",
+      "hours": {
+        "1": "one",
+        "2": "two",
+        "3": "three",
+        "4": "four",
+        "5": "five",
+        "6": "six",
+        "7": "seven",
+        "8": "eight",
+        "9": "nine",
+        "10": "ten",
+        "11": "eleven",
+        "12": "twelve"
+      },
+      "onesCompound": {
+        "1": "one",
+        "2": "two",
+        "3": "three",
+        "4": "four",
+        "5": "five",
+        "6": "six",
+        "7": "seven",
+        "8": "eight",
+        "9": "nine"
+      },
+      "minutes": {
+        "0": "zero",
+        "10": "ten",
+        "11": "eleven",
+        "12": "twelve",
+        "13": "thirteen",
+        "14": "fourteen",
+        "15": "fifteen",
+        "16": "sixteen",
+        "17": "seventeen",
+        "18": "eighteen",
+        "19": "nineteen",
+        "20": "twenty",
+        "30": "thirty",
+        "40": "forty",
+        "50": "fifty"
+      },
+      "minuteJoin": "{tens}-{ones}"
+    }
+  },
+  "countdown": {
+    "name": "Countdown",
+    "noEvents": "Add a date in the editor and the countdown starts here",
+    "noUpcoming": "No upcoming events",
+    "agoSuffix": "(ago)",
+    "todayBang": "Today!",
+    "moreCount": "+{count} more",
+    "unitDays": "days",
+    "unitHours": "hrs",
+    "unitMinutes": "min",
+    "unitSeconds": "sec"
+  },
+  "date": {
+    "weekShort": "Week",
+    "dayShort": "Day",
+    "weekAbbrev": "WK",
+    "dayAbbrev": "DAY"
+  },
+  "year-progress": {
+    "week": "Week"
+  },
+  "garbage-day": {
+    "header": "Collection schedule",
+    "defaultBinName": "Bin Day",
+    "nextDay": "Next {day}",
+    "emptyState": "Set collection days in the editor and pickup days show here",
+    "labels": {
+      "trash": "Trash",
+      "recycling": "Recycling",
+      "yardWaste": "Yard waste"
+    },
+    "frequency": {
+      "weekly": "{day}",
+      "biweekly": "Every other {day}"
+    }
+  },
+  "calendar": {
+    "allDay": "All day",
+    "noEvents": "No events",
+    "noUpcomingEvents": "No upcoming events",
+    "weekShort": "Wk",
+    "moreCount": "+{count} more",
+    "fromTime": "From {time}",
+    "untilTime": "Until {time}",
+    "loadingEvents": "Loading events…",
+    "weekOf": "Week of {date}",
+    "legendLabel": "Calendar sources",
+    "publicHolidays": "Public holidays",
+    "sourceNotUpdating": "{name} not updating since {time}",
+    "sourceNotUpdatingNoTime": "{name} not updating",
+    "sourcesNotUpdating": "Some calendars aren't updating",
+    "notUpdatingSince": "Not updating since {time}",
+    "signInAgain": "Calendar needs to sign in again",
+    "signInAgainHint": "Open {place} on a computer and connect Google Calendar.",
+    "noSourcesYet": "No calendars picked yet",
+    "noSourcesYetHint": "Choose which calendars to show in {place}",
+    "savedShort": "saved",
+    "holiday": "Holiday",
+    "birthday": "Birthday",
+    "birthdayWithAge": "Birthday · turns {age}",
+    "daySheet": {
+      "eventCount": {
+        "one": "{count} event",
+        "other": "{count} events"
+      },
+      "toTime": "to {time}",
+      "openDay": "See everything on {date}",
+      "empty": "Nothing on this day yet",
+      "addEvent": "Add event"
+    },
+    "eventForm": {
+      "newKicker": "New event · {weekday}",
+      "changeKicker": "Change event · {weekday}",
+      "what": "What is it?",
+      "namePlaceholder": "Type a name",
+      "typeOnPhone": "Type on your phone",
+      "handoffBody": "Point your phone's camera here. The new event form opens for {day}.",
+      "backToKeyboard": "Back to the wall keyboard",
+      "repeats": "Repeats",
+      "howOften": "How often?",
+      "repeatNote": "It keeps going until it's changed or removed. To stop it on a date, set that on your phone.",
+      "starts": "Starts",
+      "ends": "Ends",
+      "howLong": "How long",
+      "endsAt": "Ends {time}",
+      "endsLength": "{time} · {length}",
+      "hours": {
+        "one": "{count} hour",
+        "other": "{count} hours"
+      },
+      "minutes": "{count} min",
+      "hoursMinutes": "{hours} h {minutes} min",
+      "length30": "30 min",
+      "length60": "1 hour",
+      "length90": "1½ hours",
+      "length120": "2 hours",
+      "length180": "3 hours",
+      "lengthOther": "Other",
+      "calendar": "Calendar",
+      "staysOn": "Stays on its calendar",
+      "add": "Add to calendar",
+      "save": "Save",
+      "cancel": "Cancel",
+      "tryAgain": "Try again",
+      "done": "Done",
+      "changedElsewhere": "Someone changed this event a moment ago. This is the newest version; make your change again.",
+      "changeTitle": "Change {title}",
+      "backToForm": "Back to the form"
+    },
+    "viewLabels": {
+      "daily": "Days",
+      "agenda": "Agenda",
+      "week": "Week",
+      "multiWeek": "Weeks",
+      "rolling": "Rolling",
+      "month": "Month"
+    },
+    "wallSwitch": {
+      "viewsLabel": "Views",
+      "sheetEyebrow": "Show one person",
+      "sheetTitle": "Whose calendar?",
+      "everyCalendar": "Every calendar",
+      "peopleCount": {
+        "one": "{count} person",
+        "other": "{count} people"
+      },
+      "showEveryone": "Show everyone"
+    },
+    "calendarsSheet": {
+      "eyebrow": "On this wall",
+      "title": "Calendars",
+      "show": "Show",
+      "hidden": "Hidden on this wall",
+      "pickColor": "Pick a color",
+      "color": "Color",
+      "allCalendars": "All calendars",
+      "colorOf": "Color for {name}",
+      "showName": "Show {name}"
+    }
+  },
+  "fullscreen-calendar": {
+    "noEvents": "No events",
+    "noEventsThisMonth": "No events this month",
+    "noEventsThisWeek": "No events this week",
+    "noEventsToday": "No events today",
+    "noUpcomingEvents": "No upcoming events",
+    "moreCount": "+{count} more",
+    "headerUpcoming": "Upcoming",
+    "viewLabels": {
+      "schedule": "Schedule",
+      "weekList": "Week",
+      "monthGrid": "Month",
+      "dayTimeline": "Day",
+      "agenda": "Agenda",
+      "familyGrid": "Family",
+      "freeTime": "Free time",
+      "rolling": "Rolling"
+    },
+    "zones": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening"
+    },
+    "ariaLabels": {
+      "currentTemperature": "Current temperature {temp} degrees",
+      "view": "View: {label}",
+      "dayTimeline": "Day timeline",
+      "scheduleTimeGrid": "Schedule time grid",
+      "currentTime": "Current time: {time}",
+      "eventAllDay": "{title}, all day",
+      "eventTimed": "{title}, {start} to {end}",
+      "eventTimedAtLocation": "{title}, {start} to {end}, at {location}",
+      "eventAtTime": "{title}, {time}",
+      "eventAtTimeAtLocation": "{title}, {time}, at {location}",
+      "monthCell": "{date}, {count} events",
+      "legend": "Calendar sources",
+      "familyGrid": "Family week grid"
+    },
+    "fromTime": "From {time}",
+    "untilTime": "Until {time}",
+    "weekOf": "Week of {date}",
+    "weekNumber": "Week {number}",
+    "holiday": "Holiday",
+    "birthday": "Birthday",
+    "birthdayWithAge": "Birthday · turns {age}",
+    "birthdayShort": "Birthday",
+    "birthdayAgeShort": "turns {age}",
+    "headerFreeTime": "Free time",
+    "everyone": "Everyone",
+    "thisWeekCount": {
+      "one": "{count} this week",
+      "other": "{count} this week"
+    },
+    "upNext": {
+      "next": "Next",
+      "now": "Now",
+      "laterToday": "Later today",
+      "alsoOn": "Also on {day}",
+      "earlier": "Earlier today",
+      "tomorrow": "Tomorrow, {day}",
+      "nothingElseToday": "Nothing else today",
+      "moreToday": {
+        "one": "{count} more today",
+        "other": "{count} more today"
+      },
+      "minutesLeft": {
+        "one": "{count} min left",
+        "other": "{count} min left"
+      },
+      "done": "Done"
+    },
+    "freeTime": {
+      "today": "Today",
+      "household": "Household",
+      "everyoneFree": "Everyone is free",
+      "nobodyFree": "No shared free time",
+      "rangeToday": "{range} today",
+      "noCommonTimeToday": "Nobody is free at the same time today",
+      "alsoToday": "Also {ranges}.",
+      "tomorrowFrom": "Tomorrow: {range}.",
+      "tomorrowNone": "Tomorrow: no shared free time.",
+      "tomorrow": "Tomorrow, {day}",
+      "freeAfter": "Free after {time}",
+      "freeUntil": "Free until {time}",
+      "busyAllDay": "Busy all day",
+      "minutes": {
+        "one": "{count} min",
+        "other": "{count} min"
+      },
+      "hours": "{hours} h",
+      "dayDone": "That's it for today",
+      "doneForToday": "Done for today"
+    },
+    "rollingWindow": {
+      "showing": "Showing {range}, follows the clock",
+      "earlierToday": {
+        "one": "{count} earlier today",
+        "other": "{count} earlier today"
+      }
+    },
+    "extras": {
+      "chores": "Chores",
+      "choresDone": "{done} of {total} chores done"
+    },
+    "peopleHint": "Add people in {place} to give everyone their own row."
+  },
+  "weather": {
+    "tomorrowShort": "Tmrw",
+    "feelsLike": "Feels like {temp}",
+    "feelsShort": "Feels {temp}",
+    "highLow": "H:{high} L:{low}",
+    "forecast": "Forecast",
+    "weatherAlerts": "Weather alerts",
+    "alertCount": "({count})",
+    "noActiveAlerts": "No active alerts",
+    "alertSeverityExpires": "{severity} · Expires {expires}",
+    "noWeatherData": "No weather data",
+    "noForecastData": "No forecast data",
+    "next60Minutes": "Next 60 minutes",
+    "noPrecipitationExpected": "No precipitation expected",
+    "stoppingInMin": "Stopping in {minutes} min",
+    "precipitationForNextHour": "Precipitation for the next hour",
+    "startingInMin": "Starting in {minutes} min",
+    "tableHeaders": {
+      "day": "Day",
+      "temp": "Temp",
+      "rain": "Rain",
+      "humidity": "Hum",
+      "wind": "Wind"
+    },
+    "timeline": {
+      "now": "Now",
+      "minutes15": "15m",
+      "minutes30": "30m",
+      "minutes45": "45m",
+      "minutes60": "60m"
+    },
+    "severity": {
+      "Extreme": "Extreme",
+      "Severe": "Severe",
+      "Moderate": "Moderate",
+      "Minor": "Minor",
+      "Unknown": "Unknown"
+    },
+    "loading": "Getting the forecast…",
+    "notAvailableForSource": "Not available from your weather source",
+    "rightNow": "Right now",
+    "sunrise": "Sunrise"
+  },
+  "air-quality": {
+    "loading": "Loading air quality…",
+    "airQualityIndex": "Air quality index",
+    "labels": {
+      "good": "Good",
+      "fair": "Fair",
+      "moderate": "Moderate",
+      "poor": "Poor",
+      "veryPoor": "Very poor",
+      "unknown": "Unknown"
+    },
+    "pollutants": {
+      "pm25": "PM2.5",
+      "pm10": "PM10",
+      "o3": "O₃"
+    }
+  },
+  "moon-phase": {
+    "phases": {
+      "newMoon": "New Moon",
+      "waxingCrescent": "Waxing Crescent",
+      "firstQuarter": "First Quarter",
+      "waxingGibbous": "Waxing Gibbous",
+      "fullMoon": "Full Moon",
+      "waningGibbous": "Waning Gibbous",
+      "lastQuarter": "Last Quarter",
+      "waningCrescent": "Waning Crescent"
+    },
+    "illuminated": "{percent}% illuminated",
+    "rise": "Rise",
+    "set": "Set"
+  },
+  "sunrise-sunset": {
+    "sunrise": "Sunrise",
+    "sunset": "Sunset",
+    "dayLength": "Day length: {length}",
+    "goldenHour": "Golden hour: {time}",
+    "goldenHourLabel": "golden hour",
+    "midnightSun": "Midnight sun",
+    "sunDoesNotSet": "Sun does not set",
+    "polarNight": "Polar night",
+    "sunDoesNotRise": "Sun does not rise",
+    "noSunriseToday": "No sunrise today",
+    "noSunsetToday": "No sunset today",
+    "noon": "noon",
+    "midnight": "midnight",
+    "darkBegins": "Dark begins",
+    "darkEnds": "Dark ends",
+    "darkLength": "Dark length: {length}",
+    "arcDurations": "{day} · dark {dark}",
+    "circleDarkLength": "dark {length}",
+    "riseShort": "↑ rise",
+    "setShort": "set ↓"
+  },
+  "rain-map": {
+    "loading": "Loading rain map…",
+    "noRadarData": "No radar data available",
+    "now": "Now"
+  },
+  "meal-planner": {
+    "board": {
+      "fixed": "On the plan",
+      "nothingChosen": "Nothing chosen yet",
+      "choose": "Choose",
+      "chooseMealAria": "Choose {meal} for {slot}",
+      "change": "Change",
+      "cooked": "Send thanks to chef",
+      "thanksTitle": "Who is thanking the chef?",
+      "thanksFor": "Thanks for {meal}",
+      "thanked": "{member} was thankful for {meal}",
+      "thanksLoading": "Loading your family…",
+      "thanksFailed": "Your family could not be loaded. Try again.",
+      "thanksNoMembers": "Add your family in {place} to say thanks.",
+      "confirm": "Confirm",
+      "confirmed": "Confirmed",
+      "planned": "{count} planned",
+      "setTime": "Set a time",
+      "useFirst": "Use first",
+      "useBy": "Use by {day}",
+      "effort": {
+        "easy": "Easy",
+        "effort": "Effort"
+      },
+      "count": "{count} left",
+      "countOfAim": "{count} of {aim} left",
+      "listEmpty": "No meals in this list",
+      "noMeals": "No saved meals yet. Add meals in Meals on your phone.",
+      "suggested": "Suggested",
+      "suggest": {
+        "useFirst": "Use today: pick a meal marked Use first first.",
+        "aim": "Pick from {list} today: it has more meals left for its aim.",
+        "turn": "Pick from {list} today: you picked from the other list last."
+      },
+      "chooser": {
+        "title": "What shall we have?",
+        "timeTitle": "{slot} time",
+        "askTime": "When will you eat {slot}? Thawing needs the time.",
+        "timeLabel": "Serving time",
+        "useTime": "Choose for {time}",
+        "late": "Thawing takes too long for this meal time. You can still choose it.",
+        "lateWithTime": "Too late to thaw for {time}. You can still choose it.",
+        "chooseAnyway": "Choose anyway",
+        "saveTime": "Save time"
+      },
+      "problem": {
+        "failed": "That did not save. Try again."
+      },
+      "thaw": {
+        "done": "{name} taken out",
+        "noTime": "Set a time to know when to take {name} out",
+        "late": "Too late to thaw {name} for {time}",
+        "dayBefore": "Take {name} out the day before, by {time}",
+        "takeOut": "Take {name} out by {time}",
+        "tick": "Taken out: {name}"
+      }
+    },
+    "recipeBook": {
+      "title": "Recipe book",
+      "count": {
+        "one": "1 recipe",
+        "other": "{count} recipes"
+      },
+      "searchPlaceholder": "Search recipes",
+      "searchCount": {
+        "one": "Search 1 recipe",
+        "other": "Search {count} recipes"
+      },
+      "searchAria": "Search the recipes",
+      "clearSearch": "Clear the search",
+      "moreChips": {
+        "one": "+ {count} more",
+        "other": "+ {count} more"
+      },
+      "allChips": "Pick what to show",
+      "shortcuts": {
+        "favorites": "Favorites",
+        "recent": "Recently made",
+        "all": "All"
+      },
+      "filters": {
+        "all": "All",
+        "favorites": "Favorites",
+        "side": "Sides",
+        "dessert": "Desserts",
+        "drink": "Drinks",
+        "quick": "Quick",
+        "healthy": "Healthy",
+        "comfort": "Comfort",
+        "kid-friendly": "Kid-friendly"
+      },
+      "heading": {
+        "search": "Recipes with “{query}”",
+        "looking": "Looking for “{query}”…",
+        "widened": "Nothing called “{query}”. Here are recipes with “{part}”.",
+        "favorites": {
+          "one": "1 favorite",
+          "other": "{count} favorites, A to Z"
+        },
+        "recent": "Recently made",
+        "all": {
+          "one": "1 recipe",
+          "other": "{count} recipes, A to Z"
+        },
+        "inGroup": {
+          "one": "{group} · 1 recipe",
+          "other": "{group} · {count} recipes"
+        },
+        "bestFirst": "Best matches first",
+        "newestFirst": "Newest first"
+      },
+      "tryAgain": "Try again",
+      "loading": "Getting the recipes",
+      "loadingMore": "Getting more recipes…",
+      "moreFailed": "Couldn't get more recipes",
+      "noneTitle": "No recipes called “{query}”",
+      "noneHint": "Check the spelling, or try a shorter word.",
+      "noRecipeTitle": "“{name}” has no recipe yet",
+      "noRecipeHint": "Add ingredients or notes to it in Meals on your phone, and it shows up here.",
+      "noFavoritesTitle": "No favorites yet",
+      "noFavoritesHint": "Tap the heart on a recipe in Mealie and it shows up here.",
+      "noFavoritesHintTouch": "Tap the heart on any recipe and it shows up here.",
+      "noRecentTitle": "Nothing made yet",
+      "noRecentHint": "Recipes you mark as made in Mealie show up here, newest first.",
+      "mealieEmptyTitle": "No recipes in Mealie yet",
+      "mealieEmptyHint": "Recipes you add in Mealie show up here.",
+      "noneInGroupTitle": "Nothing in “{group}” yet",
+      "noneInGroupHint": "Pick another one, or search by name.",
+      "emptyTitle": "No recipes yet",
+      "emptyHint": "Meals saved with ingredients or notes show up here. Add them in Meals on your phone.",
+      "problemHint": {
+        "mealieUnreachable": "The recipes come back by themselves as soon as Mealie answers.",
+        "mealieNotConnected": "Connect it in Settings on the computer to show its recipes.",
+        "mealieTokenRefused": "Save a new Mealie token in Settings on the computer to show its recipes.",
+        "mealieSetup": "Check Mealie in Settings on the computer to show its recipes."
+      },
+      "fewRecipesHint": "Meals with ingredients or notes show here. Add them from the phone.",
+      "countInBook": {
+        "one": "{count} in the book",
+        "other": "{count} in the book"
+      }
+    },
+    "loading": "Loading meals…",
+    "noMealsPlannedYet": "No meals planned yet",
+    "noMealsPlanned": "No meals planned",
+    "noMealPlanned": "No meal planned",
+    "nothingPlannedThisWeek": "Nothing planned this week",
+    "nothingPlannedThatWeek": "Nothing planned for that week yet",
+    "todaysMeals": "Today's meals",
+    "tomorrowsMeals": "Tomorrow's meals",
+    "now": "Now",
+    "servingAt": "serving at {time}",
+    "time": {
+      "minutes": "{minutes} min",
+      "hours": "{hours} hr",
+      "hoursMinutes": "{hours} hr {minutes} min",
+      "minutesShort": "{minutes}m",
+      "hoursShort": "{hours}h",
+      "hoursMinutesShort": "{hours}h {minutes}m"
+    },
+    "slotShort": {
+      "breakfast": "B",
+      "lunch": "D",
+      "dinner": "T",
+      "snack": "S"
+    },
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Dinner",
+      "dinner": "Tea",
+      "snack": "Snack"
+    },
+    "nextMealLabels": {
+      "now": "Now",
+      "comingUp": "Coming up",
+      "tomorrow": "Tomorrow",
+      "next": "Next"
+    },
+    "scanToOpenRecipe": "Scan to open recipe",
+    "tapToDismiss": "Tap anywhere to close",
+    "openRecipeAria": "Open recipe for {name}",
+    "showQrInstead": "Show QR code",
+    "closeRecipe": "Close",
+    "favoriteAdd": "Add {meal} to favorites",
+    "favoriteRemove": "Remove {meal} from favorites",
+    "planFromPhoneHint": "Plan meals from a phone: open {url} and tap Meals",
+    "courses": {
+      "main": "Main",
+      "side": "Side",
+      "dessert": "Dessert",
+      "drink": "Drink"
+    },
+    "withCourses": "with {dishes}",
+    "mealieUnreachableHint": "The meal plan will show again when Mealie answers.",
+    "mealieNotConnectedHint": "Connect it in Settings on the computer to show the meal plan.",
+    "mealieTokenRefusedHint": "Save a new Mealie token in Settings on the computer to show the meal plan.",
+    "mealieSetupHint": "Check Mealie in Settings on the computer to show the meal plan.",
+    "recipe": {
+      "prep": "Prep",
+      "cook": "Cook",
+      "serves": "Serves",
+      "batch": "Batch",
+      "batchDouble": "Double",
+      "batchTriple": "Triple",
+      "batchHalf": "Half",
+      "batchTimes": "×{scale}",
+      "ingredients": "Ingredients",
+      "ingredientsReady": "{done} of {total} ready",
+      "steps": "Steps",
+      "notes": "Notes",
+      "stepOf": "Step {step} of {total}",
+      "stepsRange": "{from} to {to} of {total}",
+      "back": "Back",
+      "nextStep": "Next step",
+      "loading": "Getting the recipe",
+      "failed": "Couldn't get the recipe right now",
+      "gone": "This recipe isn't in Mealie anymore",
+      "stepAria": "Step {step}",
+      "pageAria": "Page {page} of {pages}",
+      "openCourseAria": "Open the recipe for {name}",
+      "scanForPhone": "Scan to open it on your phone",
+      "keepOpen": "Tap an ingredient or a step to keep it open while you cook. Closes after 10 minutes with no taps.",
+      "staysOpen": "Stays open while you cook. Closes after an hour with no taps."
+    },
+    "grocery": {
+      "thisWeek": "This week's groceries",
+      "toGet": "{count} to get",
+      "got": "{count} got",
+      "page": "{page} of {pages}",
+      "tickAria": "Tick off {item}",
+      "noMealieList": "No shopping list in Mealie yet",
+      "noMealieListHint": "Make one in Mealie and it shows up here.",
+      "mealieDone": "{list} is all done",
+      "mealieEmptyHint": "Add things on the phone or in Mealie.",
+      "localDone": "Nothing left to buy",
+      "localDoneHint": "Everything on this week's list is ticked off.",
+      "localEmpty": "Nothing to buy yet",
+      "localEmptyHint": "Plan meals that have ingredients and they land here.",
+      "problemHint": {
+        "mealieUnreachable": "The list comes back by itself as soon as Mealie answers.",
+        "mealieNotConnected": "Connect it in Settings on the computer to show the list.",
+        "mealieTokenRefused": "Save a new Mealie token in Settings on the computer to show the list.",
+        "mealieSetup": "Check Mealie in Settings on the computer to show the list."
+      },
+      "alsoOn": "Also on {list}"
+    },
+    "menu": {
+      "put": "Put on the menu",
+      "change": "Change the menu",
+      "codeWhy": "To change the menu",
+      "whichMeal": "Which meal",
+      "thisWeek": "This week",
+      "nextWeek": "Next week",
+      "free": "Free",
+      "undo": "Undo",
+      "undone": "Put back as it was.",
+      "hint": "Tap a day. A day that already has a meal asks before anything changes.",
+      "hintMine": "A tick shows the days that already have {meal}. Tap one to take it off, or another day to have it again.",
+      "when": {
+        "breakfast": "{day} breakfast",
+        "lunch": "{day} dinner",
+        "dinner": "{day} tea",
+        "snack": "{day} snack"
+      },
+      "did": {
+        "planned": "{when} is {meal}.",
+        "joined": "{when} has {meal} too.",
+        "swapped": "{when} is {meal} now.",
+        "both": "{when} has {meal} too.",
+        "off": "{meal} came off {when}."
+      },
+      "groceryThis": "Its ingredients are on this week's grocery list.",
+      "groceryNext": "Its ingredients will be on next week's grocery list.",
+      "savedMealie": "Saved to the plan in Mealie.",
+      "addIngredients": "Add ingredients to the shopping list",
+      "listAdded": "The ingredients are on {list}.",
+      "listAddedPlain": "The ingredients are on the shopping list.",
+      "ask": {
+        "title": "{when} is {dish}",
+        "body": "What should happen to it?",
+        "swap": "Swap it",
+        "swapDetail": "{meal} instead of {dish}",
+        "both": "Have both",
+        "bothDetail": "{meal} as well as {dish}",
+        "leave": "Leave {day} as it is",
+        "offTitle": "{when} has {meal}",
+        "offBody": "Take it off the menu for that day?",
+        "offYes": "Take it off {day}",
+        "offNo": "Keep it"
+      },
+      "problem": {
+        "changed": "Someone just changed {day}.",
+        "changedDetail": "This is the menu now. Tap a day to try again.",
+        "full": "That meal already has as many dishes as it can hold.",
+        "off": "Planning from the wall was just turned off.",
+        "undoLate": "That could not be put back. The day changed again.",
+        "undoFailed": "That could not be put back.",
+        "day": "That day can't be planned from the wall.",
+        "failed": "That did not go on the menu.",
+        "failedDetail": "Home Screens isn't answering. Try again in a moment.",
+        "listFailed": "The ingredients did not go on the list."
+      },
+      "pick": {
+        "hint": "Tap a recipe to put it on the menu.",
+        "on": "On {day}",
+        "plan": "Plan a meal",
+        "planAria": "Plan {when}",
+        "noneTitle": "No recipes to plan yet",
+        "noneHint": "Add a meal with ingredients or notes on the phone, and it shows up here."
+      }
+    }
+  },
+  "wallScroll": {
+    "backToToday": "Back to today",
+    "backToNow": "Back to now",
+    "backToTop": "Back to the top"
+  },
+  "wallKeyboard": {
+    "spaceKey": "space",
+    "doneKey": "Done",
+    "deleteKey": "Delete a letter",
+    "shiftKey": "Capital letter",
+    "numbersKey": "123",
+    "numbersAria": "Numbers and marks",
+    "lettersKey": "abc",
+    "lettersAria": "Letters",
+    "left": {
+      "one": "{count} left",
+      "other": "{count} left"
+    },
+    "close": "Close"
+  },
+  "wallAdd": {
+    "rowLabel": "Add to {list}",
+    "rowShort": "Add",
+    "kicker": "Add to",
+    "placeholder": "Type it here",
+    "hint": "Type one thing, then tap Add. Add as many as you like.",
+    "action": "Add",
+    "justAdded": "Just added",
+    "already": "already there",
+    "putBack": "put back",
+    "merged": "joined the one there",
+    "undo": "Undo",
+    "unreachable": "Couldn't add that. Home Screens isn't answering, so tap Add again in a moment.",
+    "failed": "Couldn't add that. Try again in a moment.",
+    "undoFailed": "Couldn't undo that. Fix it in Lists on your phone.",
+    "emptyTitle": "Nothing on {list} yet",
+    "emptyHint": "Tap Add, or add things on your phone.",
+    "mealieFailed": "Couldn't add that. Mealie isn't answering, so try again in a moment."
+  },
+  "openButton": {
+    "open": "Open {name}",
+    "unavailable": "Hidden on the wall right now: that screen is outside its hours or its conditions."
+  },
+  "lookAhead": {
+    "thisWeek": "This week",
+    "nextWeek": "Next week",
+    "inWeeks": {
+      "one": "In {count} week",
+      "other": "In {count} weeks"
+    },
+    "lastWeek": "Last week",
+    "weeksAgo": {
+      "one": "{count} week ago",
+      "other": "{count} weeks ago"
+    },
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday",
+    "inDays": {
+      "one": "In {count} day",
+      "other": "In {count} days"
+    },
+    "daysAgo": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    },
+    "thisMonth": "This month",
+    "nextMonth": "Next month",
+    "lastMonth": "Last month",
+    "inMonths": {
+      "one": "In {count} month",
+      "other": "In {count} months"
+    },
+    "monthsAgo": {
+      "one": "{count} month ago",
+      "other": "{count} months ago"
+    },
+    "homeWeek": "Back to this week",
+    "homeMonth": "Back to this month",
+    "homeToday": "Back to today",
+    "earlier": "Earlier",
+    "later": "Later",
+    "limitAhead": {
+      "week": {
+        "one": "Up to {count} week ahead",
+        "other": "Up to {count} weeks ahead"
+      },
+      "month": {
+        "one": "Up to {count} month ahead",
+        "other": "Up to {count} months ahead"
+      },
+      "day": {
+        "one": "Up to {count} day ahead",
+        "other": "Up to {count} days ahead"
+      }
+    },
+    "limitBack": {
+      "week": {
+        "one": "Up to {count} week back",
+        "other": "Up to {count} weeks back"
+      },
+      "month": {
+        "one": "Up to {count} month back",
+        "other": "Up to {count} months back"
+      },
+      "day": {
+        "one": "Up to {count} day back",
+        "other": "Up to {count} days back"
+      }
+    }
+  },
+  "fullscreen-meal-planner": {
+    "thisWeeksMeals": "This week's meals",
+    "todaysMeals": "Today's meals",
+    "todaysMenu": "Today's menu",
+    "alsoToday": "Also today",
+    "tomorrowsMeals": "Tomorrow's meals",
+    "alsoTomorrow": "Also tomorrow",
+    "noMealPlanned": "No meal planned",
+    "notPlanned": "Not planned",
+    "noMealsPlannedToday": "No meals planned for today",
+    "noUpcomingMeals": "No upcoming meals planned",
+    "mealsPlannedCount": "{filled} of {total} meals planned",
+    "heroLabels": {
+      "now": "Now"
+    },
+    "nextMealLabels": {
+      "now": "Now",
+      "comingUp": "Coming up",
+      "tomorrow": "Tomorrow"
+    },
+    "noRecipeToday": "No recipe for today",
+    "noRecipeTodayHint": "Nothing still to come today has a recipe. Tomorrow's shows up here once today's meals are over.",
+    "noRecipeTomorrow": "No recipe for tomorrow",
+    "noRecipeTomorrowHint": "Nothing planned for tomorrow has a recipe yet."
+  },
+  "chore-chart": {
+    "rewardHistory": "Reward history",
+    "noRewardHistory": "No rewards redeemed yet",
+    "familyChores": "Family chores",
+    "familyProgress": "Family progress",
+    "starChart": "Star chart",
+    "chores": "Chores",
+    "dayOff": "Day off!",
+    "dayOffList": "Day off: {names}",
+    "noChoresToday": "No chores today",
+    "allDone": "All done!",
+    "doneLabel": "Done:",
+    "progressLabel": "Progress:",
+    "doneFraction": "{done}/{total} done",
+    "streakDays": {
+      "one": "{count} day",
+      "other": "{count} days"
+    },
+    "totalTickets": "Total tickets",
+    "bestStreak": "Best streak",
+    "bestStreakValue": {
+      "one": "{name} ({count} day)",
+      "other": "{name} ({count} days)"
+    },
+    "todaysCompletion": "Today's completion",
+    "rewardBalances": "Reward balances",
+    "overspent": {
+      "one": "{name} already spent those tickets, so the balance is now {balance}. 1 more ticket to earn.",
+      "other": "{name} already spent those tickets, so the balance is now {balance}. {count} more tickets to earn."
+    },
+    "overspentSomeone": "Someone",
+    "ticketsCount": {
+      "one": "{count} ticket",
+      "other": "{count} tickets"
+    },
+    "timeOfDay": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "anytime": "Anytime"
+    },
+    "iconPicker": {
+      "filter": "Filter icons…",
+      "noMatch": "No matching icons",
+      "none": "None",
+      "clear": "Clear"
+    },
+    "iconLabels": {
+      "user": "Person",
+      "user-round": "Person 2",
+      "baby": "Baby",
+      "crown": "Royal",
+      "star": "Star",
+      "heart": "Heart",
+      "smile": "Smile",
+      "person-standing": "Standing",
+      "circle-user": "Avatar",
+      "shield-user": "Guardian",
+      "cat": "Cat",
+      "dog": "Dog",
+      "sparkles": "Clean",
+      "brush-cleaning": "Scrub",
+      "spray-can": "Spray",
+      "droplets": "Water",
+      "bath": "Bath",
+      "shower-head": "Shower",
+      "towel-rack": "Towels",
+      "bed": "Bed",
+      "bed-double": "Beds",
+      "utensils": "Dishes",
+      "utensils-crossed": "Cooking",
+      "cooking-pot": "Cook",
+      "hand-platter": "Serve",
+      "glass-water": "Drink",
+      "shirt": "Laundry",
+      "washing-machine": "Washer",
+      "trash": "Trash",
+      "recycle": "Recycle",
+      "bone": "Pet",
+      "flower": "Garden",
+      "leaf": "Yard",
+      "tree": "Tree",
+      "car": "Car",
+      "mail": "Mail",
+      "mailbox": "Mailbox",
+      "shopping-cart": "Groceries",
+      "shopping-bag": "Shopping",
+      "book-open": "Read",
+      "notebook": "Homework",
+      "music": "Music",
+      "lamp": "Lights",
+      "wrench": "Fix",
+      "scissors": "Trim",
+      "package": "Package",
+      "home": "Home",
+      "key": "Key",
+      "lightbulb": "Light",
+      "wifi": "Wi-Fi",
+      "toilet": "Toilet",
+      "soap": "Soap",
+      "paw-print": "Pet care",
+      "footprints": "Walk",
+      "shovel": "Shovel",
+      "paint-roller": "Paint",
+      "hammer": "Repair",
+      "fence": "Fence",
+      "bike": "Bike",
+      "chef-hat": "Chef",
+      "microwave": "Microwave",
+      "refrigerator": "Fridge",
+      "apple": "Snack",
+      "coffee": "Coffee",
+      "egg": "Breakfast",
+      "pill": "Medicine",
+      "alarm-clock": "Wake up",
+      "timer": "Timer",
+      "dumbbell": "Exercise",
+      "toy-brick": "Toys",
+      "backpack": "School",
+      "blinds": "Blinds",
+      "gift": "Gift",
+      "tv": "TV",
+      "ice-cream-cone": "Ice cream",
+      "clapperboard": "Movie",
+      "pizza": "Pizza",
+      "banknote": "Money",
+      "circle-check-big": "Pass",
+      "party-popper": "Party",
+      "rocket": "Rocket",
+      "gem": "Gem",
+      "trophy": "Trophy",
+      "gamepad-2": "Gaming",
+      "headphones": "Music",
+      "candy": "Candy",
+      "cookie": "Cookie",
+      "cake": "Cake",
+      "palette": "Art",
+      "ticket": "Ticket",
+      "popcorn": "Popcorn",
+      "circle-dollar-sign": "Dollar",
+      "wallet": "Wallet",
+      "badge-check": "Badge",
+      "plane": "Travel",
+      "tent": "Camping",
+      "fish": "Fish",
+      "drama": "Theater",
+      "puzzle": "Puzzle",
+      "sticker": "Sticker",
+      "volleyball": "Sports"
+    },
+    "loading": "Loading chores…",
+    "noMembersYet": "No family members yet",
+    "noChoresYet": "No chores yet",
+    "setUpFromPhoneHint": "Add your family and chores from a phone: open {url} and tap Chores",
+    "frequency": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "biweekly": "Every other week",
+      "once": "One time"
+    },
+    "rotation": {
+      "fixed": "Fixed (all do it)",
+      "rotateDaily": "Rotate daily",
+      "rotateWeekly": "Rotate weekly",
+      "schedule": "Schedule"
+    },
+    "choreSummary": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "biweekly": "Every other week",
+      "once": "One time · {date}",
+      "onceNoDate": "One time",
+      "ticketCountSingular": "{count} ticket",
+      "ticketCountPlural": "{count} tickets",
+      "rotationDaily": "rotate daily",
+      "rotationWeekly": "rotate weekly",
+      "rotationSchedule": "schedule",
+      "nobody": "Nobody yet",
+      "takingTurns": "(taking turns)",
+      "arrow": "→"
+    },
+    "choreForm": {
+      "coverageUncovered": "{days} uncovered",
+      "groupsLabel": "Groups",
+      "peopleLabel": "People",
+      "groupsHint": "Everyone in a group gets the chore. Add someone to the group later and they get it too.",
+      "groupMemberNote": "In {group}",
+      "emptyGroupNote": "Nobody is in the group you picked yet, so nobody gets this chore until you add someone to it.",
+      "removeFromSchedule": "Take {name} off the schedule",
+      "addToSchedule": "Add {name} to the schedule",
+      "validation": {
+        "enterName": "Enter a chore name",
+        "addPersonToSchedule": "Add at least one person to the schedule",
+        "addPersonOrGroupToSchedule": "Add at least one person or group to the schedule",
+        "selectAtLeastOnePerson": "Select at least one person",
+        "selectAtLeastOnePersonOrGroup": "Select at least one person or group",
+        "selectAtLeastOneDay": "Select at least one day",
+        "familyNotReady": "Your family is still loading. Try again in a moment.",
+        "tooManySteps": "Keep it to 12 steps"
+      },
+      "kindLabel": "Kind of chore",
+      "kindRegular": "Regular",
+      "kindBonus": "Bonus",
+      "bonusHint": "Bonus chores only earn tickets. They never count against anyone.",
+      "comesBackLabel": "Comes back",
+      "claimLabel": "Who gets the tickets",
+      "claimFirstHint": "One person grabs it and gets the tickets.",
+      "claimEachHint": "Everyone below can do it once each time it comes back.",
+      "whoCanLabel": "Who can do it",
+      "comesBackHint": {
+        "daily": "Open again each day it shows up, even if someone did it the day before.",
+        "weekly": "Once someone does it, it's done until next Monday.",
+        "manual": "Stays done until a grown-up taps Put it back in Chores on the phone."
+      },
+      "groupsHintBonus": "Everyone in a group can do it. Add someone to the group later and they can too.",
+      "comesBackHintEach": {
+        "daily": "Each person can do it once on each day it shows up.",
+        "weekly": "Each person can do it once a week. It opens again on Monday.",
+        "manual": "Each person can do it once, until a grown-up taps Put it back in Chores on the phone."
+      },
+      "onceBonusNote": "Bonus chores show up on their days, not on a date. For a one-off job, When I put it back keeps it done once someone does it.",
+      "stepsLabel": "Steps",
+      "stepsPlaceholder": "One step per line",
+      "stepsHint": "One step per line, up to 12. Numbers are added for you.",
+      "stepsCount": "{lines} of {maxLines} steps · {chars}/{maxChars}"
+    },
+    "unknownAssignee": "?",
+    "store": {
+      "canGetIt": {
+        "one": "{count} can get it",
+        "other": "{count} can get it"
+      },
+      "nobodyYet": "nobody yet",
+      "whoFor": "Who is {reward} for?",
+      "confirmTitle": "{reward} for {member}?",
+      "confirmBody": {
+        "one": "{count} ticket. {member} will have {left} left.",
+        "other": "{count} tickets. {member} will have {left} left."
+      },
+      "notNow": "Not now",
+      "tapYourName": "Tap your name"
+    },
+    "ariaLabels": {
+      "completeChore": "Complete {chore} for {member}",
+      "undoChore": "Undo {chore} for {member}"
+    },
+    "bonus": {
+      "heading": "Bonus",
+      "bandHint": "Extra tickets. Grab one and it's yours.",
+      "upForGrabs": "Up for grabs",
+      "everyoneCan": "Everyone can",
+      "comesBack": {
+        "daily": "Every day",
+        "weekly": "Every week",
+        "manual": "When I put it back"
+      },
+      "comesBackSummary": {
+        "daily": "new each day",
+        "weekly": "once a week",
+        "manual": "until put back"
+      },
+      "grab": "Grab it",
+      "onIt": "{name}'s on it",
+      "didIt": "{name} did it",
+      "tapWhenDone": "Tap when done",
+      "eachTickets": "{n} each",
+      "whoGrabbing": "Who's grabbing it?",
+      "hasOne": "Has one",
+      "letGo": "Let it go",
+      "notToday": "Not today",
+      "cancel": "Cancel",
+      "more": "+{n} more",
+      "moreTitle": "More bonus chores",
+      "hasOneNamed": "Has {chore}",
+      "refused": {
+        "grabbed": "{name} is already on that one",
+        "taken": "{name} already did that one",
+        "other": "That bonus chore isn't open right now"
+      },
+      "didItOn": "{name} did it {day}",
+      "didItOnDate": "{name} did it on {day}",
+      "bandHintEach": "Extra tickets. Everyone can do these once."
+    },
+    "settings": {
+      "grabLimitLabel": "How many can one person grab at once?",
+      "grabLimit": {
+        "0": "No limit",
+        "1": "One at a time",
+        "2": "Two at a time",
+        "3": "Three at a time"
+      },
+      "grabLimitHint": {
+        "0": "Anyone can grab as many as they like.",
+        "1": "Finish or let go of it before grabbing another."
+      },
+      "grabHoldLabel": "When does a grab end?",
+      "grabHold": {
+        "day": "At bedtime",
+        "until-back": "When the chore comes back"
+      },
+      "grabHoldHint": {
+        "day": "If it isn't done that day, anyone can grab it the next time it comes up.",
+        "until-back": "It stays theirs until they finish it or let it go, or the chore comes back, like a weekly one on Monday. A chore you put back yourself stays theirs for a week at most. Good for big jobs."
+      },
+      "summary": {
+        "limit": {
+          "0": "No limit on grabs",
+          "1": "One grab at a time",
+          "2": "Two grabs at a time",
+          "3": "Three grabs at a time"
+        },
+        "hold": {
+          "day": "a grab ends at bedtime",
+          "until-back": "a grab lasts until the chore comes back"
+        }
+      },
+      "change": "Change",
+      "close": "Close"
+    },
+    "starter": {
+      "title": "Starter chores",
+      "intro": "Tick the chores your house does. Each one becomes a normal chore you can change later.",
+      "whoLabel": "Who does these",
+      "whoHint": "Everyone you tick gets every chore you pick.",
+      "whoNobody": "Tick at least one person or group.",
+      "sections": {
+        "morning": "Morning",
+        "afternoon": "After school",
+        "evening": "Evening",
+        "weekly": "Once a week"
+      },
+      "selectAll": "All",
+      "selectNone": "None",
+      "pickedCount": "{picked} of {total}",
+      "alreadyAdded": "Already added",
+      "addButton": {
+        "one": "Add {count} chore",
+        "other": "Add {count} chores"
+      },
+      "addButtonNone": "Pick some chores",
+      "weeklyDay": "On which day"
+    },
+    "writeUnreachable": "Couldn't reach Home Screens, so that didn't save. Ask a grown-up."
+  },
+  "fullscreen-chore-chart": {
+    "rewardsButton": "Rewards",
+    "complete": "Complete",
+    "noChoresToday": "No chores today",
+    "weeklyTicketsValue": {
+      "one": "{count} ticket this week",
+      "other": "{count} tickets this week"
+    },
+    "bestStreakLabel": "Best streak:",
+    "bestStreakValue": {
+      "one": "{name}, {count} day",
+      "other": "{name}, {count} days"
+    },
+    "bestStreakNone": "none yet",
+    "tickets": "tickets",
+    "ticketCount": "{count} ticket",
+    "ticketsCount": "{count} tickets",
+    "verbs": {
+      "completed": "completed",
+      "uncompleted": "uncompleted",
+      "redeemed": "redeemed"
+    },
+    "ariaLabels": {
+      "completeChore": "Complete {chore} for {member}",
+      "undoChore": "Undo {chore} for {member}",
+      "undoCompleting": "Undo completing {chore}",
+      "undoUncompleting": "Undo uncompleting {chore}",
+      "notToday": "{chore}: not today for {member}"
+    },
+    "timeOfDay": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "anytime": "Anytime"
+    },
+    "rewardsStore": {
+      "title": "Rewards",
+      "subtitle": "Pick something great",
+      "backToChores": "Chores",
+      "noneAvailable": "No rewards yet",
+      "recentRedemptions": "Recently spent",
+      "redemptionCost": {
+        "one": "−{count} ticket",
+        "other": "−{count} tickets"
+      },
+      "memberTickets": "Tickets for {member}",
+      "rewardCost": {
+        "one": "{count} ticket",
+        "other": "{count} tickets"
+      },
+      "redeem": "Redeem",
+      "confirmTitle": "Spend your tickets?",
+      "confirmBody": {
+        "one": "{member} will spend 1 ticket on {reward}.",
+        "other": "{member} will spend {count} tickets on {reward}."
+      },
+      "confirmLeft": {
+        "one": "{member} will have {count} left.",
+        "other": "{member} will have {count} left."
+      },
+      "confirmGoalClears": "This is what {name} is saving for. The goal is cleared once it's redeemed.",
+      "confirmGoalFurther": {
+        "one": "{goal} will be {count} ticket away after this.",
+        "other": "{goal} will be {count} tickets away after this."
+      },
+      "confirmCancel": "Cancel",
+      "confirmYes": "Yes!",
+      "errorOffline": "Couldn't spend the tickets. Home Screens isn't answering, so tap Yes again in a moment.",
+      "addFromPhoneHint": "Add rewards from a phone: open {url} and tap Chores",
+      "moreTickets": {
+        "one": "1 more ticket to go",
+        "other": "{count} more tickets to go"
+      },
+      "enoughTickets": "You have enough!",
+      "moreRewards": {
+        "one": "+{count} more reward",
+        "other": "+{count} more rewards"
+      },
+      "redeemedTitle": "You got it!",
+      "redeemedBody": {
+        "one": "{member} spent 1 ticket on {reward}",
+        "other": "{member} spent {count} tickets on {reward}"
+      },
+      "history": "History",
+      "errorChanged": "The tickets changed just now. Have another look.",
+      "errorAlreadyGot": "You already got {reward} a moment ago!",
+      "errorNotEnough": "Not enough tickets for that any more."
+    },
+    "rewardHistory": {
+      "subtitle": "What the family has spent tickets on",
+      "lastDays": "Last {count} days",
+      "ticketsUnit": {
+        "one": "ticket",
+        "other": "tickets"
+      },
+      "rewardsUnit": {
+        "one": "reward",
+        "other": "rewards"
+      },
+      "spentByFamily": "spent by the family",
+      "redeemed": "redeemed",
+      "favorite": {
+        "one": "the favorite, picked {count} time",
+        "other": "the favorite, picked {count} times"
+      },
+      "latest": "Latest reward",
+      "latestLine": {
+        "one": "{member} spent {count} ticket, {when}",
+        "other": "{member} spent {count} tickets, {when}"
+      },
+      "beforeThat": "Before that",
+      "latestList": "Latest",
+      "emptyHint": "Rewards show up here once someone spends their tickets",
+      "bucket": {
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "thisWeek": "This week",
+        "earlier": "Earlier"
+      }
+    },
+    "goal": {
+      "toGo": {
+        "one": "1 ticket to go",
+        "other": "{count} tickets to go"
+      },
+      "ready": "Enough saved!",
+      "savingForThis": "Saving for this",
+      "toGoShort": {
+        "one": "1 more",
+        "other": "{count} more"
+      }
+    },
+    "celebration": {
+      "allDone": "All done, {name}!",
+      "everyChore": "Every chore for {day} is finished",
+      "choresDone": "chores done",
+      "ticketsToday": "tickets today",
+      "dayStreak": "day streak",
+      "summaryChores": {
+        "one": "{done} of {count} chore",
+        "other": "{done} of {count} chores"
+      },
+      "summaryTickets": {
+        "one": "{count} ticket today",
+        "other": "{count} tickets today"
+      }
+    },
+    "undone": {
+      "notDone": "{chore} is not done for {member}",
+      "doneAgain": "{chore} is done again for {member}"
+    }
+  },
+  "sports": {
+    "loading": "Loading scores…",
+    "noGames": "No games found",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "pickTeam": "Pick a team in the editor and its games show here",
+    "teamLeagueOff": "Turn on your team's league in the editor and its games show here",
+    "unavailable": "Scores are taking a break",
+    "last": "Last:",
+    "win": "W",
+    "loss": "L",
+    "tie": "T",
+    "vs": "vs",
+    "at": "at",
+    "final": "Final",
+    "inProgress": "In progress"
+  },
+  "stock-ticker": {
+    "chartCaptions": {
+      "day": "1-day",
+      "week": "5-days"
+    },
+    "chartLabels": {
+      "day": "1D",
+      "week": "5D"
+    },
+    "loading": "Loading…",
+    "empty": "No stock data",
+    "headers": {
+      "symbol": "Symbol",
+      "price": "Price",
+      "change": "Change",
+      "percent": "% Chg"
+    }
+  },
+  "standings": {
+    "loading": "Loading standings…",
+    "noStandings": "No standings available",
+    "columns": {
+      "overtime": "OT",
+      "pct": "PCT",
+      "pointsFor": "PF",
+      "pointsAgainst": "PA",
+      "diff": "DIFF",
+      "streak": "STRK",
+      "gamesPlayed": "GP",
+      "points": "PTS",
+      "goalDiff": "GD",
+      "gamesBack": "GB",
+      "last10": "L10",
+      "draw": "D"
+    }
+  },
+  "todo": {
+    "name": "To-Do List",
+    "defaultTitle": "To do",
+    "noTasksYet": "Add things on your phone and they show up here",
+    "noListsYet": "No lists yet. Make one on your phone.",
+    "pickAList": "Pick a list in the editor and it shows here",
+    "tapHint": "Tap a box to check it off",
+    "allDone": "All done",
+    "andMore": "and {n} more",
+    "nLeft": "{n} left",
+    "of": "of",
+    "done": "done",
+    "startsFreshDaily": "Starts fresh every day",
+    "startsFreshWeekly": "Starts fresh every week",
+    "due": {
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "overdue": "Overdue"
+    }
+  },
+  "traffic": {
+    "name": "Traffic / Commute",
+    "sectionTitle": "Traffic",
+    "noRoutes": "Add a route in the editor and drive times show here",
+    "loading": "Loading traffic…",
+    "unitMin": "min",
+    "mockNotice": "Sample numbers until a traffic key is added",
+    "needsKey": "Traffic needs a Google Maps or TomTom key",
+    "routeIncomplete": "Waiting for a start and end address",
+    "routeNotFound": "Can't find this route. Check the addresses.",
+    "routeUnavailable": "Can't get the drive time right now"
+  },
+  "fullscreen-photo": {
+    "noPhotosYetFolderHint": "or pick a folder in the editor",
+    "noPhotoSelectedHint": "Choose a photo in the editor and it shows here"
+  },
+  "dad-joke": {
+    "loading": "Loading joke…"
+  },
+  "quote": {
+    "loading": "Loading quote…"
+  },
+  "history": {
+    "loading": "Loading history…",
+    "header": "On this day",
+    "noEvents": "No events found",
+    "yearsAgo": {
+      "one": "{count} year ago",
+      "other": "{count} years ago"
+    }
+  },
+  "word-of-day": {
+    "pos": {
+      "adjective": "adjective",
+      "noun": "noun",
+      "verb": "verb",
+      "adverb": "adverb"
+    }
+  },
+  "news": {
+    "name": "News Headlines",
+    "loading": "Loading news…",
+    "empty": "No headlines",
+    "noFeeds": "Add a news feed in the editor and headlines show here",
+    "allUnavailable": "News is not available right now",
+    "header": "News",
+    "localNews": "Local news",
+    "counter": "{current} of {total}",
+    "justIn": "Just in",
+    "newStory": "New story",
+    "unavailable": "Not available right now: {feeds}",
+    "scanToRead": "Scan to read on your phone",
+    "noLink": "This story has no link",
+    "noDescription": "No summary for this story",
+    "tapToClose": "Tap to close",
+    "timeAgo": {
+      "justNow": "just now",
+      "minutes": "{count}m ago",
+      "hours": "{count}h ago",
+      "days": "{count}d ago"
+    }
+  },
+  "fullscreen-news": {
+    "name": "Full-Screen News"
+  },
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "night": "Good night",
+    "defaultName": "Friend",
+    "weather": {
+      "rain": "Rainy day ahead",
+      "snow": "Bundle up today",
+      "thunderstorm": "Storms expected",
+      "clear": "Beautiful day ahead"
+    },
+    "weatherEvening": {
+      "rain": "Rainy evening ahead",
+      "snow": "Bundle up this evening",
+      "thunderstorm": "Storms expected this evening",
+      "clear": "Lovely evening ahead"
+    },
+    "weatherNight": {
+      "rain": "Rain tonight",
+      "snow": "Snow tonight",
+      "thunderstorm": "Storms tonight",
+      "clear": "Clear skies tonight"
+    }
+  },
+  "affirmations": {
+    "name": "Affirmations",
+    "noEntries": "Pick a category in the editor and affirmations show here",
+    "categories": {
+      "affirmations": "Affirmation",
+      "compliments": "Compliment",
+      "motivational": "Motivation",
+      "gratitude": "Gratitude",
+      "mindfulness": "Mindfulness"
+    }
+  },
+  "crypto": {
+    "loading": "Loading…",
+    "empty": "No crypto data",
+    "headers": {
+      "coin": "Coin",
+      "price": "Price",
+      "percent": "24h %"
+    },
+    "chartLabels": {
+      "week": "7D"
+    }
+  },
+  "todoist": {
+    "loading": "Loading tasks…",
+    "empty": "No tasks to show",
+    "taskCount": {
+      "one": "{count} task",
+      "other": "{count} tasks"
+    },
+    "recurringTooltip": "Recurring",
+    "completeAriaLabel": "Complete: {content}",
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "medium": "Medium",
+      "normal": "Normal"
+    },
+    "groups": {
+      "overdue": "Overdue",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "upcoming": "Upcoming",
+      "noDate": "No date",
+      "noLabel": "No label"
+    },
+    "dueDate": {
+      "yesterday": "Yesterday",
+      "today": "Today",
+      "todayAtTime": "Today {time}",
+      "tomorrow": "Tomorrow",
+      "daysOverdue": {
+        "one": "{count}d overdue",
+        "other": "{count}d overdue"
+      }
+    },
+    "focus": {
+      "allClear": "All clear for today!",
+      "allCaughtUp": "You're all caught up!",
+      "taskRemaining": {
+        "one": "task remaining",
+        "other": "tasks remaining"
+      }
+    },
+    "taskCountAtLeast": {
+      "one": "{count}+ task",
+      "other": "{count}+ tasks"
+    },
+    "moreGroups": {
+      "one": "and {count} more group",
+      "other": "and {count} more groups"
+    }
+  },
+  "photo-slideshow": {
+    "loading": "Loading photos…",
+    "photoCredit": "{name} / {source}"
+  },
+  "video": {
+    "name": "Video",
+    "loading": "Loading video…",
+    "empty": "Pick a video in the editor and it plays here",
+    "unavailable": "This video isn't available anymore"
+  },
+  "icon": {
+    "name": "Icon",
+    "empty": "Pick an icon in the editor and it shows here"
+  },
+  "sticky-note": {
+    "name": "Sticky Note",
+    "empty": "Write a note in the editor and it shows here"
+  },
+  "iframe": {
+    "name": "Web Embed",
+    "noUrl": "Add a web address in the editor and the page shows here",
+    "embeddedTitle": "Embedded content"
+  },
+  "image": {
+    "name": "Image",
+    "empty": "Pick a picture in the editor and it shows here",
+    "unavailable": "This picture isn't available anymore"
+  },
+  "qr-code": {
+    "name": "QR Code",
+    "empty": "Add a link or your Wi-Fi in the editor and it shows here",
+    "scanToConnect": "Scan to connect",
+    "tooLong": "That's too much text for one QR code. Shorten it in the editor and it shows here"
+  },
+  "display-control": {
+    "prev": "Previous",
+    "next": "Next",
+    "sleep": "Sleep",
+    "sleepHoldHint": "Sleep (hold to confirm)",
+    "brightness": "Brightness",
+    "closeBrightness": "Close brightness",
+    "ariaPrev": "Previous screen",
+    "ariaNext": "Next screen",
+    "holdSub": "hold for 1 second",
+    "holdShort": "hold",
+    "keepHolding": "Keep holding to sleep",
+    "wake": "Wake",
+    "wakeSub": "screen back on",
+    "controls": "Controls",
+    "thisDisplay": "This wall",
+    "thisDisplayTag": "this wall",
+    "allDisplays": "Every wall",
+    "brightnessValue": "Brightness {percent}%",
+    "brightnessUnknown": "Brightness, not reported yet",
+    "dockEmpty": "No screens yet",
+    "unnamedScreen": "Screen {number}",
+    "goTo": "Go to {name}",
+    "timers": "Timers",
+    "timersEyebrow": "Starts on this wall",
+    "routines": "Routines",
+    "quickTimer": "Quick timer",
+    "noRoutines": "Make routines on the phone, under Timers",
+    "start": "Start",
+    "timerStartFailed": "That timer didn't start. Try again.",
+    "timersPreview": "This is a preview, so a tap here won't start a timer."
+  },
+  "timetable": {
+    "name": "School Timetable",
+    "loading": "Loading timetables…",
+    "today": "Today",
+    "free": "Free",
+    "lunch": "Lunch",
+    "noSchool": "No school",
+    "noLessonsYet": "No lessons yet",
+    "lateStart": "not until {time}",
+    "endsAt": "Ends at {time}",
+    "room": "Room {room}",
+    "careUntil": "{name} until {time}",
+    "careUntilShort": "until {time}",
+    "timeRange": "{start} to {end}",
+    "weekLetter": "Week {letter}",
+    "period": "period {number}",
+    "periodRange": "periods {from} to {to}",
+    "bring": "Bring:",
+    "bringNothing": "nothing special",
+    "abLegend": "{day} {periods}: week A {subjectA}, week B {subjectB}",
+    "holidayLine": "{holiday}, back to school on {date}",
+    "holidayBrief": "{holiday}, back {date}",
+    "pickWho": "Pick a person in the editor and their week shows here",
+    "noTimetableYet": "No timetable yet. A grown-up can add one in the editor.",
+    "tomorrow": "Tomorrow",
+    "startsWord": "starts",
+    "endsWord": "Done",
+    "usually": "usually {time}",
+    "notToday": "not today",
+    "packToday": "Bring today",
+    "packTonight": "Pack tonight",
+    "packFor": "Pack for {day}",
+    "packSub": "for {date}",
+    "weekNumber": "Week {number}",
+    "shortDay": "{label}: done after {period}",
+    "test": "Test",
+    "cancelled": "cancelled",
+    "tomorrowNote": "Tomorrow: {what}",
+    "periodOff": "{period} off",
+    "currentTime": "Current time: {time}"
+  },
+  "common": {
+    "locationNotSet": "Location not set",
+    "pluginNeeded": "This card needs its plugin again. Open the editor to put it back.",
+    "pluginNeededNamed": "This card needs its plugin again: {name}. Open the editor to put it back.",
+    "moduleFailed": "This item could not be shown.",
+    "setLocationLink": "Set your location",
+    "setLocationInEditor": "Set your location in the editor",
+    "notUpdating": "Not updating right now",
+    "upNext": "Up next",
+    "setup": {
+      "needsKey": "No {service} key yet",
+      "keyNotWorking": "The {service} key isn't working",
+      "notConnected": "{service} isn't connected yet",
+      "needsSetup": "Needs a little setup",
+      "finishInEditor": "Finish setup in the editor",
+      "openSettings": "Open API keys",
+      "openWeatherSettings": "Open weather settings"
+    },
+    "moreBelow": {
+      "one": "{count} more below",
+      "other": "{count} more below"
+    },
+    "photoEmpty": {
+      "noPhotos": "No photos yet",
+      "nonePicked": "No pictures picked yet",
+      "noPaintings": "No paintings found",
+      "noneFromNasa": "No pictures from NASA right now",
+      "hint": {
+        "addPhotos": "Add photos from a phone: open {url} and tap Photos",
+        "pickPictures": "Pick some pictures in the editor and they show here",
+        "checkFilters": "Check the Immich album, person and favorites choice in the editor",
+        "checkLink": "Check the album link in the editor and make sure the album's Public Website is turned on",
+        "checkFolder": "Check the OneDrive folder in the editor",
+        "checkSearch": "Try different search words in the editor",
+        "checkArt": "Try loosening a filter in the editor",
+        "tryLater": "They come back on their own"
+      }
+    },
+    "notUpdatingSince": "Not updating since {time}"
+  },
+  "event-detail": {
+    "close": "Close",
+    "happeningNow": "Happening now",
+    "holiday": "Holiday",
+    "birthday": "Birthday",
+    "birthdayWithAge": "Birthday · turns {age}",
+    "repeats": "Repeats",
+    "change": "Change",
+    "remove": "Remove",
+    "keepIt": "Keep it",
+    "removeTitle": "Remove {title}?",
+    "removeBody": "It comes off the {calendar} calendar for everyone: on the wall, on phones and in the calendar app.",
+    "justThisDay": "Just this day",
+    "everyTime": "Every time"
+  },
+  "fullscreen-weather": {
+    "loading": "Getting the forecast…",
+    "today": "Today",
+    "feelsLike": "Feels like {temp}°",
+    "highOf": "High {temp}°",
+    "lowOf": "Low {temp}°",
+    "sections": {
+      "outlook": "{days}-day outlook",
+      "nextHour": "Next hour",
+      "nextHours": "Next {hours} hours",
+      "chanceOfPrecip": "Chance of rain"
+    },
+    "nowcast": {
+      "dry": "No rain expected this hour",
+      "continues": "Keeping on for the next hour",
+      "stopsIn": "Easing off in about {minutes} min",
+      "startsIn": "Starting in about {minutes} min",
+      "now": "Now",
+      "minutes": "{n} min"
+    },
+    "alerts": {
+      "severe": "Severe",
+      "advisory": "Advisory",
+      "more": "+{count} more"
+    },
+    "compass": {
+      "n": "N",
+      "e": "E",
+      "s": "S",
+      "w": "W"
+    },
+    "stats": {
+      "wind": "Wind",
+      "humidity": "Humidity",
+      "uv": "UV index",
+      "pressure": "Pressure",
+      "sunset": "Sunset"
+    },
+    "cards": {
+      "sun": "Sun",
+      "moon": "Moon",
+      "wind": "Wind",
+      "humidity": "Humidity",
+      "pressure": "Pressure",
+      "uv": "UV index",
+      "visibility": "Visibility",
+      "next12": "Next 12 hours",
+      "daylight": "of daylight today",
+      "dewPoint": "Dew point {temp}°",
+      "windNote": "Current wind speed",
+      "pressureFalling": "Falling, weather changing",
+      "pressureRising": "Rising, settling down",
+      "pressureSteady": "Holding steady",
+      "hourly": "Hourly forecast",
+      "days": "{days}-day forecast",
+      "map": "Rain map",
+      "now": "Now",
+      "gusts": "Gusts: {speed} {unit} {dir}",
+      "windFrom": "From the {dir}",
+      "sunset": "Sunset",
+      "sunrise": "Sunrise",
+      "sunriseAt": "Sunrise: {time}",
+      "sunsetAt": "Sunset: {time}",
+      "moonrise": "Moonrise: {time}",
+      "moonset": "Moonset: {time}",
+      "uvWord": {
+        "low": "Low",
+        "moderate": "Moderate",
+        "high": "High",
+        "veryHigh": "Very high"
+      },
+      "uvRest": "{level} for the rest of the day.",
+      "feelsLike": "Feels like",
+      "feelsSimilar": "Similar to the actual temperature.",
+      "feelsWarmer": "Humidity is making it feel warmer.",
+      "feelsColder": "Wind is making it feel colder.",
+      "dewPointNow": "The dew point is {temp}° right now.",
+      "humidityDry": "Dry air.",
+      "humidityComfortable": "Comfortable.",
+      "humidityHumid": "Humid.",
+      "humidityVeryHumid": "Very humid, sticky air.",
+      "precipitation": "Rainfall",
+      "today": "today",
+      "precipNext": "Next expected is {amount} on {day}.",
+      "precipNone": "None expected in the next {days} days.",
+      "visibilityPerfect": "Perfectly clear view.",
+      "visibilityClear": "Clear view.",
+      "visibilityReduced": "Some haze in the distance.",
+      "visibilityPoor": "Hard to see far.",
+      "pressureLow": "Low",
+      "pressureHigh": "High",
+      "pressureTrend": {
+        "falling": "Falling",
+        "steady": "Steady",
+        "rising": "Rising"
+      },
+      "nowcast": "Rain next hour",
+      "airQuality": "Air quality",
+      "aqSentence": {
+        "good": "Clean air. A good day to be outside.",
+        "fair": "Fine for being outside.",
+        "moderate": "Sensitive people may want to take it easy outside.",
+        "poor": "Best to limit time outside.",
+        "veryPoor": "Stay inside if you can."
+      },
+      "nothingToShow": "Your weather source does not send the details this view shows."
+    },
+    "moon": {
+      "new": "New Moon",
+      "waxingCrescent": "Waxing Crescent",
+      "firstQuarter": "First Quarter",
+      "waxingGibbous": "Waxing Gibbous",
+      "full": "Full Moon",
+      "waningGibbous": "Waning Gibbous",
+      "lastQuarter": "Last Quarter",
+      "waningCrescent": "Waning Crescent",
+      "illuminated": "{percent}% lit",
+      "fullMoonIn": {
+        "one": "Full moon tomorrow",
+        "other": "Full moon in {count} days"
+      }
+    },
+    "uv": {
+      "low": "Low, no protection needed",
+      "moderate": "Moderate, hat and sunglasses",
+      "high": "High, sunscreen",
+      "veryHigh": "Very high, cover up"
+    }
+  },
+  "notes": {
+    "name": "Notes",
+    "defaultTitle": "Notes",
+    "empty": "Nothing on the board. Write a note on your phone and it shows up here.",
+    "emptyPinned": "No pinned notes right now.",
+    "emptyImportant": "No important notes right now.",
+    "someone": "Someone",
+    "andMore": "and {n} more",
+    "tapToRead": "Tap a note to read it all",
+    "count": {
+      "one": "{count} note",
+      "other": "{count} notes"
+    },
+    "countLabel": {
+      "one": "note on the board",
+      "other": "notes on the board"
+    },
+    "important": "Important",
+    "importantCount": {
+      "one": "{count} important",
+      "other": "{count} important"
+    },
+    "pinned": "Pinned",
+    "new": "New",
+    "nothingPinned": "Nothing pinned",
+    "noNotes": "No notes",
+    "latest": "Latest note",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "of": "{index} of {total}",
+    "masthead": "The Family Times",
+    "edition": "Late edition",
+    "byline": "By {name}",
+    "importantLead": "Important:",
+    "receiptTotal": "Total",
+    "receiptThanks": "Thank you for reading",
+    "receiptSummary": "Pinned {pinned} · Important {important}",
+    "pinnedOne": "Pinned",
+    "emptyDraw": "Nothing on the board. Draw a note here, or write one on your phone.",
+    "emptyWrite": "Nothing on the board. Write a note here or on your phone.",
+    "emptyLeave": "Nothing on the board. Draw or write a note here, or write one on your phone.",
+    "drawing": "Drawing",
+    "drawingFrom": "Drawing from {name}",
+    "noteFrom": "Note from {name}",
+    "openDrawing": "See {name}'s drawing big",
+    "draw": {
+      "row": "Draw a note",
+      "rowFinish": "Finish your drawing",
+      "title": "Draw a note",
+      "hint": "Draw here with your finger",
+      "full": "This page is full",
+      "color": "Color",
+      "pen": "Pen",
+      "inks": {
+        "ink": "Plain",
+        "red": "Red",
+        "orange": "Orange",
+        "green": "Green",
+        "blue": "Blue",
+        "purple": "Purple"
+      },
+      "thin": "Thin pen",
+      "thick": "Thick pen",
+      "undo": "Undo",
+      "startOver": "Start over",
+      "next": "Next",
+      "askTitle": "Throw this drawing away?",
+      "askKeep": "Keep drawing",
+      "askThrow": "Throw it away",
+      "whoTitle": "Who drew it?",
+      "from": "From",
+      "nobody": "Nobody",
+      "staysFor": "Stays up for",
+      "lives": {
+        "12h": "12 hours",
+        "1d": "1 day",
+        "3d": "3 days",
+        "7d": "1 week"
+      },
+      "back": "Keep drawing",
+      "post": "Put it on the board",
+      "retry": "Try again",
+      "failed": "That didn't go up. Your drawing is still here.",
+      "unreachable": "That didn't go up. Home Screens isn't answering. Your drawing is still here.",
+      "off": "Drawing on the wall was just turned off. Your drawing can't go up.",
+      "pickAgain": "That person isn't in the family any more. Pick who drew it.",
+      "posting": "Putting it up…",
+      "madeRoom": "The oldest drawing came down to make room."
+    },
+    "write": {
+      "row": "Write a note",
+      "rowFinish": "Finish your note",
+      "title": "Write a note",
+      "placeholder": "Type your note",
+      "askTitle": "Throw this note away?",
+      "askKeep": "Keep writing",
+      "askThrow": "Throw it away",
+      "whoTitle": "Who is it from?",
+      "back": "Keep writing",
+      "failed": "That didn't go up. Your note is still here.",
+      "unreachable": "That didn't go up. Home Screens isn't answering. Your note is still here.",
+      "off": "Writing on the wall was just turned off. Your note can't go up.",
+      "pickAgain": "That person isn't in the family any more. Pick who it is from."
+    },
+    "leave": {
+      "row": "Leave a note",
+      "title": "Leave a note",
+      "draw": "Draw",
+      "write": "Write",
+      "pageWaits": "Your drawing is still waiting for you.",
+      "wordsWait": "What you wrote is still waiting for you."
+    },
+    "wallPost": {
+      "posted": "{name}'s note is on the board",
+      "postedNobody": "Your note is on the board",
+      "undoFailed": "That note is still on the board. Take it down on a phone.",
+      "undoing": "Taking it down…",
+      "undo": "Undo"
+    }
+  },
+  "photoControls": {
+    "label": "Photo controls",
+    "next": "Next",
+    "pause": "Pause",
+    "play": "Play",
+    "position": "{at} of {count}",
+    "allPictures": "All pictures"
+  },
+  "quick-timer": {
+    "title": "Quick Timer",
+    "unit": "min",
+    "startAriaLabel": {
+      "one": "Start a {minutes} minute timer",
+      "other": "Start a {minutes} minute timer"
+    },
+    "busyElsewhere": "A timer is running on another wall"
+  }
+}

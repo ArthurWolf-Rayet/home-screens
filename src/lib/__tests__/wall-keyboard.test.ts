@@ -50,6 +50,7 @@ describe('the accent row', () => {
   // Things a family writes on a shopping list or a calendar, as they spell them.
   const WORDS: Record<string, string[]> = {
     'en-US': ['Milk', 'Paper towels', "Mom's birthday"],
+    'en-UK': ['Milk', 'Paper towels', "Mum's birthday"],
     'de-DE': ['Brötchen', 'Käse', 'Süßkartoffeln', 'Äpfel', 'Öl'],
     'fr-FR': ['pâtes', 'gâteau', 'bœuf', 'Œufs', 'crème fraîche', 'août', 'Noël', 'maïs', 'forêt', 'où', 'sûr', 'côte', 'Pâques', 'Été', 'ça'],
     'es-ES': ['jamón', 'atún', 'plátanos', 'azúcar', 'café', 'maíz', 'pingüino', 'niño', 'Árbol'],

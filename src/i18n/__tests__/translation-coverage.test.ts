@@ -1512,7 +1512,10 @@ function untranslatedKeys(locale: string): string[] {
 }
 
 describe('translation coverage (untranslated-value ratchet)', () => {
-  const locales = Object.keys(LOCALES).filter((l) => l !== FALLBACK_LOCALE);
+  // en-UK is English with the household's own meal-time words: it is meant to
+  // match en-US everywhere else, so the untranslated-value ratchet does not
+  // apply to it. Key parity and registry labels are still checked.
+  const locales = Object.keys(LOCALES).filter((l) => l !== FALLBACK_LOCALE && l !== 'en-UK');
 
   for (const locale of locales) {
     const budget = BUDGETS[locale];

@@ -45,7 +45,7 @@ test('Rate Dinner is a button beside the gear and the four tabs fit', async ({ p
   await expectTabsFit(page, 'Week');
 
   const rate = page.getByTestId('meals-rate-dinner');
-  await expect(rate).toHaveText('Rate dinner');
+  await expect(rate).toHaveText('Rate tea');
   const [button, gear] = [await rate.boundingBox(), await page.getByRole('button', { name: 'Open meal settings' }).boundingBox()];
   expect(button!.y).toBe(gear!.y);
   expect(button!.height).toBe(gear!.height);
@@ -58,7 +58,7 @@ test('the sheet opens over the tab that is up, saves a vote and closes back onto
   await expect(page).toHaveURL(/meals=library/);
 
   await page.getByTestId('meals-rate-dinner').click();
-  const sheet = page.getByRole('dialog', { name: 'Rate dinner' });
+  const sheet = page.getByRole('dialog', { name: 'Rate tea' });
   await expect(sheet.getByRole('group', { name: 'Who is rating?' }).getByRole('button')).toHaveCount(FAMILY.length);
   await expect(sheet.getByTestId('meal-rating-dish')).toHaveCount(2);
 
@@ -80,7 +80,7 @@ test('the sheet opens over the tab that is up, saves a vote and closes back onto
 test('clearing a vote keeps the keyboard inside the sheet', async ({ page, request, sandboxDir }) => {
   await openMeals(page, request, sandboxDir);
   await page.getByTestId('meals-rate-dinner').click();
-  const sheet = page.getByRole('dialog', { name: 'Rate dinner' });
+  const sheet = page.getByRole('dialog', { name: 'Rate tea' });
   await sheet.getByRole('button', { name: 'Ada' }).click();
   const pie = sheet.getByTestId('meal-rating-dish').first();
   await pie.getByRole('button', { name: '5 stars' }).click();
@@ -97,14 +97,14 @@ test('clearing a vote keeps the keyboard inside the sheet', async ({ page, reque
 test('a day with no dinner says so in the sheet', async ({ page, request, sandboxDir }) => {
   await openMeals(page, request, sandboxDir);
   await page.getByTestId('meals-rate-dinner').click();
-  const sheet = page.getByRole('dialog', { name: 'Rate dinner' });
+  const sheet = page.getByRole('dialog', { name: 'Rate tea' });
   const days = sheet.getByRole('combobox');
   const planned = new Set([localDate(-1), localDate(0)]);
   const empty = await days.locator('option').evaluateAll((options, taken) =>
     options.map((o) => (o as HTMLOptionElement).value).find((value) => !taken.includes(value)), [...planned]);
   await days.selectOption(empty!);
   await expect(sheet.getByTestId('meal-rating-dish')).toHaveCount(0);
-  await expect(sheet).toContainText('No dinner is planned');
+  await expect(sheet).toContainText('No tea is planned');
 });
 
 test('a dish that was typed in is named as the reason it has no stars', async ({ page, request, sandboxDir }) => {
@@ -113,7 +113,7 @@ test('a dish that was typed in is named as the reason it has no stars', async ({
   await seedMeals(request, { savedMeals: DISHES, plan: [dinner(localDate(-1)), dinner(localDate(0))] });
   await page.reload();
   await page.getByTestId('meals-rate-dinner').click();
-  const sheet = page.getByRole('dialog', { name: 'Rate dinner' });
+  const sheet = page.getByRole('dialog', { name: 'Rate tea' });
   await expect(sheet.getByTestId('meal-rating-dish')).toHaveCount(1);
   await expect(sheet).toContainText('There are no recipes to rate for Garlic bread and Ice cream, because they were only typed in.');
 });

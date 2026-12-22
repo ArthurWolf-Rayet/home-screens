@@ -16,6 +16,7 @@ import { baseConfig, choreChartModule, makeScreen } from '../helpers/config-fixt
  */
 const LOCALE_CHORES_TAB: Record<string, string> = {
   'en-US': 'Chores',
+  'en-UK': 'Chores',
   'de-DE': 'Aufgaben',
   'fr-FR': 'Tâches',
   'es-ES': 'Tareas',
@@ -36,7 +37,7 @@ for (const locale of Object.keys(LOCALES)) {
     await page.goto('/remote');
 
     await expect(page.getByText(choresTab, { exact: true }).first()).toBeVisible();
-    if (locale !== 'en-US') {
+    if (locale !== 'en-US' && locale !== 'en-UK') {
       await expect(page.getByText(LOCALE_CHORES_TAB['en-US'], { exact: true })).toHaveCount(0);
     }
   });

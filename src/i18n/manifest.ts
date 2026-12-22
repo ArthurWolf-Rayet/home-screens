@@ -10,6 +10,7 @@ import type { LocaleManifest } from './types';
 
 export const LOCALES: LocaleManifest = {
   'en-US': { tag: 'en-US', nativeName: 'English', englishName: 'English (United States)' },
+  'en-UK': { tag: 'en-UK', nativeName: 'English (UK)', englishName: 'English (United Kingdom)' },
   'de-DE': { tag: 'de-DE', nativeName: 'Deutsch', englishName: 'German (Germany)' },
   'fr-FR': { tag: 'fr-FR', nativeName: 'Français', englishName: 'French (France)' },
   'es-ES': { tag: 'es-ES', nativeName: 'Español', englishName: 'Spanish (Spain)' },
@@ -26,7 +27,7 @@ export const LOCALES: LocaleManifest = {
 export const FALLBACK_LOCALE = 'en-US';
 
 /** Locale used when the config doesn't specify one. */
-export const DEFAULT_LOCALE = 'en-US';
+export const DEFAULT_LOCALE = 'en-UK';
 
 /** Convenience predicate: is this BCP-47 tag a registered locale? */
 export function isRegisteredLocale(tag: string): boolean {

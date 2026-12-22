@@ -9,6 +9,8 @@ import {
 import { LOCALES } from '@/i18n/manifest';
 
 const SHIPPED_LOCALES = ['en-US', 'de-DE', 'fr-FR', 'es-ES', 'nl-NL', 'pt-BR', 'da-DK', 'it-IT', 'sv-SE', 'nb-NO', 'pl-PL'];
+// en-UK is English and shares the en-US feeds (presetsForLocale matches by language).
+const SHARED_ENGLISH_LOCALE = 'en-UK';
 
 describe('NEWS_PRESETS integrity', () => {
   it('has a unique id for every preset', () => {
@@ -34,19 +36,19 @@ describe('NEWS_PRESETS integrity', () => {
     }
   });
 
-  it('every preset belongs to one of the seven shipped locales', () => {
+  it('every preset belongs to one of the preset locales', () => {
     for (const p of NEWS_PRESETS) {
       expect(SHIPPED_LOCALES, p.id).toContain(p.locale);
     }
   });
 
-  it('the shipped locale list matches the i18n manifest', () => {
-    expect(Object.keys(LOCALES).sort()).toEqual([...SHIPPED_LOCALES].sort());
+  it('the preset locale list matches the i18n manifest', () => {
+    expect(Object.keys(LOCALES).sort()).toEqual([...SHIPPED_LOCALES, SHARED_ENGLISH_LOCALE].sort());
   });
 
   it('every shipped locale has at least one "top" preset', () => {
-    for (const locale of SHIPPED_LOCALES) {
-      expect(NEWS_PRESETS.some((p) => p.locale === locale && p.category === 'top'), locale).toBe(true);
+    for (const locale of [...SHIPPED_LOCALES, SHARED_ENGLISH_LOCALE]) {
+      expect(defaultPresetForLocale(locale).category, locale).toBe('top');
     }
   });
 
@@ -72,6 +74,7 @@ describe('presetsForLocale', () => {
   it('matches by language so regional variants share presets', () => {
     expect(presetsForLocale('de-AT')).toEqual(presetsForLocale('de-DE'));
     expect(presetsForLocale('pt')).toEqual(presetsForLocale('pt-BR'));
+    expect(presetsForLocale('en-UK')).toEqual(presetsForLocale('en-US'));
   });
 
   it('falls back to en-US for an unknown locale or undefined', () => {

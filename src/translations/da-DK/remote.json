@@ -287,6 +287,7 @@
     "subNav": {
       "week": "Uge",
       "plan": "Madplan",
+      "board": "Indsatstavle",
       "library": "Bibliotek",
       "grocery": "Dagligvarer"
     },
@@ -529,10 +530,6 @@
       "heading": "Måltider i planen",
       "description": "Hvilke måltider planlægger du? Det ændrer, hvad væggen og editoren viser.",
       "toggleAriaLabelEnabled": "{label}, slået til",
-      "namesHint": "Du kan give et måltid dit eget navn, som Frokost eller Aftensmad. Lad den stå tom for at bruge det sædvanlige navn.",
-      "shownAs": "vises som {name}",
-      "namePlaceholder": "Dit navn for {label}",
-      "nameAriaLabel": "Navn for {label}",
       "toggleAriaLabelDisabled": "{label}, slået fra"
     },
     "weekStart": {

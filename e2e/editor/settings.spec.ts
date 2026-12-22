@@ -344,9 +344,9 @@ test('Defaults › Meals: the last meal slot cannot be turned off', async ({ pag
   expect(seeded.ok()).toBe(true);
 
   await page.goto('/editor/settings?section=defaults&page=meals');
-  const dinner = page.locator('[data-field-id="meals.enabledSlots"]').getByRole('button', { name: 'Dinner' });
+  const dinner = page.locator('[data-field-id="meals.enabledSlots"]').getByRole('button', { name: 'Tea' });
 
-  for (const name of ['Breakfast', 'Lunch']) {
+  for (const name of ['Breakfast', 'Dinner']) {
     const saved = page.waitForResponse(
       (r) => r.url().includes('/api/meals/data') && r.request().method() === 'PUT' && r.ok(),
     );

@@ -15,6 +15,7 @@ import { baseConfig, choreChartModule, makeScreen } from '../helpers/config-fixt
  */
 const LOCALE_TODAY: Record<string, string> = {
   'en-US': 'Today',
+  'en-UK': 'Today',
   'de-DE': 'Heute',
   'fr-FR': "Aujourd'hui",
   'es-ES': 'Hoy',
@@ -48,7 +49,7 @@ for (const locale of Object.keys(LOCALES)) {
     // the target tongue.
     await expect(page.getByText('Feed the dog')).toBeVisible();
     await expect(page.getByText(today, { exact: true }).first()).toBeVisible();
-    if (locale !== 'en-US') {
+    if (locale !== 'en-US' && locale !== 'en-UK') {
       await expect(page.getByText(LOCALE_TODAY['en-US'], { exact: true })).toHaveCount(0);
     }
   });

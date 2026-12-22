@@ -104,7 +104,7 @@ test('assigning a saved meal to a dinner slot round-trips', async ({ page, reque
   await page.getByRole('tab', { name: 'Plan', exact: true }).click();
 
   // Pick the first empty dinner slot of the visible week, then choose the meal.
-  await page.getByRole('button', { name: /Plan Dinner for/ }).first().click();
+  await page.getByRole('button', { name: /Plan Tea for/ }).first().click();
   await expect(page.getByText('Choose a meal')).toBeVisible();
   await page.getByRole('button', { name: /Spaghetti Night/ }).click();
 
@@ -294,7 +294,7 @@ test('removing a planned meal from a slot round-trips', async ({ page, request }
   await expect(picker.getByRole('button', { name: /Spaghetti Night/ })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
   await expect(picker).toHaveCount(0);
-  await page.getByRole('button', { name: 'Clear this dinner' }).click();
+  await page.getByRole('button', { name: 'Clear this tea' }).click();
 
   await expect
     .poll(async () => (await getMealData(request)).plan.filter((p) => p.slot === 'dinner' && p.mealId === 'meal-1').length)
@@ -363,7 +363,7 @@ test('a plan edit leaves a meal added elsewhere alone', async ({ page, request }
     ],
   });
 
-  await page.getByRole('button', { name: /Plan Dinner for/ }).first().click();
+  await page.getByRole('button', { name: /Plan Tea for/ }).first().click();
   await page.getByRole('button', { name: /Spaghetti Night/ }).click();
 
   await expect
@@ -394,7 +394,7 @@ test('a slot planned from an older copy lands next to what another phone planned
   // The other phone saves first; its write moves the revision this page holds.
   await seedMeals(request, { plan: [{ slot: 'lunch', mealId: 'meal-1', date: localDate(0) }] });
 
-  await page.getByRole('button', { name: /Plan Dinner for/ }).first().click();
+  await page.getByRole('button', { name: /Plan Tea for/ }).first().click();
   await page.getByRole('button', { name: /Spaghetti Night/ }).click();
 
   await expect

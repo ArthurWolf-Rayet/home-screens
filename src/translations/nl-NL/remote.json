@@ -287,6 +287,7 @@
     "subNav": {
       "week": "Week",
       "plan": "Plan",
+      "board": "Inzetbord",
       "library": "Bibliotheek",
       "grocery": "Boodschappen"
     },
@@ -529,10 +530,6 @@
       "heading": "Maaltijdmomenten",
       "description": "Welke maaltijden plan je? Dit verandert wat de muur en de editor laten zien.",
       "toggleAriaLabelEnabled": "{label}, ingeschakeld",
-      "namesHint": "Je kunt een maaltijd je eigen naam geven, zoals Dinner voor lunch of Tea voor avondeten. Laat leeg voor de gewone naam.",
-      "shownAs": "heet {name}",
-      "namePlaceholder": "Jouw naam voor {label}",
-      "nameAriaLabel": "Naam voor {label}",
       "toggleAriaLabelDisabled": "{label}, uitgeschakeld"
     },
     "weekStart": {

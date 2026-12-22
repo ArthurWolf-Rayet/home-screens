@@ -90,7 +90,7 @@ test('Suggest in the planner window fills only the empty dinners in Mealie, and 
   const before = mealie.entries.map((e) => e.id);
   const plannedDinners = new Set(defaultFakeEntries().filter((e) => e.entryType === 'dinner').map((e) => e.date));
   await page.getByRole('button', { name: 'Suggest', exact: true }).click();
-  await expect(page.getByText(/Planned (a dinner|dinners) for /)).toBeVisible();
+  await expect(page.getByText(/Planned (a tea|teas) for /)).toBeVisible();
 
   const added = mealie.entries.filter((e) => !before.includes(e.id));
   expect(added.length).toBeGreaterThan(0);
@@ -126,7 +126,7 @@ test("the planner window's picker narrows to a Mealie cookbook", async ({ page, 
   await page.getByRole('button', { name: 'Edit meal plan' }).click();
   await expect(page.locator('[data-meal-cell]').getByText('Harvest Chili')).toBeVisible();
 
-  await page.getByRole('button', { name: /^Plan Lunch for / }).first().click();
+  await page.getByRole('button', { name: /^Plan Dinner for / }).first().click();
   const picker = page.getByRole('dialog', { name: 'Choose a meal' });
   await expect(picker.getByRole('textbox', { name: 'Search recipes in Mealie' })).toBeVisible();
   await picker.getByRole('button', { name: 'Weeknight dinners' }).click();

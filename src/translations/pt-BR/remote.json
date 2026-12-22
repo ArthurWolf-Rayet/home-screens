@@ -287,6 +287,7 @@
     "subNav": {
       "week": "Semana",
       "plan": "Plano",
+      "board": "Quadro de esforço",
       "library": "Biblioteca",
       "grocery": "Compras"
     },
@@ -529,10 +530,6 @@
       "heading": "Refeições",
       "description": "Quais refeições você planeja? Isso muda o que aparece no painel e no editor.",
       "toggleAriaLabelEnabled": "{label}, ativada",
-      "namesHint": "Você pode dar seu próprio nome a cada refeição, como Jantar para o almoço ou Chá para o jantar. Deixe em branco para usar o nome comum.",
-      "shownAs": "aparece como {name}",
-      "namePlaceholder": "Seu nome para {label}",
-      "nameAriaLabel": "Nome para {label}",
       "toggleAriaLabelDisabled": "{label}, desativada"
     },
     "weekStart": {

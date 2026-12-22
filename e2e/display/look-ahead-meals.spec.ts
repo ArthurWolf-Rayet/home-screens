@@ -113,7 +113,7 @@ test.describe('Meal Planner Week', () => {
     await expect(mod.getByText('Taco Night')).toBeVisible();
     await expect(mod.getByTestId('look-ahead-home')).toHaveCount(0);
     // The heading row sits above the slot labels.
-    const [barBox, dinnerBox] = await Promise.all([bar.boundingBox(), mod.getByText('Dinner', { exact: true }).boundingBox()]);
+    const [barBox, dinnerBox] = await Promise.all([bar.boundingBox(), mod.getByText('Tea', { exact: true }).boundingBox()]);
     expect(barBox!.y + barBox!.height).toBeLessThanOrEqual(dinnerBox!.y);
 
     await mod.getByTestId('look-ahead-forward').click();

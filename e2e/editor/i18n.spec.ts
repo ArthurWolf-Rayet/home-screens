@@ -57,6 +57,7 @@ import { buildModuleInstance, matrixSettings } from '../helpers/module-fixtures'
  */
 const LOCALE_CHROME: Record<string, string> = {
   'en-US': 'Location & language',
+  'en-UK': 'Location & language',
   'de-DE': 'Standort & Sprache',
   'fr-FR': 'Lieu et langue',
   'es-ES': 'Ubicación e idioma',
@@ -99,7 +100,7 @@ for (const locale of Object.keys(LOCALES)) {
 
     // Fallback-to-English regression guard: once switched away from English,
     // the English heading must be gone (skip when English *is* the target).
-    if (locale !== 'en-US') {
+    if (locale !== 'en-US' && locale !== 'en-UK') {
       await expect(
         page.getByRole('heading', { name: LOCALE_CHROME['en-US'] }),
       ).toHaveCount(0);

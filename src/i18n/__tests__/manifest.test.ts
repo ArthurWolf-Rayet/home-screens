@@ -9,7 +9,7 @@ import {
 describe('locale manifest', () => {
   it('registers exactly the shipped set of locales', () => {
     expect(Object.keys(LOCALES).sort()).toEqual(
-      ['da-DK', 'de-DE', 'en-US', 'es-ES', 'fr-FR', 'it-IT', 'nb-NO', 'nl-NL', 'pl-PL', 'pt-BR', 'sv-SE'].sort(),
+      ['da-DK', 'de-DE', 'en-UK', 'en-US', 'es-ES', 'fr-FR', 'it-IT', 'nb-NO', 'nl-NL', 'pl-PL', 'pt-BR', 'sv-SE'].sort(),
     );
   });
 
@@ -39,8 +39,8 @@ describe('locale manifest', () => {
     expect(LOCALES[FALLBACK_LOCALE]).toBeDefined();
   });
 
-  it('DEFAULT_LOCALE is en-US and is registered', () => {
-    expect(DEFAULT_LOCALE).toBe('en-US');
+  it('DEFAULT_LOCALE is en-UK and is registered', () => {
+    expect(DEFAULT_LOCALE).toBe('en-UK');
     expect(LOCALES[DEFAULT_LOCALE]).toBeDefined();
   });
 

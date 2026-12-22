@@ -389,12 +389,12 @@ test('Suggest asks first, fills only the empty dinners in Mealie, and Undo takes
 
   const before = mealie.entries.map((e) => e.id);
   const plannedDinners = new Set(defaultFakeEntries().filter((e) => e.entryType === 'dinner').map((e) => e.date));
-  await page.getByRole('button', { name: 'Fill the empty dinners with recipes from Mealie' }).click();
-  await expect(page.getByText('Fill the empty dinners?')).toBeVisible();
+  await page.getByRole('button', { name: 'Fill the empty teas with recipes from Mealie' }).click();
+  await expect(page.getByText('Fill the empty teas?')).toBeVisible();
   // Nothing goes to Mealie before the answer.
   expect(mealie.entries.map((e) => e.id)).toEqual(before);
-  await page.getByRole('button', { name: 'Fill dinners' }).click();
-  await expect(page.getByText(/Planned (a dinner|dinners) for /)).toBeVisible();
+  await page.getByRole('button', { name: 'Fill teas' }).click();
+  await expect(page.getByText(/Planned (a tea|teas) for /)).toBeVisible();
 
   const added = mealie.entries.filter((e) => !before.includes(e.id));
   expect(added.length).toBeGreaterThan(0);
@@ -416,9 +416,9 @@ test('Undo after Suggest leaves alone a dinner that took over the number of one 
   await expect(page.getByText('Harvest Chili').first()).toBeVisible();
 
   const before = mealie.entries.map((e) => e.id);
-  await page.getByRole('button', { name: 'Fill the empty dinners with recipes from Mealie' }).click();
-  await page.getByRole('button', { name: 'Fill dinners' }).click();
-  await expect(page.getByText(/Planned (a dinner|dinners) for /)).toBeVisible();
+  await page.getByRole('button', { name: 'Fill the empty teas with recipes from Mealie' }).click();
+  await page.getByRole('button', { name: 'Fill teas' }).click();
+  await expect(page.getByText(/Planned (a tea|teas) for /)).toBeVisible();
 
   // Meanwhile, on another hub: the newest suggestion is deleted and a family
   // dinner is planned that day, and Mealie gives it the same number.

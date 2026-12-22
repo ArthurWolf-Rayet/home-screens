@@ -321,7 +321,7 @@ test.describe('meal-planner recipe tap', () => {
 
     const card = page.getByTestId('recipe-card');
     await expect(card).toBeVisible();
-    await expect(card.getByTestId('recipe-serving')).toContainText(/dinner/i);
+    await expect(card.getByTestId('recipe-serving')).toContainText(/tea/i);
     await expect(card.getByTestId('recipe-ingredients')).toContainText('Flour');
     await expect(card.getByTestId('recipe-ingredients')).toContainText('2 cups');
     await expect(card.getByTestId('recipe-notes')).toContainText('Heat the iron on 4.');
