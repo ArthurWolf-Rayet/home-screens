@@ -84,7 +84,7 @@ describe('POST /api/backup with malformed timetables', () => {
   it('refuses the bundle before writing anything', async () => {
     const res = await POST(postReq({ _type: 'home-screens-backup', _version: 2, timetables: { schools: [], subjects: [], timetables: [{ schoolId: 'school' }] } }));
     expect(res.status).toBe(400);
-    expect((await res.json()).error).toMatch(/person it belongs to/);
+    expect((await res.json()).error).toMatch(/person or group it belongs to/);
     // The store still serves reads afterwards.
     const { readTimetables } = await import('@/lib/timetable-data');
     expect((await readTimetables()).data.timetables).toEqual([]);
