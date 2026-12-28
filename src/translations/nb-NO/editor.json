@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "En timeplan tilhører noen som ikke er i familien lenger. Åpne siden på nytt, og velg en person igjen.",
+      "group": "En timeplan tilhører en gruppe som ikke er i familien lenger. Åpne siden på nytt, og velg en gruppe igjen.",
       "corrupt": "De lagrede timeplanene kunne ikke leses. Gjenopprett eller reparer filen før du gjør endringer.",
       "reopen": "Åpne timeplansiden på nytt, og prøv å lagre igjen.",
       "invalid": "Noe i timeplanene kunne ikke lagres slik det er. Last inn siden på nytt, og gjør endringen igjen."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Fortsatt på. Vi prøver igjen hver time.",
       "stopped": "{name} følger ikke regnearket lenger. Du endret denne uken for hånd, så sjekken hver time er slått av i stedet for å erstatte det du skrev inn.",
       "stoppedAck": "Skjønner",
-      "undo": "Angre"
+      "undo": "Angre",
+      "stoppedMany": "{names} følger ikke lenger arket. Du har endret denne uken for hånd, så timekontrollen er slått av i stedet for å overskrive det du skrev."
     },
     "closeAnyway": "Lukk uten å lagre",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "{name} beholder alt annet. Bare skoleuken forsvinner.",
       "confirmLabel": "Slett timeplan",
       "action": "Slett timeplanen til {name}"
+    },
+    "group": {
+      "schoolFirst": "Legg først til en skole for {name}: leksjonstidene kommer fra skolen. Legg den til her, så tar vi deg tilbake.",
+      "subtitle": "Gruppens timeplan"
     }
   },
   "propertyPanel": {

@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Een rooster hoort bij iemand die niet meer in het gezin zit. Open de pagina opnieuw en kies weer een persoon.",
+      "group": "Een rooster hoort bij een groep die niet meer in het gezin zit. Open de pagina opnieuw en kies weer een groep.",
       "corrupt": "De opgeslagen roosters konden niet worden gelezen. Zet het bestand terug of herstel het voordat je iets wijzigt.",
       "reopen": "Open de roosterpagina opnieuw en probeer nog eens op te slaan.",
       "invalid": "Iets in de roosters kon zo niet worden opgeslagen. Laad de pagina opnieuw en maak de wijziging nog eens."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Staat nog aan. We blijven het elk uur proberen.",
       "stopped": "{name} volgt het blad niet meer. Je hebt deze week zelf aangepast, dus we hebben het kijken van elk uur uitgezet in plaats van jouw werk te vervangen.",
       "stoppedAck": "Begrepen",
-      "undo": "Ongedaan maken"
+      "undo": "Ongedaan maken",
+      "stoppedMany": "{names} volgen het blad niet meer. Je hebt deze week met de hand gewijzigd, dus de controle elk uur is uitgeschakeld in plaats van wat je typte te overschrijven."
     },
     "closeAnyway": "Sluiten zonder opslaan",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "Bij {name} blijft al het andere. Alleen de schoolweek gaat weg.",
       "confirmLabel": "Rooster verwijderen",
       "action": "Rooster van {name} verwijderen"
+    },
+    "group": {
+      "schoolFirst": "Voeg eerst een school toe voor {name}: de lestijden komen van de school. Voeg die hier toe en we brengen je terug.",
+      "subtitle": "Rooster van de groep"
     }
   },
   "propertyPanel": {

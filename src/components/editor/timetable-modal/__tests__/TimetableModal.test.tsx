@@ -6,7 +6,7 @@ import core from '@/translations/en-US/core.json';
 import editor from '@/translations/en-US/editor.json';
 import modules from '@/translations/en-US/modules.json';
 import { I18nProvider } from '@/i18n/provider';
-import type { FamilyMember } from '@/types/family';
+import type { FamilyGroup, FamilyMember } from '@/types/family';
 import type { TimetableData } from '@/types/timetables';
 
 const state = vi.hoisted(() => ({ request: vi.fn() }));
@@ -15,9 +15,9 @@ vi.mock('@/lib/editor-fetch', () => ({
   isSessionExpired: () => false,
 }));
 
-const family = vi.hoisted(() => ({ members: [] as FamilyMember[] }));
+const family = vi.hoisted(() => ({ members: [] as FamilyMember[], groups: [] as FamilyGroup[] }));
 vi.mock('@/hooks/useFamilyData', () => ({
-  useFamilyData: () => ({ members: family.members, revision: 'f1', loading: false, error: null, refresh: vi.fn() }),
+  useFamilyData: () => ({ members: family.members, groups: family.groups, revision: 'f1', loading: false, error: null, refresh: vi.fn() }),
 }));
 
 import TimetableModal from '../index';
@@ -87,6 +87,7 @@ async function settle() {
 beforeEach(() => {
   vi.useFakeTimers();
   family.members = [person('leon', 'Leon'), person('emma', 'Emma'), person('lina', 'Lina')];
+  family.groups = [];
   state.request.mockReset();
   state.request.mockResolvedValue(reply(200, { data: DATA, revision: 'r1' }));
 });
@@ -334,6 +335,70 @@ describe('TimetableModal', () => {
     });
     const put = state.request.mock.calls.find(([, init]) => init?.method === 'PUT');
     expect(JSON.parse(put![1].body).data.timetables[1].weeks.A.tue).toEqual({ 2: { subjectId: 'de' } });
+  });
+});
+
+describe('editing a family group', () => {
+  function group(id: string, name: string, memberIds: string[]): FamilyGroup {
+    return { id, name, memberIds, createdAt: '2026-09-01T00:00:00.000Z', updatedAt: '2026-09-01T00:00:00.000Z' };
+  }
+
+  it('gives a group its own timetable, separate from its members', async () => {
+    family.groups = [group('kids', 'Kids', ['leon', 'lina'])];
+    render('leon');
+    await settle();
+
+    // The group row starts the group's own week, and no member gets one.
+    fireEvent.click(screen.getByRole('button', { name: /Kids/ }));
+    expect(screen.queryByText('Changes here apply to Leon and Lina.')).toBeNull();
+    expect(screen.getByText('Group timetable')).toBeTruthy();
+
+    // The stroke changes the group's week only.
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Tuesday, period 2, Free' }));
+    await act(async () => {
+      vi.advanceTimersByTime(400);
+    });
+    const put = state.request.mock.calls.filter(([, init]) => init?.method === 'PUT').pop();
+    const saved = JSON.parse(put![1].body).data as TimetableData;
+    expect(saved.timetables.find((entry) => entry.groupId === 'kids')?.weeks.A.tue?.[2]).toEqual({ subjectId: 'ma' });
+    expect(saved.timetables.find((entry) => entry.memberId === 'leon')?.weeks.A.tue?.[2]).toBeUndefined();
+    expect(saved.timetables.find((entry) => entry.memberId === 'lina')).toBeUndefined();
+  });
+
+  it('keeps a group timetable change off its members\' timetables', async () => {
+    family.groups = [group('kids', 'Kids', ['leon', 'emma'])];
+    const withGroup: TimetableData = {
+      ...DATA,
+      schools: [
+        ...DATA.schools,
+        {
+          id: 'school-2',
+          name: 'Grundschule',
+          slots: [{ kind: 'period', n: 1, start: '08:00', end: '08:45' }],
+          weekCycle: { mode: 'off' },
+          specialDays: [],
+        },
+      ],
+      timetables: [
+        ...DATA.timetables,
+        { groupId: 'kids', schoolId: 'school-1', className: '5', weeks: { A: {} } },
+      ],
+    };
+    state.request.mockReset();
+    state.request.mockResolvedValue(reply(200, { data: withGroup, revision: 'r1' }));
+    render('leon');
+    await settle();
+
+    fireEvent.click(screen.getByRole('button', { name: /Kids/ }));
+    fireEvent.change(screen.getByLabelText('School'), { target: { value: 'school-2' } });
+    await act(async () => {
+      vi.advanceTimersByTime(400);
+    });
+    const put = state.request.mock.calls.filter(([, init]) => init?.method === 'PUT').pop();
+    const saved = JSON.parse(put![1].body).data as TimetableData;
+    expect(saved.timetables.find((entry) => entry.groupId === 'kids')?.schoolId).toBe('school-2');
+    expect(saved.timetables.find((entry) => entry.memberId === 'leon')?.schoolId).toBe('school-1');
+    expect(saved.timetables.find((entry) => entry.memberId === 'emma')?.schoolId).toBe('school-1');
   });
 });
 

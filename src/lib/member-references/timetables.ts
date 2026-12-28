@@ -3,6 +3,24 @@ import { isRecord, rows, type Doc, type MemberReferenceDomain, type RestorePlan 
 const TIMETABLE_REPAIR_POLICY = 'drop-timetables-whose-person-is-missing';
 
 /**
+ * The timetable file after these family groups are removed: a week that belongs
+ * to a removed group goes with it. A member's own week is untouched. The same
+ * document back means nothing named the groups.
+ */
+export function removeGroupTimetables(doc: Doc, removed: ReadonlySet<string>): Doc {
+  if (!Array.isArray(doc.timetables)) return doc;
+  let changed = false;
+  const timetables = doc.timetables.filter((timetable) => {
+    if (isRecord(timetable) && typeof timetable.groupId === 'string' && removed.has(timetable.groupId)) {
+      changed = true;
+      return false;
+    }
+    return true;
+  });
+  return changed ? { ...doc, timetables } : doc;
+}
+
+/**
  * School timetables: one per person, holding nothing else about them.
  *
  * A timetable whose person is gone has nothing left to keep, so removal and
@@ -24,6 +42,8 @@ export const timetableReferences: MemberReferenceDomain = {
     if (!Array.isArray(doc.timetables)) return { missing: [], evidence: {} };
     const repairs: { before: Doc; removedMemberId: unknown }[] = [];
     const kept = rows(doc.timetables, 'Timetables').filter((timetable) => {
+      // A group's own week belongs to the group, not to any one member.
+      if (typeof timetable.groupId === 'string' && timetable.groupId) return true;
       if (members.has(timetable.memberId as string)) return true;
       repairs.push({ before: timetable, removedMemberId: timetable.memberId });
       return false;

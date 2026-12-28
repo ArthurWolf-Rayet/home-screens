@@ -250,7 +250,7 @@ describe('replaceTimetables', () => {
     const failure = await refusal(mod.replaceTimetables({ data: broken, revision: before.revision }));
 
     expect(failure).toMatchObject({ name: 'TimetableError', status: 400 });
-    expect(failure.message).toMatch(/One person cannot have two timetables/);
+    expect(failure.message).toMatch(/One person or group cannot have two timetables/);
     expect(await exists('timetables.json')).toBe(false);
   });
 
@@ -268,6 +268,12 @@ describe('replaceTimetables', () => {
 describe('validateTimetableData', () => {
   it('accepts a sound document', () => {
     expect(mod.validateTimetableData(doc())).toBeNull();
+  });
+
+  it('accepts a timetable that belongs to a group', () => {
+    const groupDoc = doc();
+    groupDoc.timetables = [{ ...timetable(), memberId: undefined, groupId: 'kids' }];
+    expect(mod.validateTimetableData(groupDoc)).toBeNull();
   });
 
   it('accepts a week B at a school that alternates weeks', () => {
@@ -359,7 +365,19 @@ describe('validateTimetableData', () => {
     }, /not in the subject list/],
     ['two timetables for one person', (draft) => {
       draft.timetables = [timetable(), timetable({ className: '4a' })];
-    }, /One person cannot have two timetables/],
+    }, /One person or group cannot have two timetables/],
+    ['two timetables for one group', (draft) => {
+      draft.timetables = [
+        { ...timetable(), memberId: undefined, groupId: 'kids' },
+        { ...timetable(), memberId: undefined, groupId: 'kids', className: '4a' },
+      ];
+    }, /One person or group cannot have two timetables/],
+    ['a timetable that names both a person and a group', (draft) => {
+      draft.timetables = [{ ...timetable(), groupId: 'kids' }];
+    }, /names both a person and a group/],
+    ['a timetable that names neither a person nor a group', (draft) => {
+      draft.timetables = [{ ...timetable(), memberId: undefined }];
+    }, /missing the person or group/],
     ['a week B at a school that does not alternate', (draft) => {
       draft.timetables[0].weeks.B = { mon: { 1: { subjectId: 'math' } } };
     }, /does not alternate weeks/],

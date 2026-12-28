@@ -229,7 +229,7 @@ export default function TimetableModule({ config, style, timezone, timeFormat: s
     [attachBox, containerRef],
   );
 
-  if ((config.memberIds ?? []).length === 0) {
+  if ((config.memberIds ?? []).length === 0 && (config.groupIds ?? []).length === 0) {
     return <ModuleEmptyState style={style} type={EMPTY_STATE_TYPE} message={t('timetable.pickWho')} />;
   }
   // A roster that cannot be read is not the same as a household nobody has a

@@ -20,6 +20,7 @@ import type { TimetableSnapshot } from '@/lib/timetable-data';
 import type { FetchError } from '@/lib/fetch-error';
 import type { TimetableClosure, TimetableHoliday } from '@/lib/timetable-layout';
 import { useFamilyData } from '@/hooks/useFamilyData';
+import { groupAsMember } from '@/lib/family-groups';
 import { useFetchData } from '@/hooks/useFetchData';
 import { FETCH_KEY_REGISTRY, timetablesUrl } from '@/lib/fetch-keys';
 import { useLocale } from '@/i18n';
@@ -89,7 +90,7 @@ export interface TimetablePeople {
   closuresFor: (entry: PersonEntry) => SchoolClosures;
 }
 
-export function useTimetablePeople(config: Pick<TimetableConfig, 'memberIds'>): TimetablePeople {
+export function useTimetablePeople(config: Pick<TimetableConfig, 'memberIds' | 'groupIds'>): TimetablePeople {
   // A holiday's name is a content word and follows the display's language; the
   // dates beside it follow the formatting locale, which is what that setting
   // is for. Read off one value, an English wall with German date formatting
@@ -97,7 +98,7 @@ export function useTimetablePeople(config: Pick<TimetableConfig, 'memberIds'>): 
   const locale = useLocale();
 
   const [snapshot, error] = useFetchData<TimetableSnapshot>(timetablesUrl(), TIMETABLES_TTL_MS);
-  const { members, loading: rosterLoading, error: rosterError } = useFamilyData();
+  const { members, groups, loading: rosterLoading, error: rosterError } = useFamilyData();
 
   const data = snapshot?.data;
   const subjects = useMemo(() => data?.subjects ?? [], [data]);
@@ -107,20 +108,32 @@ export function useTimetablePeople(config: Pick<TimetableConfig, 'memberIds'>): 
   //
   // Cards follow the order the family list is in, so the wall matches the
   // roster rather than the order somebody happened to tick the boxes.
+  //
+  // A chosen group shows the group's own timetable as one card, not its
+  // members' weeks. A chosen person shows their own week as a separate card.
+  // Group cards stand first, in the family's group order, then the people.
   const shown = useMemo<PersonEntry[]>(() => {
-    const chosen = new Set(config.memberIds ?? []);
-    if (!data || chosen.size === 0) return [];
+    if (!data) return [];
+    const chosenMembers = new Set(config.memberIds ?? []);
+    const chosenGroups = new Set(config.groupIds ?? []);
     const out: PersonEntry[] = [];
-    for (const member of members) {
-      if (!chosen.has(member.id)) continue;
-      const timetable = (data.timetables ?? []).find((entry) => entry.memberId === member.id);
-      if (!timetable) continue;
+    const add = (member: FamilyMember, pick: (entry: Timetable) => boolean) => {
+      const timetable = (data.timetables ?? []).find(pick);
+      if (!timetable) return;
       const school = (data.schools ?? []).find((entry) => entry.id === timetable.schoolId);
-      if (!school) continue;
+      if (!school) return;
       out.push({ member, timetable, school });
+    };
+    for (const group of groups ?? []) {
+      if (!chosenGroups.has(group.id)) continue;
+      add(groupAsMember(group, members), (entry) => entry.groupId === group.id);
+    }
+    for (const member of members) {
+      if (!chosenMembers.has(member.id)) continue;
+      add(member, (entry) => entry.memberId === member.id);
     }
     return out;
-  }, [data, members, config.memberIds]);
+  }, [data, members, groups, config.memberIds, config.groupIds]);
 
   // Every region the wall needs, deduped so three brothers and sisters at one
   // school are one question, and sorted so two walls showing the same schools

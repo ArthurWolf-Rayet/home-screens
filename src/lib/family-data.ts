@@ -13,6 +13,7 @@ import { FamilyError } from './family-errors';
 import { isFullHexColor } from './hex-color';
 import { MEMBER_REFERENCE_DOMAINS } from './member-references';
 import { removeChoreGroups } from './member-references/chores';
+import { removeGroupTimetables } from './member-references/timetables';
 import { pruneGroupMembers, sameGroupName } from './family-groups';
 export { FamilyError } from './family-errors';
 
@@ -230,8 +231,9 @@ export interface ReplaceGroupsInput { groups: FamilyGroupInput[]; revision: stri
  * list is saved. Names are trimmed, unknown members are refused rather than
  * dropped (a stale phone must not silently shrink a group), and timestamps
  * move only when a group actually changed. A group that is gone comes off
- * the chores that named it in the same commit, so no chore is ever left
- * pointing at a group that does not exist.
+ * the chores that named it and takes its own timetable with it in the same
+ * commit, so no chore or week is ever left pointing at a group that does not
+ * exist.
  */
 export async function replaceFamilyGroups(input: ReplaceGroupsInput): Promise<FamilyResponse> {
   return withDataTransaction(async () => {
@@ -274,6 +276,12 @@ export async function replaceFamilyGroups(input: ReplaceGroupsInput): Promise<Fa
       const before = parseObject(choreRaw, {}, 'chores.json');
       const next = removeChoreGroups(before, removed);
       if (next !== before) changes.push({ path: 'data/chores.json', before: choreRaw, after: json(next) });
+    }
+    const timetableRaw = removed.size > 0 ? await readTransactionFile('data/timetables.json') : null;
+    if (timetableRaw !== null) {
+      const before = parseObject(timetableRaw, {}, 'timetables.json');
+      const next = removeGroupTimetables(before, removed);
+      if (next !== before) changes.push({ path: 'data/timetables.json', before: timetableRaw, after: json(next) });
     }
     await commitDataTransaction({ kind: 'family-groups', changes });
     return familyResponse(family);

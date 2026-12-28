@@ -1437,6 +1437,7 @@ const MODULE_DEFINITIONS: ModuleDefinition[] = [
     category: 'Personal',
     defaultConfig: {
       memberIds: [],
+      groupIds: [],
       view: 'week',
       layout: 'side-by-side',
       detail: 'some',

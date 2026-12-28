@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "A timetable belongs to somebody who is no longer in the family. Reopen the page and pick a person again.",
+      "group": "A timetable belongs to a group that is no longer in the family. Reopen the page and pick a group again.",
       "corrupt": "The saved timetables could not be read. Restore or repair the file before making changes.",
       "reopen": "Reopen the timetables page and try saving again.",
       "invalid": "Something in the timetables couldn't be saved as it is. Reload the page and make the change again."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Still on. We will keep trying every hour.",
       "stopped": "{name} is no longer following the sheet. You changed this week by hand, so the hourly check has been switched off rather than replacing what you typed.",
       "stoppedAck": "Got it",
-      "undo": "Undo"
+      "undo": "Undo",
+      "stoppedMany": "{names} are no longer following the sheet. You changed this week by hand, so the hourly check has been switched off rather than replacing what you typed."
     },
     "closeAnyway": "Close without saving",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "{name} keeps everything else. Only their school week goes.",
       "confirmLabel": "Delete timetable",
       "action": "Delete {name}'s timetable"
+    },
+    "group": {
+      "schoolFirst": "Add a school for {name} first: the lesson times come from the school. Add it here and we will bring you back.",
+      "subtitle": "Group timetable"
     }
   },
   "propertyPanel": {

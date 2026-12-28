@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Un horario pertenece a alguien que ya no está en la familia. Vuelve a abrir la página y elige una persona de nuevo.",
+      "group": "Un horario pertenece a un grupo que ya no está en la familia. Vuelve a abrir la página y elige un grupo de nuevo.",
       "corrupt": "No se pudieron leer los horarios guardados. Restaura o repara el archivo antes de hacer cambios.",
       "reopen": "Vuelve a abrir la página de horarios e intenta guardar de nuevo.",
       "invalid": "Algo en los horarios no se pudo guardar así. Recarga la página y vuelve a hacer el cambio."
@@ -4472,7 +4473,8 @@
       "syncFailingHelp": "Sigue encendido. Lo seguiremos intentando cada hora.",
       "stopped": "{name} ya no sigue la hoja. Has cambiado esta semana a mano, así que hemos apagado la comprobación de cada hora en vez de borrar lo que escribiste.",
       "stoppedAck": "Entendido",
-      "undo": "Deshacer"
+      "undo": "Deshacer",
+      "stoppedMany": "{names} ya no siguen la hoja. Has cambiado esta semana a mano, así que la comprobación cada hora se ha desactivado en lugar de sobrescribir lo que escribiste."
     },
     "closeAnyway": "Cerrar sin guardar",
     "dates": {
@@ -4524,6 +4526,10 @@
       "message": "A {name} no le cambia nada más. Solo se va su semana de clase.",
       "confirmLabel": "Eliminar horario",
       "action": "Eliminar el horario de {name}"
+    },
+    "group": {
+      "schoolFirst": "Añade primero un colegio para {name}: los horarios de las clases vienen del colegio. Añádelo aquí y te llevaremos de vuelta.",
+      "subtitle": "Horario del grupo"
     }
   },
   "propertyPanel": {

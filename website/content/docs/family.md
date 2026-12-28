@@ -22,9 +22,11 @@ If someone saves another change while you are editing, the current list appears 
 
 ## Groups
 
-Under the members list, **Groups** lets you put people together: "Kids", "Parents", "Older kids". A person can be in more than one group, and a group has no colour of its own; on screen it reads as a stack of its members' avatars. Choose **Add group**, give it a name, tick who is in it and **Save**. Removing someone from the family takes them out of every group. Removing a group removes nobody, and it saves a backup first, the same as [removing a person](#remove-someone).
+Under the members list, **Groups** lets you put people together: "Kids", "Parents", "Older kids". A person can be in more than one group, and a group has no colour of its own; on screen it reads as a stack of its members' avatars. Choose **Add group**, give it a name, tick who is in it and **Save**. Removing someone from the family takes them out of every group. Removing a group removes nobody, and it saves a backup first, the same as [removing a person](#remove-someone). If the group has its own school timetable, removing the group removes that timetable too. The timetables of its members stay.
 
 Groups are used by the calendar modules: the colour key can list groups instead of every person, and a screen can be set to show only the people in a group. Adding someone to a group updates every screen that shows that group.
+
+A [school timetable](/docs/school-timetable) can belong to a group too. A group has its own week, separate from the weeks of its members. Editing the group's timetable never changes a member's timetable. Removing someone from the group leaves the group's timetable in place.
 
 A [chore](/docs/chores) can go to a group too. Give a chore to a group and everyone in it gets it. Add somebody to the group later and they get it too. Removing a group leaves its chores in place with nobody on them until you pick someone new. Rewards still assign to people.
 
@@ -45,7 +47,7 @@ The Full-Screen Calendar's family grid and free time views show people who have 
 
 Choose the bin beside their name. The confirmation names the person, shows how many chores they are assigned to, and explains what will be deleted: chore assignments and schedules, completion history, ticket balance, reward access, calendar assignments and their meal ratings. Chores with no one left assigned are also deleted; chores still assigned to someone else, or to a group, stay. Confirm only when you intend to remove those records. Home Screens saves a backup on the hub just before, and the confirmation says so. If you removed the wrong person, open **Settings > Backups & data** on a computer and choose **Restore** next to that backup under **Backups on this hub**. Everything goes back to that moment, so anything changed since then is undone too.
 
-A [school timetable](/docs/school-timetable) belongs to one person, so theirs is deleted with them and the confirmation says so. The schools, bell times and subjects stay, because the rest of the family shares them.
+A [school timetable](/docs/school-timetable) belongs to one person or one group, so a person's timetable is deleted with them and the confirmation says so. A group's timetable is not touched when one of its members leaves the family. The schools, bell times and subjects stay, because the rest of the family shares them.
 
 [Notes](/docs/notes) they wrote stay on the board, because they belong to the whole family. The wall shows them as from "Someone".
 

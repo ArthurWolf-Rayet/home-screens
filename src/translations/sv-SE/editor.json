@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Ett skolschema tillhör någon som inte längre är med i familjen. Öppna sidan igen och välj person på nytt.",
+      "group": "Ett skolschema tillhör en grupp som inte längre är med i familjen. Öppna sidan igen och välj grupp på nytt.",
       "corrupt": "De sparade skolschemana gick inte att läsa. Återställ eller reparera filen innan du ändrar något.",
       "reopen": "Öppna sidan med skolscheman igen och försök spara en gång till.",
       "invalid": "Något i skolschemana gick inte att spara som det är. Ladda om sidan och gör ändringen igen."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Fortfarande på. Vi fortsätter försöka varje timme.",
       "stopped": "{name} följer inte längre kalkylarket. Du ändrade den här veckan för hand, så kontrollen varje timme stängdes av i stället för att ersätta det du skrev.",
       "stoppedAck": "Uppfattat",
-      "undo": "Ångra"
+      "undo": "Ångra",
+      "stoppedMany": "{names} följer inte längre bladet. Du har ändrat den här veckan för hand, så timkontrollen är avstängd i stället för att skriva över det du skrev."
     },
     "closeAnyway": "Stäng utan att spara",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "Allt annat för {name} finns kvar. Bara skolveckan försvinner.",
       "confirmLabel": "Radera skolschema",
       "action": "Radera skolschemat för {name}"
+    },
+    "group": {
+      "schoolFirst": "Lägg först till en skola för {name}: lektionstiderna kommer från skolan. Lägg till den här så tar vi dig tillbaka.",
+      "subtitle": "Gruppens schema"
     }
   },
   "propertyPanel": {

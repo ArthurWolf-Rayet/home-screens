@@ -296,7 +296,7 @@ Full documentation at **[homescreens.dev/docs](https://homescreens.dev/docs)**
 - [Meals](https://homescreens.dev/docs/meals): the meal library, the weekly plan and the grocery list
 - [Lists](https://homescreens.dev/docs/lists): shared to-do lists, added on your phone or a touchscreen and ticked off anywhere
 - [Notes](https://homescreens.dev/docs/notes): a family notes board, written on your phone or drawn and typed on the wall, that takes each note down on its own when its time is up
-- [School Timetable](https://homescreens.dev/docs/school-timetable): each child's school week, typed in or imported from a spreadsheet
+- [School Timetable](https://homescreens.dev/docs/school-timetable): each person's or family group's school week, typed in or imported from a spreadsheet
 - [Backgrounds](https://homescreens.dev/docs/backgrounds): uploads, the picture library, Unsplash, NASA APOD, Immich, iCloud, Google Photos, rotation
 - [News](https://homescreens.dev/docs/news): headlines from any site, blog, YouTube channel or subreddit, plus a full-screen front page
 - [Profiles & Scheduling](https://homescreens.dev/docs/profiles): automation and time-based layouts

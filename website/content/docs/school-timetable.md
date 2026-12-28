@@ -8,7 +8,7 @@ nextjs:
       canonical: /docs/school-timetable
 ---
 
-One card per child with their school week on it and today lit up. The card turns to next week once Friday's last lesson is over, and says "no school" through the holidays. {% .lead %}
+One card per person or family group with their school week on it and today lit up. The card turns to next week once Friday's last lesson is over, and says "no school" through the holidays. {% .lead %}
 
 Timetables are typed in the editor, in the module's own settings panel. There is no timetables tab on your phone: a school week is typed in once or twice a year, so it lives where you build the screen rather than with the things you tick off every day. Once a week is in, every display that shows a timetable shows it.
 
@@ -24,8 +24,9 @@ In the editor, drag **School Timetable** from the **Personal** group onto a scre
 
 - Somebody who already has a timetable gets a tick box. Tick them to put their card on this screen.
 - Somebody who has none gets **Add**, which opens the timetables window on them.
+- If you made groups under **Settings > Family**, they are listed above the people. Tick a group such as **Kids** to show the group's own timetable as one card. A group's timetable is separate from its members' timetables: tick the group for the group card, and tick a person for their own card. A group with no timetable gets **Add**, which opens the timetables window on the group.
 
-Cards appear in the order Family lists people in, so moving somebody up there moves their card. The rest of the panel decides how the cards look:
+Group cards come first, then the people; each follows the order Family lists them in, so moving somebody up there moves their card. A group's card follows the group: renaming the group renames the card, and deleting the group takes its timetable away. The rest of the panel decides how the cards look:
 
 - **Layout**: **Side by side** or **Stacked**. The module keeps what you pick and never rearranges itself to fit the box.
 - **Detail**: **Less**, **Some** or **More**. Less keeps the short subject codes and suits three or more children side by side. Some adds full names, and the room on the day that is showing. More adds start and end times, after-school care, the week letter, and a line saying what to pack today.
@@ -54,6 +55,8 @@ Two more things belong to the school and sit in the right-hand column of this ta
 ### Painting a week
 
 **Timetables** shows one child at a time, with the family down the left. Pick their school and type their class, then pick a subject from the palette and click or drag across the grid to fill lessons in. **Clear** wipes periods back to free, the **Lunch** brush marks a lunch period, and **Add subject** adds a subject without leaving the grid. **Show subject icons** draws a small picture in every lesson, which helps younger readers.
+
+Family groups appear above the people on the left. A group has its own timetable: pick **Add** beside a group such as **Kids**, pick its school, and paint its week. Editing a group's timetable never changes a member's timetable, and editing a member's timetable never changes the group's. Each person keeps their own week as well. To show both, tick the group and the person in the module settings: the group's week and the person's week appear as two separate cards. For example, a group can hold the lessons everyone shares in the morning, while each child's own timetable holds the different afternoon lessons.
 
 #### Rooms and course groups
 
@@ -99,7 +102,7 @@ Nothing is uploaded anywhere. Your browser reads the text out of the file and se
 
 Either way, the shape it reads is the one most schools use: the days across the top, one row for each lesson, and the times down the left. **Download a sample sheet** on the import screen gives you a small example to copy, and the screen draws the same shape while it waits for a link or a file. A row named Break or Lunch becomes a break, an empty cell is a free period, and a cell written as `Math / A107` puts that lesson in room A107. Use whatever you already call each subject. Anything it does not recognise is left out rather than guessed at.
 
-An import only fills in timetables for people who are already in Family. It never adds anyone.
+An import only fills in timetables for people who are already in Family. It never adds anyone, and it does not change a group's own timetable.
 
 ### Keeping up with the sheet
 

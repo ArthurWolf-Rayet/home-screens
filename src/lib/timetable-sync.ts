@@ -26,6 +26,7 @@
  */
 
 import type { Timetable, TimetableData, TimetableSource, TimetableSubject, TimetableWeek } from '@/types/timetables';
+import { timetableOwnerId } from '@/types/timetables';
 import { weekFromImportedRows } from './timetable-week';
 import { logger } from '@/lib/logger';
 import { readTimetables, updateTimetablesInPlace } from './timetable-data';
@@ -109,7 +110,7 @@ type CheckResult = { memberId: string; version: string } & (
 
 async function checkOne(timetable: Timetable, subjects: readonly TimetableSubject[]): Promise<CheckResult> {
   // Capture before the first await: the source can be replaced while downloading.
-  const identity = { memberId: timetable.memberId, version: checkVersion(timetable, subjects) };
+  const identity = { memberId: timetableOwnerId(timetable), version: checkVersion(timetable, subjects) };
   const source = timetable.source;
   const link = source && parseSheetLink(source.url);
   if (!source || !link) return { ...identity, ok: false, messageKey: 'linkNotUnderstood' };
@@ -148,7 +149,7 @@ export async function syncDueSheets(options: { force?: string } = {}): Promise<n
   try {
     const { data } = await readTimetables();
     const due = data.timetables.filter((timetable) =>
-      options.force ? timetable.memberId === options.force && timetable.source : isSyncDue(timetable.source, now),
+      options.force ? timetableOwnerId(timetable) === options.force && timetable.source : isSyncDue(timetable.source, now),
     );
     if (due.length === 0) return 0;
 
@@ -160,7 +161,7 @@ export async function syncDueSheets(options: { force?: string } = {}): Promise<n
       updateTimetablesInPlace((current) => {
         let touched = false;
         const timetables = current.timetables.map((timetable) => {
-          const result = byMember.get(timetable.memberId);
+          const result = byMember.get(timetableOwnerId(timetable));
           const source = timetable.source;
           // Somebody may have turned sync off, or painted a cell, while the fetch
           // was in the air. Their choice is newer than this answer.

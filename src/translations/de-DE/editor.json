@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Ein Stundenplan gehört jemandem, der nicht mehr in der Familie ist. Öffne die Seite neu und wähle noch einmal eine Person.",
+      "group": "Ein Stundenplan gehört einer Gruppe, die nicht mehr in der Familie ist. Öffne die Seite neu und wähle noch einmal eine Gruppe.",
       "corrupt": "Die gespeicherten Stundenpläne konnten nicht gelesen werden. Stelle die Datei wieder her oder repariere sie, bevor du etwas änderst.",
       "reopen": "Öffne die Stundenplanseite neu und versuche noch einmal zu speichern.",
       "invalid": "Etwas in den Stundenplänen konnte so nicht gespeichert werden. Lade die Seite neu und mache die Änderung noch einmal."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Bleibt an. Wir versuchen es jede Stunde weiter.",
       "stopped": "{name} folgt der Tabelle nicht mehr. Du hast diese Woche selbst geändert, deshalb haben wir den stündlichen Blick ausgeschaltet, statt deine Eingaben zu überschreiben.",
       "stoppedAck": "Alles klar",
-      "undo": "Rückgängig"
+      "undo": "Rückgängig",
+      "stoppedMany": "{names} folgen dem Blatt nicht mehr. Du hast diese Woche von Hand geändert, deshalb ist die stündliche Prüfung ausgeschaltet, statt deine Eingaben zu überschreiben."
     },
     "closeAnyway": "Ohne Speichern schließen",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "Bei {name} bleibt alles andere. Nur die Schulwoche geht weg.",
       "confirmLabel": "Stundenplan löschen",
       "action": "Stundenplan von {name} löschen"
+    },
+    "group": {
+      "schoolFirst": "Lege zuerst eine Schule für {name} an: Die Unterrichtszeiten kommen von der Schule. Füge sie hier hinzu, dann bringt dich das Fenster zurück.",
+      "subtitle": "Stundenplan der Gruppe"
     }
   },
   "propertyPanel": {

@@ -48,7 +48,10 @@ export function useFamilyRoster({ onChanged, onEditingChange, chores, timetables
   const choreCounts = useMemo(() => definitions && memberChoreCounts(members, groups, definitions), [members, groups, definitions]);
   const [timetableData] = useFetchData<{ data: TimetableData }>(timetables ? '' : timetablesUrl(), 60_000);
   const savedTimetables = timetables ?? timetableData?.data?.timetables;
-  const hasTimetable = useMemo(() => savedTimetables && new Set(savedTimetables.map((timetable) => timetable.memberId)), [savedTimetables]);
+  const hasTimetable = useMemo(
+    () => savedTimetables && new Set(savedTimetables.map((timetable) => timetable.memberId).filter((id): id is string => Boolean(id))),
+    [savedTimetables],
+  );
 
   const [draft, setDraft] = useState<MemberDraft | null>(null);
   const [groupDraft, setGroupDraft] = useState<GroupDraft | null>(null);

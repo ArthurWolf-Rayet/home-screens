@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import { render, cleanup } from '@testing-library/react';
 import { DEFAULT_MODULE_STYLE, type ModuleStyle, type TimetableConfig } from '@/types/config';
 import { CARD_GAP_PX } from '@/lib/timetable-layout';
-import type { FamilyMember } from '@/types/family';
+import type { FamilyGroup, FamilyMember } from '@/types/family';
 import type { FetchError } from '@/lib/fetch-error';
 import type {
   Timetable,
@@ -45,7 +45,7 @@ vi.mock('@/hooks/useElementBox', () => ({
 // Every fetch the module makes, answered from these. `asked` records the URLs
 // so a test can prove a request was never made at all.
 let timetables: { data: unknown; revision: string } | null = null;
-let roster: { members: FamilyMember[]; revision: string } | null = null;
+let roster: { members: FamilyMember[]; groups?: FamilyGroup[]; revision: string } | null = null;
 /** One answer per region, the shape the holiday route serves. */
 let holidays: Record<string, unknown> = {};
 let rosterError: FetchError | null = null;
@@ -335,6 +335,44 @@ describe('TimetableModule', () => {
     expect(cells(container, '[data-testid="timetable-card"]').map((el) => el.dataset.member)).toEqual([
       'leon',
     ]);
+  });
+
+  it('shows a chosen group\'s own timetable as one card, apart from its members\' cards', () => {
+    const group: FamilyGroup = {
+      id: 'kids',
+      name: 'Kids',
+      memberIds: ['leon', 'mia'],
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    };
+    const KIDS: Timetable = {
+      groupId: 'kids',
+      schoolId: 'gar',
+      className: '5',
+      weeks: { A: { mon: { 1: l('ma', '112') } } },
+    };
+    roster = { members: MEMBERS, groups: [group], revision: 'f1' };
+    timetables = { data: { schools: [GAR, GGS], subjects: SUBJECTS, timetables: [LEON, MIA, KIDS] }, revision: 'r1' };
+    const { container } = renderModule({ memberIds: [], groupIds: ['kids'] });
+    // One card for the group, named Kids, and no card for either member.
+    expect(cells(container, '[data-testid="timetable-card"]').map((el) => el.dataset.member)).toEqual(['kids']);
+    expect(text(card(container, 'kids'))).toContain('Kids');
+    expect(card(container, 'leon')).toBeNull();
+    expect(card(container, 'mia')).toBeNull();
+    cleanup();
+
+    // The group card and an individual card stand as separate blocks.
+    const both = renderModule({ memberIds: ['leon'], groupIds: ['kids'] });
+    expect(cells(both.container, '[data-testid="timetable-card"]').map((el) => el.dataset.member)).toEqual([
+      'kids',
+      'leon',
+    ]);
+    cleanup();
+
+    // Renaming the group renames the card.
+    roster = { members: MEMBERS, groups: [{ ...group, name: 'Children' }], revision: 'f2' };
+    const renamed = renderModule({ memberIds: [], groupIds: ['kids'] });
+    expect(text(card(renamed.container, 'kids'))).toContain('Children');
   });
 
   it('asks who to show when nobody is picked', () => {

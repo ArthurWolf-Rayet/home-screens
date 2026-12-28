@@ -7,7 +7,7 @@ import {
   sanitizeTimetableData,
   shortCodeFor,
   stashedWeeksB,
-  stopFollowingEditedWeek,
+  stopFollowingEditedWeeks,
   withRestoredWeeksB,
   withAddedSubject,
   withCellDetails,
@@ -240,22 +240,47 @@ describe('a week that follows a spreadsheet', () => {
   it('stops following once somebody edits it by hand', () => {
     const before = followed();
     const after = withPaintedCell(before, 'leon', 'A', 'tue', 4, { kind: 'subject', subjectId: 'ma' });
-    const result = stopFollowingEditedWeek(before, after, 'leon');
-    expect(result.stopped).toBe('leon');
+    const result = stopFollowingEditedWeeks(before, after, ['leon']);
+    expect(result.stopped).toEqual(['leon']);
     expect(result.data.timetables[0].source?.sync).toBe(false);
   });
 
   it('keeps following when the change was somewhere else entirely', () => {
     const before = followed();
     const after = withAddedSubject(before, { id: 'new', code: 'Wk', name: 'Werken', color: '#fff', icon: 'book' });
-    expect(stopFollowingEditedWeek(before, after, 'leon').stopped).toBeNull();
-    expect(stopFollowingEditedWeek(before, after, 'leon').data.timetables[0].source?.sync).toBe(true);
+    expect(stopFollowingEditedWeeks(before, after, ['leon']).stopped).toEqual([]);
+    expect(stopFollowingEditedWeeks(before, after, ['leon']).data.timetables[0].source?.sync).toBe(true);
   });
 
   it('says nothing about a week that was never following one', () => {
     const before = household();
     const after = withPaintedCell(before, 'leon', 'A', 'tue', 4, { kind: 'subject', subjectId: 'ma' });
-    expect(stopFollowingEditedWeek(before, after, 'leon').stopped).toBeNull();
+    expect(stopFollowingEditedWeeks(before, after, ['leon']).stopped).toEqual([]);
+  });
+
+  it('lets every person a group edit changed off their own sheet, and leaves the rest following', () => {
+    const base = followed();
+    const source = base.timetables[0].source!;
+    const before: TimetableData = {
+      ...base,
+      timetables: [
+        ...base.timetables,
+        { memberId: 'mia', schoolId: 'school-1', weeks: { A: {} }, source: { ...source } },
+      ],
+    };
+    const after = withPaintedCell(
+      withPaintedCell(before, 'leon', 'A', 'tue', 4, { kind: 'subject', subjectId: 'ma' }),
+      'mia',
+      'A',
+      'wed',
+      2,
+      { kind: 'subject', subjectId: 'de' },
+    );
+    const result = stopFollowingEditedWeeks(before, after, ['leon', 'mia', 'lina']);
+    expect(result.stopped).toEqual(['leon', 'mia']);
+    for (const timetable of result.data.timetables) {
+      expect(timetable.source?.sync).toBe(false);
+    }
   });
 });
 

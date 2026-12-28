@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Un emploi du temps appartient à quelqu'un qui n'est plus dans la famille. Rouvrez la page et choisissez à nouveau une personne.",
+      "group": "Un emploi du temps appartient à un groupe qui n’est plus dans la famille. Rouvrez la page et choisissez à nouveau un groupe.",
       "corrupt": "Les emplois du temps enregistrés n'ont pas pu être lus. Restaurez ou réparez le fichier avant de faire des modifications.",
       "reopen": "Rouvrez la page des emplois du temps et réessayez d'enregistrer.",
       "invalid": "Quelque chose dans les emplois du temps n'a pas pu être enregistré tel quel. Rechargez la page et refaites la modification."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Toujours activé. Nous réessayons toutes les heures.",
       "stopped": "{name} ne suit plus la feuille. Vous avez changé cette semaine à la main, alors la vérification toutes les heures a été désactivée plutôt que de remplacer ce que vous avez écrit.",
       "stoppedAck": "C'est noté",
-      "undo": "Annuler"
+      "undo": "Annuler",
+      "stoppedMany": "{names} ne suivent plus la feuille. Tu as modifié cette semaine à la main, donc la vérification horaire a été désactivée plutôt que d’écraser ce que tu as saisi."
     },
     "closeAnyway": "Fermer sans enregistrer",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "Tout le reste de {name} est conservé. Seule sa semaine d'école disparaît.",
       "confirmLabel": "Supprimer l'emploi du temps",
       "action": "Supprimer l'emploi du temps de {name}"
+    },
+    "group": {
+      "schoolFirst": "Ajoute d’abord une école pour {name} : les horaires des cours viennent de l’école. Ajoute-la ici et nous te ramènerons à la semaine.",
+      "subtitle": "Emploi du temps du groupe"
     }
   },
   "propertyPanel": {

@@ -3362,21 +3362,31 @@ export type TimetableDetail = 'less' | 'some' | 'more';
 export type TimetableView = 'week' | 'day';
 
 /**
- * A School Timetable module shows one week card per person from
- * `data/timetables.json` (see `types/timetables.ts` and
+ * A School Timetable module shows one week card per person or family group
+ * from `data/timetables.json` (see `types/timetables.ts` and
  * `lib/timetable-data.ts`). Lessons are never stored on the module: it names
- * the people to show and how their week is laid out, so the same plan can sit
- * on two displays and one edit reaches both.
+ * the people and groups to show and how their week is laid out, so the same
+ * plan can sit on two displays and one edit reaches both.
  */
 export interface TimetableConfig {
   /**
-   * Whose school week to show. Cards follow the order Settings > Family lists people in, and
+   * Whose own school week to show. Cards follow the order Settings > Family lists people in, and
    * anyone without a timetable yet is left out
    *
-   * Family member ids (see `types/family.ts`). Ids with no timetable, and ids
-   * of people who have left the roster, are skipped at render.
+   * Family member ids (see `types/family.ts`). Each id shows that person's own timetable, never a
+   * group's. Ids with no timetable, and ids of people who have left the roster, are skipped at
+   * render.
    */
   memberIds: string[];
+  /**
+   * Family groups whose own timetable is shown as one card each
+   *
+   * Group ids (see `types/family.ts`). A chosen group shows a single card drawn from the group's
+   * own timetable (the timetable that carries `groupId`), and is not expanded into its members.
+   * Group cards come first in the order Family lists groups, then the people in `memberIds`. A
+   * group with no timetable, or one that was removed, is skipped.
+   */
+  groupIds?: string[];
   /**
    * `week` shows each person's whole week. `day` puts everyone's next school day on one clock,
    * with when each of them starts and finishes and what goes in the bag. Omitted = week

@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Um horário pertence a alguém que não está mais na família. Reabra a página e escolha uma pessoa de novo.",
+      "group": "Um horário pertence a um grupo que não está mais na família. Reabra a página e escolha um grupo de novo.",
       "corrupt": "Os horários salvos não puderam ser lidos. Restaure ou conserte o arquivo antes de fazer alterações.",
       "reopen": "Reabra a página de horários e tente salvar de novo.",
       "invalid": "Algo nos horários não pôde ser salvo assim. Recarregue a página e faça a alteração de novo."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Continua ligado. Vamos tentar de novo a cada hora.",
       "stopped": "{name} não segue mais a planilha. Você mudou esta semana na mão, então desligamos a verificação de cada hora em vez de apagar o que você escreveu.",
       "stoppedAck": "Entendi",
-      "undo": "Desfazer"
+      "undo": "Desfazer",
+      "stoppedMany": "{names} não estão mais seguindo a planilha. Você mudou esta semana à mão, então a verificação de hora em hora foi desligada em vez de substituir o que você digitou."
     },
     "closeAnyway": "Fechar sem salvar",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "Todo o resto de {name} continua. Só a semana de aula sai.",
       "confirmLabel": "Excluir grade",
       "action": "Excluir a grade de {name}"
+    },
+    "group": {
+      "schoolFirst": "Adicione primeiro uma escola para {name}: os horários das aulas vêm da escola. Adicione-a aqui e voltaremos para a semana.",
+      "subtitle": "Horário do grupo"
     }
   },
   "propertyPanel": {

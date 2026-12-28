@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Et skema tilhører en, der ikke længere er i familien. Åbn siden igen, og vælg en person på ny.",
+      "group": "Et skema tilhører en gruppe, der ikke længere er i familien. Åbn siden igen, og vælg gruppen på ny.",
       "corrupt": "De gemte skemaer kunne ikke læses. Gendan eller reparer filen, før du ændrer noget.",
       "reopen": "Åbn skemasiden igen, og prøv at gemme på ny.",
       "invalid": "Noget i skemaerne kunne ikke gemmes, som det er. Genindlæs siden, og lav ændringen igen."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Det er stadig slået til. Vi bliver ved med at prøve hver time.",
       "stopped": "{name} følger ikke arket længere. Du har selv ændret denne uge, så vi har slået det timevise tjek fra i stedet for at overskrive det, du har skrevet.",
       "stoppedAck": "Forstået",
-      "undo": "Fortryd"
+      "undo": "Fortryd",
+      "stoppedMany": "{names} følger ikke længere arket. Du har ændret denne uge i hånden, så den timelige kontrol er slået fra i stedet for at overskrive det, du skrev."
     },
     "closeAnyway": "Luk uden at gemme",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "Alt andet om {name} bliver. Kun skoleugen ryger.",
       "confirmLabel": "Slet skema",
       "action": "Slet skemaet for {name}"
+    },
+    "group": {
+      "schoolFirst": "Tilføj først en skole til {name}: lektionstiderne kommer fra skolen. Tilføj den her, så bringer vi dig tilbage.",
+      "subtitle": "Gruppens skema"
     }
   },
   "propertyPanel": {

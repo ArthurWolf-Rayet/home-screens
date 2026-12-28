@@ -2,10 +2,12 @@
  * School timetables, stored in `data/timetables.json` (see
  * `lib/timetable-data.ts`).
  *
- * A timetable belongs to a person through `memberId` and holds nothing else
- * about them: names, colours and icons always come from the family roster
- * (`types/family.ts`). Schools own the bell schedule and the subject list is
- * shared by everyone, so a week is just a grid of subject ids.
+ * A timetable belongs to one person through `memberId` or to one family group
+ * through `groupId`, never to both and never shared: a group's week is its own
+ * grid, separate from every member's week. Names, colours and icons always come
+ * from the family roster (`types/family.ts`). Schools own the bell schedule and
+ * the subject list is shared by everyone, so a week is just a grid of subject
+ * ids.
  */
 
 /** School days, Monday to Friday. Weekend lessons are out of scope. */
@@ -118,9 +120,21 @@ export interface TimetableNote {
   text?: string;
 }
 
+/** The id of the person or group a timetable belongs to. */
+export function timetableOwnerId(timetable: Pick<Timetable, 'memberId' | 'groupId'>): string {
+  return timetable.groupId ?? timetable.memberId ?? '';
+}
+
+/** Whether this timetable belongs to the owner with this id, person or group. */
+export function timetableBelongsTo(timetable: Pick<Timetable, 'memberId' | 'groupId'>, ownerId: string): boolean {
+  return timetable.memberId === ownerId || timetable.groupId === ownerId;
+}
+
 export interface Timetable {
-  /** A `FamilyMember` id, the only link to a person. Unknown ids are skipped at render. */
-  memberId: string;
+  /** A `FamilyMember` id. Set instead of `groupId` when a person owns this week. Unknown ids are skipped at render. */
+  memberId?: string;
+  /** A `FamilyGroup` id. Set instead of `memberId` when the group owns this week. Unknown ids are skipped at render. */
+  groupId?: string;
   schoolId: string;
   /** The class this person is in, for example "7c". */
   className?: string;
@@ -177,7 +191,7 @@ export interface TimetableData {
   schools: TimetableSchool[];
   /** Shared by every timetable, so one colour change reaches all of them. */
   subjects: TimetableSubject[];
-  /** One per person at most; a member id never appears twice. */
+  /** One per person or group at most; an owner id never appears twice. */
   timetables: Timetable[];
 }
 

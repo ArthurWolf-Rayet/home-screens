@@ -44,6 +44,8 @@ import {
   type TimetableSubject,
   type TimetableWeek,
   type WeekLetter,
+  timetableBelongsTo,
+  timetableOwnerId,
 } from '@/types/timetables';
 import { addIsoDays } from '@/lib/iso-date';
 
@@ -138,8 +140,8 @@ export const SCHOOL_TEMPLATES: { id: string; slots: TimetableSlot[] }[] = [
 
 export const EMPTY_TIMETABLE_DATA: TimetableData = { schools: [], subjects: [], timetables: [] };
 
-export function findTimetable(data: TimetableData, memberId: string | null): Timetable | undefined {
-  return memberId ? data.timetables.find((timetable) => timetable.memberId === memberId) : undefined;
+export function findTimetable(data: TimetableData, ownerId: string | null): Timetable | undefined {
+  return ownerId ? data.timetables.find((timetable) => timetableBelongsTo(timetable, ownerId)) : undefined;
 }
 
 export function findSchool(data: TimetableData, schoolId: string | undefined): TimetableSchool | undefined {
@@ -151,16 +153,16 @@ export function periodsOf(school: { slots: readonly TimetableSlot[] }): Extract<
   return school.slots.filter((slot): slot is Extract<TimetableSlot, { kind: 'period' }> => slot.kind === 'period');
 }
 
-/** Everyone whose timetable is at this school, in document order. */
+/** Everyone whose timetable is at this school, in document order. Ids may be people or groups. */
 export function schoolMembers(data: TimetableData, schoolId: string): string[] {
-  return data.timetables.filter((timetable) => timetable.schoolId === schoolId).map((timetable) => timetable.memberId);
+  return data.timetables.filter((timetable) => timetable.schoolId === schoolId).map((timetable) => timetableOwnerId(timetable));
 }
 
-/** Everyone with this subject somewhere in either of their weeks. */
+/** Everyone with this subject somewhere in either of their weeks. Ids may be people or groups. */
 export function subjectMembers(data: TimetableData, subjectId: string): string[] {
   return data.timetables
     .filter((timetable) => weeksOf(timetable).some((week) => weekUses(week, subjectId)))
-    .map((timetable) => timetable.memberId);
+    .map((timetable) => timetableOwnerId(timetable));
 }
 
 function weeksOf(timetable: Timetable): TimetableWeek[] {
@@ -241,15 +243,15 @@ function withWeek(timetable: Timetable, letter: WeekLetter, change: (week: Timet
   return { ...timetable, weeks };
 }
 
-/** Replace one person's timetable, leaving everybody else's alone. */
+/** Replace one person's or group's timetable, leaving everybody else's alone. */
 export function withTimetable(
   data: TimetableData,
-  memberId: string,
+  ownerId: string,
   change: (timetable: Timetable) => Timetable,
 ): TimetableData {
   return {
     ...data,
-    timetables: data.timetables.map((timetable) => (timetable.memberId === memberId ? change(timetable) : timetable)),
+    timetables: data.timetables.map((timetable) => (timetableBelongsTo(timetable, ownerId) ? change(timetable) : timetable)),
   };
 }
 
@@ -367,7 +369,7 @@ export type SheetCheckOutcome = 'changed' | 'unchanged' | null;
  * the window can say so: a change nobody was told about is the same silent loss
  * as the rows this window used to drop.
  */
-export function stopFollowingEditedWeek(
+function stopFollowingEditedWeek(
   before: TimetableData,
   after: TimetableData,
   memberId: string | null,
@@ -379,6 +381,26 @@ export function stopFollowingEditedWeek(
   // removed from the document altogether.
   if (!was || !now || JSON.stringify(was) === JSON.stringify(now)) return { data: after, stopped: null };
   return { data: withSheetSync(after, memberId, false), stopped: memberId };
+}
+
+/**
+ * The same rule for an edit that reaches several people at once, as a group
+ * edit does: every one of them whose week changed is let off their sheet, and
+ * the rest keep following theirs.
+ */
+export function stopFollowingEditedWeeks(
+  before: TimetableData,
+  after: TimetableData,
+  memberIds: readonly string[],
+): { data: TimetableData; stopped: string[] } {
+  let data = after;
+  const stopped: string[] = [];
+  for (const memberId of memberIds) {
+    const result = stopFollowingEditedWeek(before, data, memberId);
+    data = result.data;
+    if (result.stopped) stopped.push(result.stopped);
+  }
+  return { data, stopped };
 }
 
 /** Whether a hand edit to this person's week would stop it following a sheet. */
@@ -397,6 +419,12 @@ export function addTimetable(data: TimetableData, memberId: string, schoolId: st
   return { ...data, timetables: [...data.timetables, { memberId, schoolId, weeks: { A: {} } }] };
 }
 
+/** Start a group's own week, separate from every member's week, at the school given. */
+export function addGroupTimetable(data: TimetableData, groupId: string, schoolId: string): TimetableData {
+  if (data.timetables.some((timetable) => timetable.groupId === groupId)) return data;
+  return { ...data, timetables: [...data.timetables, { groupId, schoolId, weeks: { A: {} } }] };
+}
+
 function copyWeek(week: TimetableWeek): TimetableWeek {
   const copy: TimetableWeek = {};
   for (const day of DAY_KEYS) {
@@ -406,7 +434,7 @@ function copyWeek(week: TimetableWeek): TimetableWeek {
 }
 
 /**
- * Turn a second week on or off for one person.
+ * Turn a second week on or off for one person or group.
  *
  * Turning it on copies week A across, because a household that alternates
  * usually changes a handful of periods rather than typing a second week from
@@ -453,7 +481,7 @@ export function withWeekCycle(
 export function stashedWeeksB(data: TimetableData, schoolId: string): Record<string, TimetableWeek> {
   const stash: Record<string, TimetableWeek> = {};
   for (const timetable of data.timetables) {
-    if (timetable.schoolId === schoolId && timetable.weeks.B) stash[timetable.memberId] = timetable.weeks.B;
+    if (timetable.schoolId === schoolId && timetable.weeks.B) stash[timetableOwnerId(timetable)] = timetable.weeks.B;
   }
   return stash;
 }
@@ -462,11 +490,12 @@ export function stashedWeeksB(data: TimetableData, schoolId: string): Record<str
 export function withRestoredWeeksB(data: TimetableData, stash: Record<string, TimetableWeek>): TimetableData {
   return {
     ...data,
-    timetables: data.timetables.map((timetable) =>
-      stash[timetable.memberId] && !timetable.weeks.B
-        ? { ...timetable, weeks: { A: timetable.weeks.A, B: stash[timetable.memberId] } }
-        : timetable,
-    ),
+    timetables: data.timetables.map((timetable) => {
+      const held = stash[timetableOwnerId(timetable)];
+      return held && !timetable.weeks.B
+        ? { ...timetable, weeks: { A: timetable.weeks.A, B: held } }
+        : timetable;
+    }),
   };
 }
 
@@ -501,7 +530,7 @@ export function withSchool(
 }
 
 /**
- * Take one person's week away again.
+ * Take one person's or group's week away again.
  *
  * Adding a timetable was a one-way door: a person picked by mistake, or a child
  * who has left school, stayed in the list for good and the only way out was
@@ -509,8 +538,8 @@ export function withSchool(
  * with them. Nothing else about the person is touched here; the roster is still
  * the only place somebody exists.
  */
-export function withoutTimetable(data: TimetableData, memberId: string): TimetableData {
-  return { ...data, timetables: data.timetables.filter((timetable) => timetable.memberId !== memberId) };
+export function withoutTimetable(data: TimetableData, ownerId: string): TimetableData {
+  return { ...data, timetables: data.timetables.filter((timetable) => !timetableBelongsTo(timetable, ownerId)) };
 }
 
 /**

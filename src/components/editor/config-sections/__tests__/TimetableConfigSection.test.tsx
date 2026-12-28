@@ -6,12 +6,13 @@ import core from '@/translations/en-US/core.json';
 import editor from '@/translations/en-US/editor.json';
 import { I18nProvider } from '@/i18n/provider';
 import type { ReactNode } from 'react';
-import type { FamilyMember } from '@/types/family';
+import type { FamilyGroup, FamilyMember } from '@/types/family';
 import { DEFAULT_MODULE_STYLE } from '@/types/config';
 import type { ModuleInstance, TimetableConfig } from '@/types/config';
 
 const state = vi.hoisted(() => ({
   members: [] as FamilyMember[],
+  groups: [] as FamilyGroup[],
   responses: new Map<string, unknown>(),
   updateModule: vi.fn(),
   refetch: vi.fn(),
@@ -20,6 +21,7 @@ const state = vi.hoisted(() => ({
 vi.mock('@/hooks/useFamilyData', () => ({
   useFamilyData: () => ({
     members: state.members,
+    groups: state.groups,
     revision: 'r1',
     loading: false,
     error: null,
@@ -58,14 +60,19 @@ function person(id: string, name: string): FamilyMember {
   };
 }
 
-function timetablesFor(entries: { memberId: string; className?: string }[]) {
+function group(id: string, name: string, memberIds: string[]): FamilyGroup {
+  return { id, name, memberIds, createdAt: '2026-09-01T09:00:00.000Z', updatedAt: '2026-09-01T09:00:00.000Z' };
+}
+
+function timetablesFor(entries: { memberId?: string; groupId?: string; className?: string }[]) {
   return {
     data: {
       schools: [],
       subjects: [],
       timetables: entries.map((entry, index) => ({
         id: `tt-${index}`,
-        memberId: entry.memberId,
+        ...(entry.memberId ? { memberId: entry.memberId } : {}),
+        ...(entry.groupId ? { groupId: entry.groupId } : {}),
         schoolId: 'school',
         className: entry.className,
         weeks: { A: {} },
@@ -118,6 +125,7 @@ beforeEach(() => {
       { memberId: 'paul', className: 'Q1' },
     ])],
   ]);
+  state.groups = [];
   state.updateModule.mockReset();
   state.refetch.mockReset();
 });
@@ -273,6 +281,62 @@ describe('TimetableConfigSection layout and detail', () => {
 
     expect(screen.queryByRole('switch', { name: 'Show title' })).toBeNull();
     expect(screen.queryByLabelText('Heading')).toBeNull();
+  });
+});
+
+describe('TimetableConfigSection groups', () => {
+  function withGroupTimetable() {
+    state.groups = [group('kids', 'Kids', ['leon', 'emma'])];
+    state.responses.set('/api/timetables', timetablesFor([
+      { memberId: 'leon', className: '7c' },
+      { memberId: 'emma', className: '10a' },
+      { memberId: 'mia', className: '4b' },
+      { memberId: 'paul', className: 'Q1' },
+      { groupId: 'kids', className: '5' },
+    ]));
+  }
+
+  it('ticks a family group and saves its id, leaving the people picked one by one alone', () => {
+    withGroupTimetable();
+    render(module({ memberIds: ['paul'], layout: 'side-by-side', detail: 'some' }));
+
+    const showGroup = screen.getByRole('checkbox', { name: 'Show Kids' }) as HTMLInputElement;
+    expect(showGroup.checked).toBe(false);
+    fireEvent.click(showGroup);
+
+    expect(lastSavedConfig().groupIds).toEqual(['kids']);
+    expect(lastSavedConfig().memberIds).toEqual(['paul']);
+  });
+
+  it('shows a chosen group as its own tick, not the people in it', () => {
+    withGroupTimetable();
+    render(module({ groupIds: ['kids'], layout: 'side-by-side', detail: 'some' }));
+
+    const kids = screen.getByRole('checkbox', { name: 'Show Kids' }) as HTMLInputElement;
+    const leon = screen.getByRole('checkbox', { name: 'Show Leon' }) as HTMLInputElement;
+    const emma = screen.getByRole('checkbox', { name: 'Show Emma' }) as HTMLInputElement;
+    expect(kids.checked).toBe(true);
+    // The group's week is its own card; the members' weeks stay unticked.
+    expect(leon.checked).toBe(false);
+    expect(emma.checked).toBe(false);
+    expect(leon.disabled).toBe(false);
+    expect(emma.disabled).toBe(false);
+  });
+
+  it('offers to add a timetable for a group that has none', () => {
+    state.groups = [group('kids', 'Kids', ['leon', 'emma'])];
+    render(module({ memberIds: [], layout: 'side-by-side', detail: 'some' }));
+
+    expect(screen.queryByRole('checkbox', { name: 'Show Kids' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Add a timetable for Kids' })).toBeTruthy();
+  });
+
+  it('clears the group when its tick is cleared again', () => {
+    withGroupTimetable();
+    render(module({ groupIds: ['kids'], layout: 'side-by-side', detail: 'some' }));
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Show Kids' }));
+    expect(lastSavedConfig().groupIds).toEqual([]);
   });
 });
 

@@ -27,6 +27,7 @@ import type {
 import { DEFAULT_TOMORROW_FROM } from '@/lib/timetable-day';
 import { withAlpha } from '@/lib/hex-color';
 import { memberInitials } from '@/lib/family-avatar';
+import { groupMembers } from '@/lib/family-groups';
 import { CHECKBOX_CLASS, INPUT_CLASS } from '@/components/ui/input-classes';
 import FieldHint from '@/components/ui/FieldHint';
 
@@ -75,11 +76,12 @@ export function TimetableConfigSection({ mod, screenId }: { mod: ModuleInstance;
   // boxes are read as one group rather than as loose checkboxes.
   const showLabelId = useId();
   const { config: c, set } = useModuleConfig<Partial<TimetableConfig>>(mod, screenId);
-  const { members } = useFamilyData();
+  const { members, groups: familyGroups } = useFamilyData();
+  const groups = familyGroups ?? [];
 
   // Which timetable window to open, and on whom: null while it is closed, and
   // an empty object for "open it wherever it was last".
-  const [windowFor, setWindowFor] = useState<{ memberId?: string } | null>(null);
+  const [windowFor, setWindowFor] = useState<{ memberId?: string; groupId?: string } | null>(null);
 
   const { data: saved, refetch } = useEditorData<{ data: TimetableData }>(timetablesUrl());
 
@@ -89,11 +91,17 @@ export function TimetableConfigSection({ mod, screenId }: { mod: ModuleInstance;
   useRefetchOnClose(!!windowFor, refetch);
 
   // A timetable with no class name still counts as one, so membership is the
-  // question here and the name is only what the row prints.
-  const classNames = new Map(
-    (saved?.data?.timetables ?? []).map((timetable) => [timetable.memberId, timetable.className ?? '']),
-  );
+  // question here and the name is only what the row prints. A group's own week
+  // and a person's week are separate entries, keyed by their own owner id.
+  const classNames = new Map<string, string>((saved?.data?.timetables ?? []).flatMap((timetable): [string, string][] => {
+    const owner = timetable.groupId ?? timetable.memberId;
+    return owner ? [[owner, timetable.className ?? '']] : [];
+  }));
   const chosen = new Set(c.memberIds ?? []);
+  const chosenGroups = new Set(c.groupIds ?? []);
+  const shownCount =
+    members.filter((member) => classNames.has(member.id) && chosen.has(member.id)).length
+    + groups.filter((group) => classNames.has(group.id) && chosenGroups.has(group.id)).length;
   const hasFamily = members.length > 0;
 
   const VIEWS: SegmentedOption<TimetableView>[] = [
@@ -155,12 +163,68 @@ export function TimetableConfigSection({ mod, screenId }: { mod: ModuleInstance;
     set({ memberIds: members.filter((member) => next.has(member.id)).map((member) => member.id) });
   };
 
+  // Groups are kept in the order the family list has them, and a group that
+  // was removed drops out the next time the picker is touched, the same way a
+  // member who left does.
+  const toggleGroup = (id: string, on: boolean) => {
+    const next = new Set(chosenGroups);
+    if (on) next.add(id); else next.delete(id);
+    set({ groupIds: groups.filter((group) => next.has(group.id)).map((group) => group.id) });
+  };
+
   return (
     <div className="space-y-2">
       <p id={showLabelId} className="text-xs text-hs-text-muted">{t('configSections.timetable.show')}</p>
 
       {hasFamily ? (
         <>
+          {/* A group shows its own timetable as one card: ticking Kids puts the
+              Kids week on the screen, not one card per child. */}
+          {groups.length > 0 && (
+            <div
+              role="group"
+              aria-label={tCore('family.groups.title')}
+              className="rounded-md border border-hs-border-strong bg-hs-card/60"
+            >
+              {groups.map((group) => {
+                const names = groupMembers(group, members).map((member) => member.name).join(', ');
+                const hasTimetable = classNames.has(group.id);
+                return (
+                  <div
+                    key={group.id}
+                    className="flex items-center gap-2 border-b border-hs-border px-2 py-1.5 last:border-b-0"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-xs text-hs-text-body">{group.name}</span>
+                      <span className="block truncate text-[10px] text-hs-text-faint">{names}</span>
+                    </span>
+                    {hasTimetable ? (
+                      <input
+                        type="checkbox"
+                        className={CHECKBOX_CLASS}
+                        checked={chosenGroups.has(group.id)}
+                        aria-label={t('configSections.timetable.showMember', { name: group.name })}
+                        onChange={(event) => toggleGroup(group.id, event.target.checked)}
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        aria-label={t('configSections.timetable.addFor', { name: group.name })}
+                        aria-haspopup="dialog"
+                        aria-expanded={windowFor?.groupId === group.id}
+                        onClick={() => setWindowFor({ groupId: group.id })}
+                        className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-hs-accent hover:text-hs-accent-hover"
+                      >
+                        <Plus className="h-3 w-3" aria-hidden="true" />
+                        {tCore('actions.add')}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
           {/* Capped height so a household of five or more still leaves the
               rest of the panel in reach, with a fade at whichever edge the
               list carries on past. Same affordance the screen-tab strip uses
@@ -207,7 +271,7 @@ export function TimetableConfigSection({ mod, screenId }: { mod: ModuleInstance;
                       <input
                         type="checkbox"
                         className={CHECKBOX_CLASS}
-                        checked={chosen.has(member.id)}
+                        checked={showing}
                         aria-label={t('configSections.timetable.showMember', { name: member.name })}
                         onChange={(event) => toggleMember(member.id, event.target.checked)}
                       />
@@ -244,7 +308,7 @@ export function TimetableConfigSection({ mod, screenId }: { mod: ModuleInstance;
 
           {/* The picker looks like it is building an order and is not: one place
               decides who stands where, and it is the family list. */}
-          {chosen.size > 1 && (
+          {shownCount > 1 && (
             <FieldHint>{t('configSections.timetable.cardOrder')}</FieldHint>
           )}
 
@@ -285,7 +349,7 @@ export function TimetableConfigSection({ mod, screenId }: { mod: ModuleInstance;
       </Button>
 
       {windowFor && (
-        <TimetableModal memberId={windowFor.memberId} onClose={() => setWindowFor(null)} />
+        <TimetableModal memberId={windowFor.memberId} groupId={windowFor.groupId} onClose={() => setWindowFor(null)} />
       )}
 
       <LabeledField label={t('configSections.timetable.view')} as="div" hint={t('configSections.timetable.viewHelp')}>

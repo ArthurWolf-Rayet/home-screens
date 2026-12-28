@@ -13,11 +13,12 @@
  * banner rather than as an edit that quietly never landed.
  */
 
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ChevronLeft, School, Table } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import CRUDModalShell from '@/components/editor/CRUDModalShell';
 import { useFamilyData } from '@/hooks/useFamilyData';
+import { groupAsMember } from '@/lib/family-groups';
 import { useEditorHouseholdTimezone } from '@/components/editor/useEditorHouseholdClock';
 import { editorFetch } from '@/lib/editor-fetch';
 import { HubUnreachableError, refusalSentence } from '@/lib/hub-request';
@@ -31,6 +32,7 @@ import SubjectsTab from './SubjectsTab';
 import TimetablesTab from './TimetablesTab';
 import {
   EMPTY_TIMETABLE_DATA,
+  addGroupTimetable,
   addTimetable,
   findSchool,
   findTimetable,
@@ -40,7 +42,7 @@ import {
   stashedWeeksB,
   type SheetCheckOutcome,
   useTimetableDraft,
-  stopFollowingEditedWeek,
+  stopFollowingEditedWeeks,
   withAddedSubject,
   withRestoredWeeksB,
   withSheetSync,
@@ -68,7 +70,12 @@ type TabKey = (typeof TABS)[number];
  * School box is where the household asked for a new school.
  */
 interface PendingSchool {
-  memberId: string;
+  /** The person or the group whose week is waiting. */
+  ownerId: string;
+  /** True when the waiting week is a group's own week. */
+  isGroup: boolean;
+  /** What to call them in the banner that says whose week is waiting. */
+  name: string;
   mode: 'start' | 'move';
 }
 
@@ -78,14 +85,17 @@ const BANNER_CLASS = 'mx-4 mt-3';
 interface TimetableModalProps {
   /** Open on this person, so the panel's "+ Add" lands where it was clicked. */
   memberId?: string;
+  /** Open on this group's own week, for a group's "+ Add". */
+  groupId?: string;
   onClose: () => void;
 }
 
-export default function TimetableModal({ memberId, onClose }: TimetableModalProps) {
+export default function TimetableModal({ memberId, groupId, onClose }: TimetableModalProps) {
   const t = useTranslate('editor');
   const tCore = useTranslate('core');
   const locale = useFormattingLocale();
-  const { members } = useFamilyData();
+  const { members, groups: familyGroups } = useFamilyData();
+  const groups = useMemo(() => familyGroups ?? [], [familyGroups]);
   const timezone = useEditorHouseholdTimezone();
 
   const draft = useTimetableDraft({
@@ -101,13 +111,15 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
   const [checkingSheet, setCheckingSheet] = useState(false);
   const checkingSheetRef = useRef(false);
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(memberId ?? null);
+  /** A family group whose own week is open. Edits touch only that group's week. */
+  const [selectedGroupId, setSelectedGroupId] = useState<string | null>(groupId ?? null);
   const [pickedSchoolId, setPickedSchoolId] = useState<string | null>(null);
   const [addingSchool, setAddingSchool] = useState(false);
   /** Whose week sent us to the Schools tab, and what to do when one arrives. */
   const [pending, setPending] = useState<PendingSchool | null>(null);
   const [brush, setBrush] = useState<TimetableBrush | null>(null);
-  /** Whose week just stopped following its spreadsheet, until they have been told. */
-  const [stoppedFollowing, setStoppedFollowing] = useState<string | null>(null);
+  /** Whose weeks just stopped following their spreadsheet, until they have been told. */
+  const [stoppedFollowing, setStoppedFollowing] = useState<string[] | null>(null);
   /**
    * A close was asked for and the save behind it was refused. The banner then
    * offers the exit outright, so a refusal that will not clear cannot hold the
@@ -134,8 +146,20 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
     previous: TimetableSchool['weekCycle'];
   } | null>(null);
 
-  const selected = selectedMemberId ?? members.find((member) => findTimetable(data, member.id))?.id ?? null;
-  const schoolId = pickedSchoolId ?? findTimetable(data, selected)?.schoolId ?? data.schools[0]?.id ?? null;
+  const selectedGroup = selectedGroupId
+    ? groups.find((group) => group.id === selectedGroupId) ?? null
+    : null;
+  const firstWithTimetable = members.find((member) => findTimetable(data, member.id))?.id ?? null;
+  const selected = selectedGroup ? null : selectedMemberId ?? firstWithTimetable;
+  /** The timetable the controls and the grid change: one person's week, or one group's own week. */
+  const targetOwnerIds = selectedGroup ? [selectedGroup.id] : selected ? [selected] : [];
+  /** Everyone who can own a week, people and groups alike, under one name. */
+  const owners = useMemo(
+    () => [...groups.map((group) => groupAsMember(group, members)), ...members],
+    [groups, members],
+  );
+  const nameOf = (id: string) => owners.find((owner) => owner.id === id)?.name ?? '';
+  const schoolId = pickedSchoolId ?? findTimetable(data, targetOwnerIds[0] ?? null)?.schoolId ?? data.schools[0]?.id ?? null;
   const paintBrush: TimetableBrush =
     brush ?? (data.subjects[0] ? { kind: 'subject', subjectId: data.subjects[0].id } : { kind: 'clear' });
 
@@ -154,23 +178,74 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
   };
 
   const startTimetable = (forMember: string) => {
+    setSelectedGroupId(null);
     setSelectedMemberId(forMember);
     // Without a school there is no bell schedule to paint against, so the
     // first thing a household needs is the school, not the grid.
     if (data.schools.length === 0) {
-      setPending({ memberId: forMember, mode: 'start' });
+      setPending({
+        ownerId: forMember,
+        isGroup: false,
+        name: members.find((member) => member.id === forMember)?.name ?? '',
+        mode: 'start',
+      });
       setAddingSchool(true);
       setTab('schools');
       return;
     }
-    const school = schoolId ?? data.schools[0].id;
+    const school = findTimetable(data, forMember)?.schoolId ?? schoolId ?? data.schools[0].id;
     draft.update((current) => addTimetable(current, forMember, school));
+  };
+
+  /** Pick a family group to open its own week. It does not touch any member's week. */
+  const selectGroup = (groupId: string) => {
+    if (groupId !== selectedGroupId) setStoppedFollowing(null);
+    setSelectedGroupId(groupId);
+    setSelectedMemberId(null);
+  };
+
+  /** Start a group's own week, separate from every member's week. */
+  const startGroupTimetable = (forGroup: string) => {
+    const group = groups.find((entry) => entry.id === forGroup);
+    if (!group) return;
+    selectGroup(forGroup);
+    if (findTimetable(data, forGroup)) return;
+    if (data.schools.length === 0) {
+      setPending({ ownerId: forGroup, isGroup: true, name: group.name, mode: 'start' });
+      setAddingSchool(true);
+      setTab('schools');
+      return;
+    }
+    const school = pickedSchoolId ?? data.schools[0].id;
+    draft.update((current) => addGroupTimetable(current, forGroup, school));
   };
 
   /** The "Add a school" beside a person's School box: their week is waiting. */
   const addSchoolFor = (forMember: string) => {
+    setSelectedGroupId(null);
     setSelectedMemberId(forMember);
-    setPending({ memberId: forMember, mode: 'move' });
+    setPending({
+      ownerId: forMember,
+      isGroup: false,
+      name: members.find((member) => member.id === forMember)?.name ?? '',
+      mode: 'move',
+    });
+    setAddingSchool(true);
+    setTab('schools');
+  };
+
+  /** The same for a group's own week. */
+  const addSchoolForGroup = (groupId: string) => {
+    const group = groups.find((entry) => entry.id === groupId);
+    if (!group) return;
+    setSelectedGroupId(groupId);
+    setSelectedMemberId(null);
+    setPending({
+      ownerId: groupId,
+      isGroup: true,
+      name: group.name,
+      mode: 'move',
+    });
     setAddingSchool(true);
     setTab('schools');
   };
@@ -182,16 +257,26 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
    */
   const schoolAdded = (newSchoolId: string) => {
     if (!pending) return;
-    const { memberId: forMember, mode } = pending;
+    const { ownerId: forOwner, isGroup, mode } = pending;
     setPending(null);
-    setSelectedMemberId(forMember);
+    if (isGroup) {
+      setSelectedGroupId(forOwner);
+      setSelectedMemberId(null);
+    } else {
+      setSelectedGroupId(null);
+      setSelectedMemberId(forOwner);
+    }
     setPickedSchoolId(null);
     // A new school is not an edit to anybody's week, so this cannot be the
     // change that takes a week off its spreadsheet.
     draft.update((current) =>
-      mode === 'start'
-        ? addTimetable(current, forMember, newSchoolId)
-        : withTimetable(current, forMember, (entry) => ({ ...entry, schoolId: newSchoolId })),
+      isGroup
+        ? mode === 'start'
+          ? addGroupTimetable(current, forOwner, newSchoolId)
+          : withTimetable(current, forOwner, (entry) => ({ ...entry, schoolId: newSchoolId }))
+        : mode === 'start'
+          ? addTimetable(current, forOwner, newSchoolId)
+          : withTimetable(current, forOwner, (entry) => ({ ...entry, schoolId: newSchoolId })),
     );
     setTab('timetables');
   };
@@ -203,15 +288,23 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
   };
 
   const setWeeksAB = (on: boolean) => {
-    if (!selected) return;
-    const current = findTimetable(data, selected);
-    if (!on && current?.weeks.B) weekStash.current[selected] = current.weeks.B;
-    const stashed = on ? weekStash.current[selected] : undefined;
+    if (targetOwnerIds.length === 0) return;
+    if (!on) {
+      for (const id of targetOwnerIds) {
+        const current = findTimetable(data, id);
+        if (current?.weeks.B) weekStash.current[id] = current.weeks.B;
+      }
+    }
     draft.update((document) => {
-      const next = withWeeksAB(document, selected, on);
-      return stashed
-        ? withTimetable(next, selected, (entry) => ({ ...entry, weeks: { A: entry.weeks.A, B: stashed } }))
-        : next;
+      let next = document;
+      for (const id of targetOwnerIds) {
+        const stashed = on ? weekStash.current[id] : undefined;
+        next = withWeeksAB(next, id, on);
+        if (stashed) {
+          next = withTimetable(next, id, (entry) => ({ ...entry, weeks: { A: entry.weeks.A, B: stashed } }));
+        }
+      }
+      return next;
     });
     setShowing(on ? 'B' : 'A');
   };
@@ -257,9 +350,9 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
    * asking the control that made it, so a new way of editing cannot forget it.
    */
   const updateWeeks = (change: (current: TimetableData) => TimetableData) => {
-    const result = stopFollowingEditedWeek(data, change(data), selected);
+    const result = stopFollowingEditedWeeks(data, change(data), targetOwnerIds);
     draft.update(() => result.data);
-    if (result.stopped) setStoppedFollowing(result.stopped);
+    if (result.stopped.length > 0) setStoppedFollowing(result.stopped);
   };
 
   const applyImport = (next: TimetableData) => {
@@ -318,7 +411,7 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
   };
 
   /** The week that is actually drawn, which is what the paint hint is about. */
-  const shownTimetable = findTimetable(data, selected);
+  const shownTimetable = findTimetable(data, targetOwnerIds[0] ?? null);
   const gridShowing = Boolean(shownTimetable && findSchool(data, shownTimetable.schoolId));
   /**
    * The other week's letter, for the key under the grid. Null for a household
@@ -345,7 +438,7 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
     const school = findSchool(data, schoolId ?? undefined);
     if (!school) return '';
     const names = schoolMembers(data, school.id)
-      .map((id) => members.find((member) => member.id === id)?.name)
+      .map((id) => nameOf(id))
       .filter((name): name is string => Boolean(name));
     if (names.length === 0) return '';
     return t('timetableModal.schools.sharedNote', {
@@ -411,9 +504,14 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
       {pending && (
         <Notice tone="info" role="status" className={BANNER_CLASS}>
           <span className="text-hs-text-body">
-            {t(pending.mode === 'start' ? 'timetableModal.schoolFirst' : 'timetableModal.schoolForMember', {
-              name: members.find((member) => member.id === pending.memberId)?.name ?? '',
-            })}
+            {t(
+              pending.isGroup
+                ? 'timetableModal.group.schoolFirst'
+                : pending.mode === 'start'
+                  ? 'timetableModal.schoolFirst'
+                  : 'timetableModal.schoolForMember',
+              { name: pending.name },
+            )}
           </span>
         </Notice>
       )}
@@ -430,7 +528,9 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
               <Button
                 size="sm"
                 onClick={() => {
-                  draft.update((current) => withSheetSync(current, stoppedFollowing, true));
+                  draft.update((current) =>
+                    stoppedFollowing.reduce((doc, id) => withSheetSync(doc, id, true), current),
+                  );
                   setStoppedFollowing(null);
                 }}
               >
@@ -443,9 +543,16 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
           }
         >
           <span className="text-hs-text-body">
-            {t('timetableModal.source.stopped', {
-              name: members.find((member) => member.id === stoppedFollowing)?.name ?? '',
-            })}
+            {stoppedFollowing.length === 1
+              ? t('timetableModal.source.stopped', {
+                  name: nameOf(stoppedFollowing[0]),
+                })
+              : t('timetableModal.source.stoppedMany', {
+                  names: formatList(
+                    stoppedFollowing.map((id) => nameOf(id)),
+                    locale,
+                  ),
+                })}
           </span>
         </Notice>
       )}
@@ -463,9 +570,7 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
           <span className="text-hs-text-body">
             {t('timetableModal.weekCycle.turnedOff', {
               names: formatList(
-                cycleTurnedOff.memberIds.map(
-                  (id) => members.find((member) => member.id === id)?.name ?? '',
-                ),
+                cycleTurnedOff.memberIds.map((id) => nameOf(id)),
                 locale,
               ),
             })}
@@ -555,15 +660,21 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
               <TimetablesTab
                 data={data}
                 members={members}
+                groups={groups}
+                selectedGroupId={selectedGroup?.id ?? null}
                 selectedMemberId={selected}
+                onSelectGroup={selectGroup}
                 onSelectMember={(nextMember) => {
                   // The banner names one person's week. Another child's week is
                   // not the place to read about it, or to undo it.
                   if (nextMember !== selected) setStoppedFollowing(null);
+                  setSelectedGroupId(null);
                   setSelectedMemberId(nextMember);
                 }}
                 onAddTimetable={startTimetable}
+                onAddGroupTimetable={startGroupTimetable}
                 onAddSchool={addSchoolFor}
+                onAddSchoolForGroup={addSchoolForGroup}
                 brush={paintBrush}
                 onBrush={setBrush}
                 onAddSubject={addSubjectFromPalette}
@@ -581,7 +692,7 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
             {tab === 'schools' && (
               <SchoolsTab
                 data={data}
-                members={members}
+                members={owners}
                 selectedSchoolId={schoolId}
                 onSelectSchool={setPickedSchoolId}
                 adding={addingSchool}
@@ -591,8 +702,8 @@ export default function TimetableModal({ memberId, onClose }: TimetableModalProp
                 update={draft.update}
               />
             )}
-            {tab === 'subjects' && <SubjectsTab data={data} members={members} update={draft.update} />}
-            {tab === 'dates' && <DatesTab data={data} members={members} update={draft.update} />}
+            {tab === 'subjects' && <SubjectsTab data={data} members={owners} update={draft.update} />}
+            {tab === 'dates' && <DatesTab data={data} members={owners} update={draft.update} />}
           </div>
 
           <div className="flex items-center gap-3 border-t border-hs-border-strong px-5 py-3">

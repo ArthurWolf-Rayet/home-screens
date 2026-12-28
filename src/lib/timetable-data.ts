@@ -31,11 +31,12 @@ import {
   type TimetableSpecialDay,
   type TimetableSubject,
   type TimetableWeek,
+  timetableOwnerId,
 } from '@/types/timetables';
 import { isValidISODate } from './api-utils';
 import { readConfig } from './config';
 import { readTransactionFile, withDataTransaction } from './data-transaction';
-import { validateMemberReferences, withFamilyData } from './family-api';
+import { validateGroupReferences, validateMemberReferences, withFamilyData } from './family-api';
 import { createJsonStore } from './json-store';
 import { parseTimeToMinutes } from './clock-time';
 import { HOLIDAY_REGION_CODE } from './holiday-region-codes';
@@ -70,6 +71,7 @@ const store = createJsonStore<TimetableData>({
 export type TimetableRefusalCode =
   | 'timetables.revision'
   | 'timetables.member'
+  | 'timetables.group'
   | 'timetables.corrupt'
   | 'timetables.reopen'
   | 'timetables.invalid';
@@ -119,11 +121,11 @@ function withoutServerNotes(data: TimetableData): TimetableData {
 
 /** A save keeps the check's own bookkeeping, which was never the editor's to send. */
 function withServerNotes(next: TimetableData, saved: TimetableData): TimetableData {
-  const before = new Map(saved.timetables.map((timetable) => [timetable.memberId, timetable.source]));
+  const before = new Map(saved.timetables.map((timetable) => [timetableOwnerId(timetable), timetable.source]));
   return {
     ...next,
     timetables: next.timetables.map((timetable) => {
-      const was = before.get(timetable.memberId);
+      const was = before.get(timetableOwnerId(timetable));
       if (!timetable.source || !was || was.url !== timetable.source.url) return timetable;
       return {
         ...timetable,
@@ -528,7 +530,14 @@ function cleanTimetable(
 ): Timetable {
   const where = `Timetable ${index + 1}`;
   const entry = asRecord(raw, `${where} is not saved properly`);
-  const memberId = cleanId(entry.memberId, `${where} is missing the person it belongs to`);
+  const memberId = entry.memberId === undefined || entry.memberId === null
+    ? undefined
+    : cleanId(entry.memberId, `${where} is missing the person it belongs to`);
+  const groupId = entry.groupId === undefined || entry.groupId === null
+    ? undefined
+    : cleanId(entry.groupId, `${where} is missing the group it belongs to`);
+  if (!memberId && !groupId) throw new TimetableError(400, 'timetables.invalid', `${where} is missing the person or group it belongs to`);
+  if (memberId && groupId) throw new TimetableError(400, 'timetables.invalid', `${where} names both a person and a group`);
   const schoolId = cleanId(entry.schoolId, `${where} is missing its school`);
   const school = schools.get(schoolId);
   if (!school) throw new TimetableError(400, 'timetables.invalid', `${where} points at a school that is not in the list`);
@@ -545,7 +554,8 @@ function cleanTimetable(
   const source = cleanSource(entry.source, where, subjectIds);
   const notes = cleanNotes(entry.notes ?? [], where, school, subjectIds);
   return {
-    memberId,
+    ...(memberId ? { memberId } : {}),
+    ...(groupId ? { groupId } : {}),
     schoolId,
     ...(className ? { className } : {}),
     ...(usualRoom ? { usualRoom } : {}),
@@ -606,10 +616,11 @@ export function cleanTimetableData(raw: unknown): TimetableData {
     throw new TimetableError(400, 'timetables.invalid', `You can have up to ${TIMETABLE_LIMITS.maxTimetables} timetables`);
   }
   const timetables = entries.map((entry, index) => cleanTimetable(entry, index, byId, subjectIds));
-  const members = new Set<string>();
+  const owners = new Set<string>();
   for (const timetable of timetables) {
-    if (members.has(timetable.memberId)) throw new TimetableError(400, 'timetables.invalid', 'One person cannot have two timetables');
-    members.add(timetable.memberId);
+    const owner = timetableOwnerId(timetable);
+    if (owners.has(owner)) throw new TimetableError(400, 'timetables.invalid', 'One person or group cannot have two timetables');
+    owners.add(owner);
   }
 
   return { schools, subjects, timetables };
@@ -739,10 +750,16 @@ export function replaceTimetables(input: ReplaceTimetablesInput, now: Date = new
           throw new TimetableError(409, 'timetables.revision', 'Somebody else changed the timetables. Reopen the page and make your change again.', { extra: { ...snapshot(base), reason: 'revision' } });
         }
         const next = withoutPastNotes(withServerNotes(cleanTimetableData(input.data), base), now);
-        const missing = await validateMemberReferences(next.timetables.map((timetable) => timetable.memberId));
+        const missing = await validateMemberReferences(
+          next.timetables.map((timetable) => timetable.memberId).filter((id): id is string => Boolean(id)),
+        );
         // The check answers with a ready-made response for a route; here only
         // its verdict matters, so the timetable wording is used instead.
         if (missing) throw new TimetableError(409, 'timetables.member', 'A timetable belongs to somebody who is no longer in the family. Reopen the page and pick a person again.');
+        const missingGroup = await validateGroupReferences(
+          next.timetables.map((timetable) => timetable.groupId).filter((id): id is string => Boolean(id)),
+        );
+        if (missingGroup) throw new TimetableError(409, 'timetables.group', 'A timetable belongs to a group that is no longer in the family. Reopen the page and pick a group again.');
         return next;
       });
       return snapshot(saved);

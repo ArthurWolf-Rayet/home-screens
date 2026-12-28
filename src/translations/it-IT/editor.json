@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Un orario scolastico appartiene a qualcuno che non fa più parte della famiglia. Riapri la pagina e scegli di nuovo una persona.",
+      "group": "Un orario scolastico appartiene a un gruppo che non fa più parte della famiglia. Riapri la pagina e scegli di nuovo un gruppo.",
       "corrupt": "Impossibile leggere gli orari scolastici salvati. Ripristina o ripara il file prima di fare modifiche.",
       "reopen": "Riapri la pagina degli orari scolastici e prova di nuovo a salvare.",
       "invalid": "Qualcosa negli orari scolastici non si può salvare così com'è. Ricarica la pagina e rifai la modifica."
@@ -4460,7 +4461,8 @@
       "syncFailingHelp": "Ancora attivo. Continueremo a provare ogni ora.",
       "stopped": "L'orario di {name} non segue più il foglio. Hai cambiato a mano questa settimana, quindi il controllo ogni ora è stato disattivato per non sostituire quello che hai scritto.",
       "stoppedAck": "Ho capito",
-      "undo": "Annulla"
+      "undo": "Annulla",
+      "stoppedMany": "{names} non seguono più il foglio. Hai modificato questa settimana a mano, quindi il controllo ogni ora è stato disattivato invece di sovrascrivere quello che hai scritto."
     },
     "closeAnyway": "Chiudi senza salvare",
     "dates": {
@@ -4512,6 +4514,10 @@
       "message": "{name} conserva tutto il resto. Sparisce solo la sua settimana scolastica.",
       "confirmLabel": "Elimina orario",
       "action": "Elimina l'orario di {name}"
+    },
+    "group": {
+      "schoolFirst": "Aggiungi prima una scuola per {name}: gli orari delle lezioni vengono dalla scuola. Aggiungila qui e ti riporteremo indietro.",
+      "subtitle": "Orario del gruppo"
     }
   },
   "propertyPanel": {

@@ -2,6 +2,7 @@
   "refusals": {
     "timetables": {
       "member": "Jeden z planów lekcji należy do kogoś, kogo nie ma już w rodzinie. Otwórz stronę jeszcze raz i ponownie wybierz osobę.",
+      "group": "Plan lekcji należy do grupy, której nie ma już w rodzinie. Otwórz stronę jeszcze raz i ponownie wybierz grupę.",
       "corrupt": "Nie udało się odczytać zapisanych planów lekcji. Zanim coś zmienisz, przywróć albo napraw plik.",
       "reopen": "Otwórz stronę planów lekcji jeszcze raz i spróbuj zapisać ponownie.",
       "invalid": "Czegoś w planach lekcji nie udało się zapisać w tej postaci. Odśwież stronę i wprowadź zmianę jeszcze raz."
@@ -4602,7 +4603,8 @@
       "syncFailingHelp": "Nadal włączone. Kolejne próby będą co godzinę.",
       "stopped": "{name}: plan nie śledzi już arkusza. Ten tydzień zmieniono ręcznie, więc cogodzinne sprawdzanie zostało wyłączone, żeby nie zastąpić tego, co zostało wpisane.",
       "stoppedAck": "Rozumiem",
-      "undo": "Cofnij"
+      "undo": "Cofnij",
+      "stoppedMany": "{names} nie śledzą już arkusza. Zmieniłeś ten tydzień ręcznie, więc godzinowe sprawdzanie zostało wyłączone zamiast nadpisać to, co wpisałeś."
     },
     "closeAnyway": "Zamknij bez zapisywania",
     "dates": {
@@ -4654,6 +4656,10 @@
       "message": "{name} zachowuje wszystko inne. Znika tylko tydzień szkolny tej osoby.",
       "confirmLabel": "Skasuj plan lekcji",
       "action": "Skasuj plan lekcji osoby {name}"
+    },
+    "group": {
+      "schoolFirst": "Najpierw dodaj szkołę dla: {name}: godziny lekcji pochodzą ze szkoły. Dodaj ją tutaj, a wrócimy do tygodnia.",
+      "subtitle": "Plan lekcji grupy"
     }
   },
   "propertyPanel": {

@@ -13,6 +13,22 @@ export function groupMembers(group: Pick<FamilyGroup, 'memberIds'>, members: rea
   return members.filter((member) => wanted.has(member.id));
 }
 
+/**
+ * A group drawn the way a member is drawn: its own id and name, and the first
+ * member's colour so a group avatar reads as part of the family. Used where a
+ * list shows whoever owns a timetable, person or group alike.
+ */
+export function groupAsMember(group: FamilyGroup, members: readonly FamilyMember[]): FamilyMember {
+  const first = groupMembers(group, members)[0];
+  return {
+    id: group.id,
+    name: group.name,
+    color: first?.color ?? '#8b5cf6',
+    createdAt: group.createdAt,
+    updatedAt: group.updatedAt,
+  };
+}
+
 /** Groups with the removed people taken out. Empty groups stay: the owner may refill them. */
 export function pruneGroupMembers(groups: readonly FamilyGroup[] | undefined, removed: ReadonlySet<string>): FamilyGroup[] {
   return (groups ?? []).map((group) => {

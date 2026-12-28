@@ -5728,7 +5728,17 @@
             "kind": "array",
             "text": "string[]"
           },
-          "description": "Whose school week to show. Cards follow the order Settings > Family lists people in, and anyone without a timetable yet is left out",
+          "description": "Whose own school week to show. Cards follow the order Settings > Family lists people in, and anyone without a timetable yet is left out",
+          "default": []
+        },
+        {
+          "name": "groupIds",
+          "optional": true,
+          "type": {
+            "kind": "array",
+            "text": "string[]"
+          },
+          "description": "Family groups whose own timetable is shown as one card each",
           "default": []
         },
         {
