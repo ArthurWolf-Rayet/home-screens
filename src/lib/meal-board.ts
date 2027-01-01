@@ -4,7 +4,7 @@ import type {
 } from '@/types/config';
 import { minutesToClockTime, parseTimeToMinutes } from './clock-time';
 import { groceryItemKey } from './grocery-checks';
-import { SLOT_ORDER, fromISODate, resolveMealWithEntry, toISODate } from './meal-constants';
+import { SLOT_ORDER, fromISODate, getWeekDatesForRange, resolveMealWithEntry, toISODate } from './meal-constants';
 
 /**
  * The rules of the meal board, as pure functions.
@@ -67,8 +67,9 @@ export function mealBoardEffort(meal: Pick<SavedMeal, 'difficulty'>): MealBoardE
   return meal.difficulty === 'medium' || meal.difficulty === 'hard' ? 'effort' : 'easy';
 }
 
-function isMealie(meal: Pick<SavedMeal, 'id'>): boolean {
-  return meal.id.startsWith('mealie:');
+/** True when a planned dish can be chosen on the board: a saved meal, not a Mealie recipe. */
+export function isBoardPickableMeal(meal: Pick<SavedMeal, 'id'>): boolean {
+  return !meal.id.startsWith('mealie:');
 }
 
 // ── Stored state ─────────────────────────────────────────────────────
@@ -164,13 +165,15 @@ export function normalizeMealBoardState(raw: unknown): MealBoardState {
 }
 
 /**
- * Put the board in step with today: choices, cooked meals, confirmations and
- * thank-yous for days gone by are dropped. A meal cooked yesterday is gone, so
- * a new day shows that day's planned meals.
+ * Put the board in step with today: choices, confirmations and thank-yous for
+ * days gone by are dropped. Cooked meals stay on the board for their week, so
+ * a dish cooked today stays off the board's lists until next week; a meal
+ * cooked last week is forgotten.
  */
-export function settleMealBoard(board: MealBoardState, todayISO: string, _weekStartDay: WeekStartDay): MealBoardState {
+export function settleMealBoard(board: MealBoardState, todayISO: string, weekStartDay: WeekStartDay): MealBoardState {
+  const weekStart = getWeekDatesForRange(todayISO, weekStartDay)[0];
   const chosen = board.chosen.filter((c) => c.date >= todayISO);
-  const cooked = (board.cooked ?? []).filter((c) => c.date >= todayISO);
+  const cooked = (board.cooked ?? []).filter((c) => c.date >= weekStart);
   const confirmed = (board.confirmed ?? []).filter((c) => c.date >= todayISO);
   // A thank-you lasts for its day only; the next day shows that day's plan.
   const thanks = (board.thanks ?? []).filter((t) => t.date >= todayISO);
@@ -310,55 +313,7 @@ export function boardMarkFor(
   return { useFirst: mark?.useFirst === true || !!came, useBy, useBySource: source };
 }
 
-// ── The two lists ────────────────────────────────────────────────────
-
-export interface MealBoardRow {
-  meal: SavedMeal;
-  effort: MealBoardEffort;
-  useFirst: boolean;
-  useBy: string | null;
-}
-
-export interface MealBoardLists {
-  easy: MealBoardRow[];
-  effort: MealBoardRow[];
-}
-
-function byRowUrgency(a: MealBoardRow, b: MealBoardRow): number {
-  if (a.useFirst !== b.useFirst) return a.useFirst ? -1 : 1;
-  if (a.useBy && b.useBy && a.useBy !== b.useBy) return a.useBy < b.useBy ? -1 : 1;
-  if (!!a.useBy !== !!b.useBy) return a.useBy ? -1 : 1;
-  return a.meal.name.localeCompare(b.meal.name);
-}
-
-/**
- * The two lists the chooser offers: the family's saved meals split by effort,
- * leaving out meals chosen for a meal time (they sit in the chosen block).
- * "Use first" meals lead their list. Mealie recipes are not on the chooser's
- * lists. Cooking a meal does not take it off these lists: cooked belongs to a
- * meal time, not to the recipe.
- */
-export function mealBoardLists(
-  board: MealBoardState,
-  savedMeals: readonly SavedMeal[],
-  _todayISO: string,
-  _weekStartDay: WeekStartDay,
-  facts: CameHomeFacts = NO_CAME_HOME,
-): MealBoardLists {
-  const chosen = new Set(board.chosen.map((c) => c.mealId));
-  const lists: MealBoardLists = { easy: [], effort: [] };
-  for (const meal of savedMeals) {
-    if (isMealie(meal) || chosen.has(meal.id)) continue;
-    const effort = mealBoardEffort(meal);
-    const mark = boardMarkFor(meal, board, facts);
-    lists[effort].push({ meal, effort, useFirst: mark.useFirst, useBy: mark.useBy });
-  }
-  lists.easy.sort(byRowUrgency);
-  lists.effort.sort(byRowUrgency);
-  return lists;
-}
-
-// ── This week's plan, by effort ──────────────────────────────────────
+// ── The plan's meals left, by effort ─────────────────────────────────
 
 export interface MealBoardPlanRow {
   meal: SavedMeal | null;
@@ -375,6 +330,13 @@ export interface MealBoardPlanLists {
   effort: MealBoardPlanRow[];
 }
 
+export interface MealBoardPlanListOptions {
+  /** Offer today's planned meals too (the chooser); the board leaves today to its chosen block. */
+  includeToday?: boolean;
+  /** Leave out one meal time of today: the meal time being changed. */
+  skipTodaySlot?: MealSlotType;
+}
+
 /** A stable key for a meal on the board: its saved id, else `text:<name>` for a typed meal. */
 function boardMealKey(
   meal: Pick<SavedMeal, 'id'> | null,
@@ -388,30 +350,42 @@ function boardMealKey(
 }
 
 /**
- * This week's planned meals as the board's two lists, Easy and Effort, sorted
- * by day and meal time. Today's meal times sit in the chosen block instead, and
- * a meal time that was cooked is left out. Other days keep their meals, even
- * when the same dish is planned again. A meal's list comes from its difficulty
- * in the recipe library (`mealBoardEffort`).
+ * The meals still on the plan as the board's two lists, Easy and Effort, sorted
+ * by day and meal time. Every planned week counts, not just this one. Today's
+ * meal times sit in the chosen block instead (the chooser can offer them with
+ * `includeToday`, leaving out the meal time being changed); days gone by are
+ * used up and left out. A dish cooked that same week is left out too (it is
+ * back next week). A meal's list comes from its difficulty in the recipe
+ * library (`mealBoardEffort`).
  */
 export function mealBoardPlanLists(
   board: MealBoardState,
   plan: readonly PlannedMeal[],
   savedMeals: readonly SavedMeal[],
-  weekDates: readonly string[],
   slots: readonly MealSlotType[],
   todayISO: string,
-  _weekStartDay: WeekStartDay,
+  weekStartDay: WeekStartDay,
   facts: CameHomeFacts = NO_CAME_HOME,
+  options: MealBoardPlanListOptions = {},
 ): MealBoardPlanLists {
+  const { includeToday = false, skipTodaySlot } = options;
+  const cooked = (board.cooked ?? []).map((c) => ({
+    mealId: c.mealId,
+    week: getWeekDatesForRange(c.date, weekStartDay),
+  }));
+  const isCooked = (key: string, date: string) =>
+    cooked.some((c) => c.mealId === key && date >= c.week[0] && date <= c.week[6]);
+  const dates = [...new Set(plan.map((p) => p.date))]
+    .filter((date) => (includeToday ? date >= todayISO : date > todayISO))
+    .sort();
   const lists: MealBoardPlanLists = { easy: [], effort: [] };
-  for (const date of weekDates) {
-    if (date === todayISO) continue;
+  for (const date of dates) {
     for (const slot of slots) {
+      if (date === todayISO && slot === skipTodaySlot) continue;
       const resolved = resolveMealWithEntry(date, slot, plan as PlannedMeal[], savedMeals as SavedMeal[]);
       if (!resolved.name) continue;
       const key = boardMealKey(resolved.meal, resolved.planned, resolved.name);
-      if (key && boardCookedAt(board, date, slot)?.mealId === key) continue;
+      if (key && isCooked(key, date)) continue;
       const effort = resolved.meal ? mealBoardEffort(resolved.meal) : 'easy';
       const mark = resolved.meal ? boardMarkFor(resolved.meal, board, facts) : { useFirst: false, useBy: null };
       lists[effort].push({
@@ -588,24 +562,24 @@ function putPlanMainDish(
 }
 
 /**
- * Swap one of this week's planned meals into `date` at `slot`. When the meal is
- * planned somewhere else in `weekDates`, the meal it replaces takes that place
+ * Swap a planned meal into `date` at `slot`. When the meal is planned somewhere
+ * else on the plan from that day on, the meal it replaces takes that place
  * (the nearest day first, then meal-time order), so both meals stay on the
- * week's plan. `from` names the place the chosen meal left, so taking the
- * choice back can reverse the swap.
+ * plan. `from` names the place the chosen meal left, so taking the choice back
+ * can reverse the swap.
  */
 export function swapBoardPlan(
   plan: readonly PlannedMeal[],
   date: string,
   slot: MealSlotType,
   mealId: string,
-  weekDates: readonly string[],
 ): BoardPlanSwap {
   const current = plan as PlannedMeal[];
   const target = current.find((p) => p.date === date && p.slot === slot);
   if (target?.mealId === mealId) return { plan: current };
+  const dates = [...new Set(current.map((p) => p.date))].filter((d) => d >= date).sort();
   let source: PlannedMeal | undefined;
-  for (const day of weekDates) {
+  for (const day of dates) {
     for (const time of SLOT_ORDER) {
       if (day === date && time === slot) continue;
       const entry = current.find((p) => p.date === day && p.slot === time);
@@ -801,8 +775,13 @@ export interface BoardSuggestion {
  * 3. Else the list not picked from last; if that is not known, the longer list.
  * An empty list is never suggested.
  */
+export interface BoardSuggestionLists {
+  easy: readonly { useFirst: boolean; useBy: string | null }[];
+  effort: readonly { useFirst: boolean; useBy: string | null }[];
+}
+
 export function suggestBoardList(
-  lists: MealBoardLists,
+  lists: BoardSuggestionLists,
   aims: MealBoardAims,
   lastPicked: MealBoardEffort | undefined,
 ): BoardSuggestion | null {

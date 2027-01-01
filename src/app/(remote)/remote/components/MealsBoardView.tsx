@@ -86,8 +86,8 @@ export default function MealsBoardView({
   const slots = useMemo(() => SLOT_ORDER.filter((s) => settings.enabledSlots.includes(s)), [settings.enabledSlots]);
   const weekDates = useMemo(() => getWeekDatesForRange(todayISO, settings.weekStartDay), [todayISO, settings.weekStartDay]);
   const lists = useMemo(
-    () => mealBoardPlanLists(board, plan, savedMeals, weekDates, slots, todayISO, settings.weekStartDay, facts),
-    [board, plan, savedMeals, weekDates, slots, todayISO, settings.weekStartDay, facts],
+    () => mealBoardPlanLists(board, plan, savedMeals, slots, todayISO, settings.weekStartDay, facts),
+    [board, plan, savedMeals, slots, todayISO, settings.weekStartDay, facts],
   );
   const dayNames = useMemo(() => getLocalizedDayNames(locale, 'short'), [locale]);
   const [slot, setSlot] = useState<MealSlotType>(() => {
@@ -372,7 +372,7 @@ export default function MealsBoardView({
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 11, color: 'var(--hs-text-faint)' }}>
-                        {dayNames[isoWeekday(row.date)]} · {slotLabel(row.slot)}
+                        {weekDates.includes(row.date) ? dayNames[isoWeekday(row.date)] : formatShortDayMonth(row.date, locale)} · {slotLabel(row.slot)}
                       </div>
                       <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--hs-text-primary)' }}>{row.name}</div>
                       {what && <div style={{ fontSize: 12, color: 'var(--hs-text-muted)', marginTop: 2 }}>{what}</div>}

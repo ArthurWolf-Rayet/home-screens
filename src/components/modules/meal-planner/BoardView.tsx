@@ -7,7 +7,7 @@ import type {
 } from '@/types/config';
 import { TEXT_OPACITY, DIVIDER, ink } from '@/lib/constants';
 import {
-  SLOT_META, SLOT_ORDER, formatMealTime, getLocalizedDayNames, mealSlotLabel, resolvePlannedMealTime,
+  SLOT_META, SLOT_ORDER, formatMealTime, formatShortDayMonth, getLocalizedDayNames, mealSlotLabel, resolvePlannedMealTime,
 } from '@/lib/meal-constants';
 import {
   boardSlotAt, boardThanksAt, boardThawItems, mealBoardPlanLists, whatsInIt,
@@ -76,8 +76,8 @@ export function BoardView({
   );
   const dayNames = useMemo(() => getLocalizedDayNames(locale, 'short'), [locale]);
   const lists = useMemo(
-    () => mealBoardPlanLists(board, plan, savedMeals, weekDates, slots, todayISO, settings.weekStartDay, facts),
-    [board, plan, savedMeals, weekDates, slots, todayISO, settings.weekStartDay, facts],
+    () => mealBoardPlanLists(board, plan, savedMeals, slots, todayISO, settings.weekStartDay, facts),
+    [board, plan, savedMeals, slots, todayISO, settings.weekStartDay, facts],
   );
 
   const run = async (body: Parameters<ReturnType<typeof useBoardSend>>[0], key?: string) => {
@@ -273,7 +273,7 @@ export function BoardView({
                   <span className="flex flex-col min-w-0">
                     <span className="truncate font-medium" style={{ fontSize: '0.78em' }}>{row.name}</span>
                     <span className="truncate" style={{ fontSize: '0.55em', opacity: TEXT_OPACITY.secondary }}>
-                      {dayNames[isoWeekday(row.date)]} · {mealSlotLabel(settings, row.slot, t)}
+                      {weekDates.includes(row.date) ? dayNames[isoWeekday(row.date)] : formatShortDayMonth(row.date, locale)} · {mealSlotLabel(settings, row.slot, t)}
                     </span>
                     <BoardMarkBadges meal={row.meal} board={board} facts={facts} compact />
                   </span>
@@ -282,7 +282,7 @@ export function BoardView({
                 <span className="flex flex-col min-w-0 flex-1">
                   <span className="truncate font-medium" style={{ fontSize: '0.78em' }}>{row.name}</span>
                   <span className="truncate" style={{ fontSize: '0.55em', opacity: TEXT_OPACITY.secondary }}>
-                    {dayNames[isoWeekday(row.date)]} · {mealSlotLabel(settings, row.slot, t)}
+                    {weekDates.includes(row.date) ? dayNames[isoWeekday(row.date)] : formatShortDayMonth(row.date, locale)} · {mealSlotLabel(settings, row.slot, t)}
                   </span>
                 </span>
               )}
@@ -317,6 +317,7 @@ export function BoardView({
           settings={settings}
           timeFormat={timeFormat}
           savedMeals={savedMeals}
+          plan={plan}
           board={board}
           facts={facts}
           todayISO={todayISO}

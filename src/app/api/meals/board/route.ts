@@ -13,7 +13,6 @@ import { addMealThankToTodos } from '@/lib/meal-thanks';
 import { mealHasRecipe } from '@/lib/meal-recipe';
 import { wallMayPlanMeals, wallPlanDayOpen } from '@/lib/meal-plan-wall';
 import { validateMealBoard } from '@/lib/meal-validation';
-import { getWeekDatesForRange } from '@/lib/meal-constants';
 import {
   boardChoiceAt, boardSlotAt, chooseBoardMeal, cookBoardMeal, emptyMealBoard, mealBoardEffort, normalizeMealBoardState,
   recordBoardThanks, setBoardAims, setBoardChoiceTime, setBoardConfirmed, setBoardMark, settleMealBoard, swapBoardPlan,
@@ -40,9 +39,9 @@ function slotOf(value: unknown): MealSlotType | null {
  * Actions:
  * - `choose` (`date`, `slot`, `mealId`, optional `time`): put a saved meal in
  *   today's chosen block for one meal time. In a Home Screens plan, the meal
- *   is swapped into that slot from elsewhere in this week's plan, and the
- *   meal it replaces takes its place on the week; a meal not planned this
- *   week simply takes the slot.
+ *   is swapped into that slot from anywhere on the plan from that day on
+ *   (today's other meal times first), and the meal it replaces takes its
+ *   place; a meal not on the plan simply takes the slot.
  * - `unchoose` (`date`, `slot`): take the choice back; the swap is reversed
  *   and the meal returns to its list.
  * - `cook` (`date`, `slot`, `memberId`, optional `mealName` and `mealId`): the
@@ -97,7 +96,6 @@ export const POST = withDisplayAuth(async (request: NextRequest) => {
   const { settings, savedMeals } = stored;
   const today = await householdToday();
   const weekStartDay = settings.weekStartDay;
-  const weekDates = getWeekDatesForRange(today, weekStartDay);
 
   const slot = slotOf(body.slot);
   const date = typeof body.date === 'string' ? body.date : '';
@@ -221,7 +219,7 @@ export const POST = withDisplayAuth(async (request: NextRequest) => {
           ? body.effort as MealBoardEffort
           : mealBoardEffort(chosenMeal);
         const swapped = current.settings.planSource !== 'mealie'
-          ? swapBoardPlan(current.plan, date as string, slot!, chosenMeal.id, weekDates)
+          ? swapBoardPlan(current.plan, date as string, slot!, chosenMeal.id)
           : { plan: current.plan, from: undefined };
         nextPlan = swapped.plan;
         next = chooseBoardMeal(settled, {

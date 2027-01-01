@@ -3,15 +3,15 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Check, Snowflake, X } from 'lucide-react';
 import type {
-  MealBoardEffort, MealBoardState, MealSettings, MealSlotType, SavedMeal, TimeFormat,
+  MealBoardEffort, MealBoardState, MealSettings, MealSlotType, PlannedMeal, SavedMeal, TimeFormat,
 } from '@/types/config';
 import { useFormattingLocale, useTranslate } from '@/i18n';
 import { displayFetch } from '@/lib/display-fetch';
 import { grownUpFetch, isGrownUpCancelled } from '@/lib/grown-up-client';
 import { sendBoardChange, type MealBoardChange } from '@/lib/meal-client';
 import {
-  boardMarkFor, boardThawItems, mealBoardLists, suggestBoardList, whatsInIt,
-  type BoardThawItem, type BoardSuggestion, type CameHomeFacts, type MealBoardRow,
+  boardMarkFor, boardThawItems, isBoardPickableMeal, mealBoardPlanLists, suggestBoardList, whatsInIt,
+  type BoardThawItem, type BoardSuggestion, type CameHomeFacts, type MealBoardPlanRow,
 } from '@/lib/meal-board';
 import {
   SLOT_ORDER, SLOT_TIME_PRESETS, formatMealTime, formatShortDayMonth, mealSlotLabel,
@@ -159,6 +159,8 @@ interface BoardChooserProps {
   settings: MealSettings;
   timeFormat: TimeFormat;
   savedMeals: SavedMeal[];
+  /** The whole plan: the chooser offers the meals still on it. */
+  plan: PlannedMeal[];
   board: MealBoardState;
   facts: CameHomeFacts;
   todayISO: string;
@@ -169,8 +171,14 @@ interface BoardChooserProps {
   onClose: () => void;
 }
 
+type PickablePlanRow = MealBoardPlanRow & { meal: SavedMeal };
+
+function isPickableRow(row: MealBoardPlanRow): row is PickablePlanRow {
+  return !!row.meal && isBoardPickableMeal(row.meal);
+}
+
 interface PendingPick {
-  row: MealBoardRow;
+  row: PickablePlanRow;
   /** The time picked for a meal whose slot has no usual serving time. */
   time?: string;
   mode: 'time' | 'late';
@@ -184,7 +192,7 @@ interface PendingPick {
  * warns when the time to take something out has passed.
  */
 export function WallMealBoardChooser({
-  settings, timeFormat, savedMeals, board, facts, todayISO, nowMinutes, initialSlot, timeFor, onClose,
+  settings, timeFormat, savedMeals, plan, board, facts, todayISO, nowMinutes, initialSlot, timeFor, onClose,
 }: BoardChooserProps) {
   const t = useTranslate('modules');
   const tCore = useTranslate('core');
@@ -193,19 +201,23 @@ export function WallMealBoardChooser({
   const { panelStyle } = useMealOverlayTheme();
   const send = useBoardSend();
   const slots = useMemo(() => SLOT_ORDER.filter((s) => settings.enabledSlots.includes(s)), [settings.enabledSlots]);
-  const lists = useMemo(
-    () => mealBoardLists(board, savedMeals, todayISO, settings.weekStartDay, facts),
-    [board, savedMeals, todayISO, settings.weekStartDay, facts],
-  );
-  const suggestion = useMemo<BoardSuggestion | null>(
-    () => suggestBoardList(lists, board.aims, board.lastPicked),
-    [lists, board.aims, board.lastPicked],
-  );
   const [slot, setSlot] = useState<MealSlotType>(() => {
     if (timeFor) return timeFor;
     if (initialSlot && slots.includes(initialSlot)) return initialSlot;
     return slots.find((s) => !board.chosen.some((c) => c.date === todayISO && c.slot === s)) ?? slots[0] ?? 'dinner';
   });
+  // Only the meals still on the plan, over every planned week; today's other
+  // meal times count too, the one being changed does not.
+  const lists = useMemo(
+    () => mealBoardPlanLists(board, plan, savedMeals, slots, todayISO, settings.weekStartDay, facts, {
+      includeToday: true, skipTodaySlot: slot,
+    }),
+    [board, plan, savedMeals, slots, todayISO, settings.weekStartDay, facts, slot],
+  );
+  const suggestion = useMemo<BoardSuggestion | null>(
+    () => suggestBoardList(lists, board.aims, board.lastPicked),
+    [lists, board.aims, board.lastPicked],
+  );
   const [busy, setBusy] = useState(false);
   const [pending, setPending] = useState<PendingPick | null>(null);
   const [pickedTime, setPickedTime] = useState<string>(() => settings.defaultSlotTimes[slot] ?? SLOT_TIME_PRESETS[slot][0]);
@@ -230,7 +242,7 @@ export function WallMealBoardChooser({
     settings, facts, todayISO, nowMinutes,
   });
 
-  const pick = (row: MealBoardRow) => {
+  const pick = (row: PickablePlanRow) => {
     setNote(null);
     const thaw = thawFor(row.meal, slot);
     const hasFrozen = thaw.length > 0;
@@ -292,7 +304,7 @@ export function WallMealBoardChooser({
 
   const timePresets = SLOT_TIME_PRESETS[slot];
 
-  const renderRow = (row: MealBoardRow) => {
+  const renderRow = (row: PickablePlanRow) => {
     const what = whatsInIt(row.meal);
     return (
       <div
@@ -306,6 +318,9 @@ export function WallMealBoardChooser({
       >
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontSize: P(30), fontWeight: 700, color: 'var(--fmp-text)', lineHeight: 1.2 }}>{row.meal.name}</div>
+          <div style={{ fontSize: P(22), color: 'var(--fmp-text-2)', marginTop: P(4), lineHeight: 1.3 }}>
+            {formatShortDayMonth(row.date, locale)} · {mealSlotLabel(settings, row.slot, t)}
+          </div>
           {what && (
             <div style={{ fontSize: P(22), color: 'var(--fmp-text-2)', marginTop: P(4), lineHeight: 1.3 }}>{what}</div>
           )}
@@ -334,7 +349,7 @@ export function WallMealBoardChooser({
   };
 
   const renderList = (effort: MealBoardEffort) => {
-    const rows = lists[effort];
+    const rows = lists[effort].filter(isPickableRow);
     const name = t(`meal-planner.board.effort.${effort}`);
     const aim = board.aims[effort];
     return (
